@@ -53,10 +53,17 @@ const labelFor = (scenario, sku, batch) => `${scenario} · ${sku} · ${String(ba
 
 // ---------------------------------------------------------------- khởi động
 async function boot() {
+  renderModeSwitch();
+  if (C.NETWORK_NOT_DEPLOYED) {
+    showBanner(`⚠️ Contract chưa được deploy trên <b>${esc(C.NETWORK.name)}</b> (chưa có địa chỉ trong <code>shared/network_config.json</code>). ` +
+      `Chạy <code>node tools/sync_contract.mjs</code> sau khi có địa chỉ, hoặc dùng chế độ giả lập / Anvil.`, "error");
+    $("#connectBtn").disabled = true;
+    return;
+  }
   S.backend = C.CONTRACT_ADDRESS ? new ChainBackend() : new MockBackend();
   const mock = S.backend.mode === "mock";
   document.querySelectorAll(mock ? ".chain-only" : ".mock-only").forEach((el) => el.classList.add("hidden"));
-  $("#modeBadge").textContent = mock ? `🧪 Giả lập · fixture ${C.FIXTURE_VERSION}` : `📜 Contract ${short(C.CONTRACT_ADDRESS)}`;
+  $("#modeBadge").textContent = mock ? `🧪 Giả lập · fixture ${C.FIXTURE_VERSION}` : `📜 ${C.NETWORK.name} · ${short(C.CONTRACT_ADDRESS)}`;
   $("#modeBadge").className = "badge info";
 
   try { await S.backend.init(); } catch (e) {
@@ -72,9 +79,9 @@ async function boot() {
     sel.innerHTML = S.backend.accounts.map((a, i) => `<option value="${i}">${a.name} · ${short(a.address)}</option>`).join("");
     sel.value = String(S.backend.state.accountIndex);
     sel.onchange = async () => { S.backend.setAccount(Number(sel.value)); await refreshWallet(); };
-    showBanner(`<b>Demo chạy bằng fixture ${esc(DEMO_FIXTURE_VERSION)}, đang chờ tích hợp contract.</b> ` +
-      "Contract được mô phỏng trong trình duyệt theo luồng 6 bước; chữ ký EIP-712 là thật (domain giống test vector: chainId 31337), " +
-      "nhưng <b>số gas là giả</b>. Điền <code>CONTRACT_ADDRESS</code> trong <code>js/config.js</code> để chạy với contract thật.", "info");
+    showBanner(`<b>Chế độ giả lập</b> (fixture ${esc(DEMO_FIXTURE_VERSION)}): contract được mô phỏng trong trình duyệt theo đúng luật của ` +
+      "<code>DeliveryReconciliation.vy</code>; chữ ký EIP-712 là thật (domain Anvil 31337), nhưng <b>số gas là giả</b>. " +
+      "Chọn <b>Anvil</b> ở thanh trên để chạy với contract thật qua MetaMask.", "info");
   } else {
     $("#connectBtn").onclick = async () => {
       try { await S.backend.connect(); await refreshWallet(); } catch (e) { logError("Kết nối ví", e); }
@@ -96,6 +103,9 @@ async function refreshWallet() {
     if (!recv.value) recv.value = b.accounts[1].address;
   } else {
     S.account = await b.currentAccount();
+    const recv = $("#createForm [name=receiver]");
+    const hint = b.roleAddresses.receiver?.[0];
+    if (!recv.value && hint && !same(hint, S.account)) recv.value = hint;
     const chainId = await b.getChainId();
     S.chainOk = chainId === C.NETWORK.chainId;
     if (!S.chainOk) {
@@ -120,7 +130,22 @@ function renderHeader() {
   const role = roleOf(S.account);
   acc.textContent = `${short(S.account)} · ${role ? ROLE_LABEL[role] : "Không có vai trò"}`;
   acc.className = `badge mono ${role ? "ok" : "warn"}`;
-  if (!mock) $("#connectBtn").textContent = "Đã kết nối";
+  if (!mock) {
+    $("#connectBtn").textContent = "Chọn tài khoản";
+    $("#connectBtn").title = "Mở MetaMask để cấp quyền / đổi tài khoản cho trang này";
+  }
+}
+
+// ---------------------------------------------------------------- chọn chế độ
+function renderModeSwitch() {
+  const el = $("#modeSwitch");
+  if (!el) return;
+  const items = [["", "Giả lập"], ["anvil", "Anvil"], ["sepolia", "Sepolia"]];
+  el.innerHTML = items.map(([k, t]) => {
+    const on = (C.ACTIVE_NETWORK ?? "") === k;
+    const dim = k && !C.NETWORKS[k].contractAddress ? " title=\"Chưa deploy\"" : "";
+    return `<a class="${on ? "on" : ""}" href="?${k ? "network=" + k : ""}"${dim}>${t}${k && !C.NETWORKS[k].contractAddress ? " ·  chưa deploy" : ""}</a>`;
+  }).join("");
 }
 
 // ---------------------------------------------------------------- banner
@@ -228,7 +253,7 @@ function bindForms() {
   const cf = $("#createForm");
   mountDocEditor($("#createForm .doc"), "createDeliveryWithSig", () => {
     const c = createCtx();
-    return { label: c.scenario, supplier: S.backend.roleAddresses.supplier[0] ?? S.account,
+    return { label: c.scenario, supplier: S.account ?? S.backend.roleAddresses.supplier[0],
              receiver: cf.receiver.value.trim(), itemCode: c.sku, qty: Number(cf.qty.value || 0) };
   });
   ["scenario", "batch", "sku", "receiver", "qty"].forEach((n) => (cf[n].oninput = refreshCreateDoc));
@@ -352,19 +377,19 @@ async function performAction(action, fields, delivery, label) {
 // Báo lỗi sớm ở DApp (cùng luật với contract dự kiến). Bật "Bỏ kiểm tra" để contract tự từ chối.
 function precheck(action, fields, d) {
   const spec = C.ACTIONS[action];
+  // Contract không có danh sách vai trò: ví khai xuất chính là nhà cung cấp của phiếu.
   if (action === "createDeliveryWithSig") {
-    const r = S.backend.roleAddresses.supplier;
-    if (r.length && !r.some((x) => same(x, S.account))) throw dappError("Ví đang kết nối không phải nhà cung cấp");
+    if (same(fields.receiver, S.account)) throw dappError("Ví kho nhận phải khác ví nhà cung cấp");
     return;
   }
   if (!d) throw dappError("Phiếu không tồn tại");
-  const owner = spec.role === "supplier" ? d.supplier : d.receiver;
-  if (!same(owner, S.account)) throw dappError(`Chỉ ${ROLE_LABEL[spec.role]} của phiếu này (${short(owner)}) mới được ${spec.label.toLowerCase()}`);
   if (d.status === "Closed") throw dappError("Phiếu đã đóng, không thể thay đổi");
-  if (action === "proposeReplacement" && (d.replacementUsed || d.status === "PartialShortage")) {
+  if (action === "proposeReplacement" && d.status === "PartialShortage") {
     throw dappError("Phiếu đã dùng đợt bù duy nhất; phần còn thiếu chuyển theo dõi thủ công");
   }
   if (d.status !== spec.requires) throw dappError(`Phiếu đang ở "${C.STATUS[d.status]?.label}", cần "${C.STATUS[spec.requires].label}"`);
+  const owner = spec.role === "supplier" ? d.supplier : d.receiver;
+  if (!same(owner, S.account)) throw dappError(`Chỉ ${ROLE_LABEL[spec.role]} của phiếu này (${short(owner)}) mới được ${spec.label.toLowerCase()}`);
   const shortage = d.shippedQty - d.receivedQty;
   const q = (k) => Number(fields[k]);
   if (action === "confirmReceiptWithSig" && q("receivedQty") > d.shippedQty) throw dappError("Số nhận lớn hơn số xuất (đề tài không xử lý giao dư)");

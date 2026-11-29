@@ -1,7 +1,7 @@
 // =====================================================================
-//  BACKEND GIẢ LẬP — mô phỏng contract 6 bước ngay trong trình duyệt,
-//  theo fixture v3.0.1-level2 (tên hàm, trạng thái, event, mã lỗi).
-//  Ký EIP-712 THẬT và kiểm tra vai trò, chữ ký, nonce, hạn ký, thứ tự bước, số lượng.
+//  BACKEND GIẢ LẬP — mô phỏng DeliveryReconciliation.vy ngay trong trình duyệt:
+//  cùng tên hàm, trạng thái, event, mã lỗi và THỨ TỰ KIỂM TRA như contract.
+//  Ký EIP-712 THẬT; domain = Anvil 31337 + địa chỉ deploy đầu tiên (trùng test vector).
 //  tests/run_tests.mjs chạy toàn bộ scenarios.json + negative_fixtures.json qua backend này.
 //  ⚠️ Số gas ở chế độ này là số GIẢ, không dùng cho báo cáo.
 // =====================================================================
@@ -9,12 +9,12 @@ import { ethers } from "../vendor/ethers.min.js";
 import { NETWORKS, ACTIONS } from "./config.js";
 import { buildTypedData, recoverSigner } from "./eip712.js";
 
-const STORE_KEY = "bigbang-dapp-mock-v3";
+const STORE_KEY = "bigbang-dapp-mock-v4";
 const ZERO = ethers.ZeroHash;
 
 // Domain giống hệt test vector của fixture (mạng cục bộ 31337, contract deploy đầu tiên),
 // nên chữ ký tạo ở đây so được trực tiếp với signedTestVectors.
-export const MOCK_CHAIN_ID = NETWORKS.local.chainId;
+export const MOCK_CHAIN_ID = NETWORKS.anvil.chainId;
 export const MOCK_CONTRACT = "0x5FbDB2315678afecb367f032d93F642f64180aa3";
 
 // Khóa mặc định CÔNG KHAI của Hardhat/Anvil (tài khoản #1, #2, #3), trùng địa chỉ trong fixture.
@@ -122,117 +122,125 @@ export class MockBackend {
     return { typed, signature };
   }
 
-  // ----- gửi "giao dịch": luật giống contract dự kiến -----
-  // Thứ tự kiểm tra chọn để khớp mã lỗi trong negative_fixtures.json v3.0.1:
-  // phiếu tồn tại → vai trò người gửi → chữ ký/nonce/hạn ký → phiếu đã đóng / đã dùng đợt bù
-  // → thứ tự bước → số lượng. Với khai xuất: vai trò → chữ ký → trùng mã → số lượng.
+  // ----- gửi "giao dịch": chạy đúng luật của DeliveryReconciliation.vy -----
+  // Thứ tự kiểm tra chép theo từng hàm của contract để lỗi hiện ra giống hệt khi chạy thật.
   async send(action, message, signature) {
     const spec = ACTIONS[action];
     if (!spec) revert("ERR_UNKNOWN_ACTION", action);
     const sender = this.sender;
     const id = message.deliveryId;
     const d = this.state.deliveries[id];
-    const isCreate = action === "createDeliveryWithSig";
-
-    // 1) phiếu + vai trò người gửi
-    if (isCreate) {
-      if (!this.roleAddresses.supplier.includes(sender)) revert("ERR_UNAUTHORIZED_CALLER", "Caller is not a registered supplier");
-    } else {
-      if (!d) revert("ERR_DELIVERY_NOT_FOUND", "Delivery does not exist");
-      const owner = spec.role === "supplier" ? d.supplier : d.receiver;
-      if (sender !== owner) {
-        revert("ERR_UNAUTHORIZED_CALLER", spec.role === "supplier" ? "Caller is not designated supplier" : "Caller is not designated receiver");
+    const status = d?.status ?? "Unset";
+    const now = BigInt(await this.now());
+    const need = (cond, code, detail) => { if (!cond) revert(code, detail); };
+    const sameAddr = (a, b) => !!a && !!b && a.toLowerCase() === b.toLowerCase();
+    const checkSig = (expectedSigner) => {
+      const typed = buildTypedData(action, message, this.chainId, this.contractAddress);
+      let signer = null;
+      try { signer = recoverSigner(typed, signature); } catch { revert("ERR_INVALID_SIGNATURE", "Signature cannot be recovered"); }
+      need(sameAddr(signer, expectedSigner), "ERR_INVALID_SIGNATURE", "ecrecover recovered wrong signer");
+    };
+    const timeAndNonce = (signer) => {
+      need(now <= BigInt(message.deadline), "ERR_DEADLINE_EXPIRED", "EIP-712 signature deadline has expired");
+      need(BigInt(message.nonce) === BigInt(this.state.nonces[signer.toLowerCase()] ?? 0), "ERR_SIGNATURE_REPLAY", "Nonce mismatch");
+    };
+    const openAnd = (expected) => {
+      need(status !== "Closed", "ERR_MUTATION_ON_CLOSED", "Cannot modify a closed delivery record");
+      if (action === "proposeReplacement") {
+        need(status !== "PartialShortage", "ERR_SECOND_REPLACEMENT_NOT_ALLOWED", "Second replacement round is not permitted under single-replacement policy");
       }
-    }
+      need(status === expected, "ERR_INVALID_STATE_ORDER", `Invalid state, expected ${expected}`);
+    };
 
-    // 2) khai báo có ký: người ký = người gửi, nonce, hạn ký, đợt
-    let signer = null;
-    if (spec.signed) {
-      let typed;
-      try { typed = buildTypedData(action, message, this.chainId, this.contractAddress); }
-      catch { revert("ERR_INVALID_SIGNATURE", "Malformed EIP-712 payload"); }
-      try { signer = recoverSigner(typed, signature); } catch { revert("ERR_INVALID_SIGNATURE", "EIP-712 digest mismatch causes ecrecover failure"); }
-      if (signer !== sender) revert("ERR_INVALID_SIGNATURE", "ecrecover recovered wrong signer");
-      const expected = BigInt(this.state.nonces[signer.toLowerCase()] ?? 0);
-      if (BigInt(message.nonce) !== expected) revert("ERR_SIGNATURE_REPLAY", `Nonce mismatch: expected ${expected}, got ${message.nonce}`);
-      const deadline = BigInt(message.deadline);
-      if (deadline !== 0n && deadline < BigInt(await this.now())) revert("ERR_DEADLINE_EXPIRED", "EIP-712 signature deadline has expired");
-      if (spec.round !== null && BigInt(message.round) !== BigInt(spec.round)) {
-        revert("ERR_INVALID_STATE_ORDER", `Invalid round ${message.round}, expected ${spec.round}`);
-      }
-    }
-
-    // 3) trạng thái phiếu
-    if (isCreate) {
-      if (d) revert("ERR_DUPLICATE_ID", "Delivery ID already exists");
-    } else {
-      if (d.status === "Closed") revert("ERR_MUTATION_ON_CLOSED", "Cannot modify a closed delivery record");
-      if (action === "proposeReplacement" && (d.replacementUsed || d.status === "PartialShortage")) {
-        revert("ERR_SECOND_REPLACEMENT_NOT_ALLOWED", "Second replacement round is not permitted under single-replacement policy");
-      }
-      if (d.status !== spec.requires) revert("ERR_INVALID_STATE_ORDER", `Invalid state ${d.status}, expected ${spec.requires}`);
-    }
-
-    // 4) số lượng + chuyển trạng thái
-    let nd, event;
+    let nd, event, signer = null;
     const ev = (name, args) => ({ name, args, actor: sender, deliveryId: id });
     switch (action) {
       case "createDeliveryWithSig": {
+        // contract nhận `supplier` làm tham số; DApp luôn truyền đúng ví đang gửi
+        const supplier = message.supplier ?? sender;
+        need(id && !/^0x0*$/i.test(id), "ERR_INVALID_ID", "deliveryId cannot be zero");
+        need(ethers.isAddress(supplier) && supplier !== ethers.ZeroAddress, "ERR_INVALID_PARTICIPANT", "Invalid supplier");
+        need(ethers.isAddress(message.receiver) && message.receiver !== ethers.ZeroAddress && !sameAddr(message.receiver, supplier),
+          "ERR_INVALID_PARTICIPANT", "Invalid receiver");
+        need(sameAddr(sender, supplier), "ERR_UNAUTHORIZED_CALLER", "Caller is not designated supplier");
+        timeAndNonce(supplier);
+        need(status === "Unset", "ERR_DUPLICATE_ID", "Delivery ID already exists");
+        need(BigInt(message.shippedQty) > 0n, "ERR_ZERO_SHIPMENT", "shippedQty must be greater than zero");
+        need(String(message.itemCode ?? "").length > 0, "ERR_INVALID_ITEM_CODE", "itemCode cannot be empty");
+        checkSig(supplier);
+        signer = supplier;
         const q = Number(message.shippedQty);
-        if (q <= 0) revert("ERR_ZERO_SHIPMENT", "shippedQty must be greater than zero");
-        if (!ethers.isAddress(message.receiver) || message.receiver === ethers.ZeroAddress || message.receiver === sender) {
-          revert("ERR_INVALID_RECEIVER", "Receiver must be a non-zero address different from supplier");
-        }
         nd = {
-          supplier: sender, receiver: ethers.getAddress(message.receiver), itemCode: message.itemCode,
+          deliveryId: id, supplier: ethers.getAddress(supplier), receiver: ethers.getAddress(message.receiver), itemCode: message.itemCode,
           shippedQty: q, receivedQty: 0, proposedReplacementQty: 0, dispatchedReplacementQty: 0, confirmedReplacementQty: 0,
-          dispatchDocHash: message.docHash, receiptDocHashes: [ZERO, ZERO], proposalDocHash: ZERO,
-          dispatchReplacementDocHash: ZERO, status: "Created", replacementUsed: false,
+          remainingShortage: 0, dispatchDocHash: message.docHash, proposalDocHash: ZERO, dispatchReplacementDocHash: ZERO,
+          receiptDocHashes: [ZERO, ZERO], status: "Created",
         };
-        event = ev("DeliveryCreated", { shippedQty: q, docHash: message.docHash });
+        event = ev("DeliveryCreated", { receiver: nd.receiver, itemCode: nd.itemCode, shippedQty: q, dispatchDocHash: message.docHash });
         break;
       }
       case "confirmReceiptWithSig": {
+        openAnd("Created");
+        need(sameAddr(sender, d.receiver), "ERR_UNAUTHORIZED_CALLER", "Caller is not designated receiver");
+        need(BigInt(message.round) === 1n, "ERR_INVALID_ROUND", "Expected round 1");
         const q = Number(message.receivedQty);
-        if (q > d.shippedQty) revert("ERR_OVERDELIVERY", "receivedQty cannot exceed shippedQty");
-        const closed = q === d.shippedQty;
-        nd = { ...d, receivedQty: q, receiptDocHashes: [message.docHash, ZERO], status: closed ? "Closed" : "Received" };
-        event = closed ? ev("DeliveryClosed", { totalReceivedQty: q })
-                       : ev("ReceiptConfirmed", { receivedQty: q, docHash: message.docHash });
+        need(q <= d.shippedQty, "ERR_OVERDELIVERY", "receivedQty cannot exceed shippedQty");
+        timeAndNonce(d.receiver);
+        checkSig(d.receiver);
+        signer = d.receiver;
+        const shortage = d.shippedQty - q;
+        const closed = shortage === 0;
+        nd = { ...d, receivedQty: q, remainingShortage: shortage, receiptDocHashes: [message.docHash, d.receiptDocHashes[1]],
+               status: closed ? "Closed" : "Received" };
+        event = closed ? ev("DeliveryClosed", { totalReceivedQty: q, round: 1, receiptDocHash: message.docHash })
+                       : ev("ReceiptConfirmed", { receivedQty: q, remainingShortage: shortage, receiptDocHash: message.docHash });
         break;
       }
       case "proposeReplacement": {
+        openAnd("Received");
+        need(sameAddr(sender, d.supplier), "ERR_UNAUTHORIZED_CALLER", "Caller is not designated supplier");
         const shortage = d.shippedQty - d.receivedQty;
         const q = Number(message.proposedQty);
-        // agent.md: số bù = toàn bộ thiếu ban đầu (data dictionary v3.0.1 ghi 1 ≤ q ≤ thiếu; mọi fixture đều dùng = thiếu)
-        if (q !== shortage) revert("ERR_INVALID_REPLACEMENT_QTY", `proposedQty (${q}) must equal initial shortage (${shortage})`);
-        nd = { ...d, proposedReplacementQty: q, proposalDocHash: message.docHash ?? ZERO, replacementUsed: true, status: "ReplacementProposed" };
-        event = ev("ReplacementProposed", { proposedQty: q, docHash: message.docHash ?? ZERO });
+        need(q === shortage, "ERR_INVALID_PROPOSAL_QTY", "proposedQty must equal initial shortage");
+        const docHash = message.docHash ?? ZERO;
+        nd = { ...d, proposedReplacementQty: q, proposalDocHash: docHash, status: "ReplacementProposed" };
+        event = ev("ReplacementProposed", { proposedQty: q, proposalDocHash: docHash });
         break;
       }
       case "acceptReplacement":
+        openAnd("ReplacementProposed");
+        need(sameAddr(sender, d.receiver), "ERR_UNAUTHORIZED_CALLER", "Caller is not designated receiver");
         nd = { ...d, status: "ReplacementAccepted" };
         event = ev("ReplacementAccepted", { proposedQty: d.proposedReplacementQty });
         break;
       case "dispatchReplacementWithSig": {
+        openAnd("ReplacementAccepted");
+        need(sameAddr(sender, d.supplier), "ERR_UNAUTHORIZED_CALLER", "Caller is not designated supplier");
+        need(BigInt(message.round) === 2n, "ERR_INVALID_ROUND", "Expected round 2");
         const q = Number(message.dispatchedQty);
-        if (q !== d.proposedReplacementQty) {
-          revert("ERR_DISPATCH_QTY_MISMATCH", `dispatchedQty (${q}) must match accepted proposedReplacementQty (${d.proposedReplacementQty})`);
-        }
+        need(q === d.proposedReplacementQty, "ERR_DISPATCH_QTY_MISMATCH", "dispatchedQty must match accepted proposedReplacementQty");
+        timeAndNonce(d.supplier);
+        checkSig(d.supplier);
+        signer = d.supplier;
         nd = { ...d, dispatchedReplacementQty: q, dispatchReplacementDocHash: message.docHash, status: "ReplacementDispatched" };
-        event = ev("ReplacementDispatched", { dispatchedQty: q, docHash: message.docHash });
+        event = ev("ReplacementDispatched", { dispatchedQty: q, dispatchReplacementDocHash: message.docHash });
         break;
       }
       case "confirmReplacementReceiptWithSig": {
+        openAnd("ReplacementDispatched");
+        need(sameAddr(sender, d.receiver), "ERR_UNAUTHORIZED_CALLER", "Caller is not designated receiver");
+        need(BigInt(message.round) === 2n, "ERR_INVALID_ROUND", "Expected round 2");
         const q = Number(message.actualReceivedQty);
-        if (q > d.dispatchedReplacementQty) {
-          revert("ERR_OVERDELIVERY", `actualReceivedQty (${q}) exceeds dispatchedReplacementQty (${d.dispatchedReplacementQty})`);
-        }
-        const remaining = d.shippedQty - d.receivedQty - q;
-        nd = { ...d, confirmedReplacementQty: q, receiptDocHashes: [d.receiptDocHashes[0], message.docHash],
-               status: remaining === 0 ? "Closed" : "PartialShortage" };
-        event = remaining === 0 ? ev("DeliveryClosed", { totalReceivedQty: d.receivedQty + q })
-                                : ev("PartialReplacementReceived", { actualReceivedQty: q, remainingShortage: remaining });
+        need(q <= d.dispatchedReplacementQty, "ERR_OVERDELIVERY", "actualReceivedQty exceeds dispatchedReplacementQty");
+        timeAndNonce(d.receiver);
+        checkSig(d.receiver);
+        signer = d.receiver;
+        const total = d.receivedQty + q;
+        const remaining = d.shippedQty - total;
+        nd = { ...d, confirmedReplacementQty: q, remainingShortage: remaining,
+               receiptDocHashes: [d.receiptDocHashes[0], message.docHash], status: remaining === 0 ? "Closed" : "PartialShortage" };
+        event = remaining === 0 ? ev("DeliveryClosed", { totalReceivedQty: total, round: 2, receiptDocHash: message.docHash })
+                                : ev("PartialReplacementReceived", { actualReceivedQty: q, remainingShortage: remaining, receiptDocHash: message.docHash });
         break;
       }
       default: revert("ERR_UNKNOWN_ACTION", action);

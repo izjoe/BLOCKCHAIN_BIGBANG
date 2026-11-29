@@ -34,7 +34,14 @@ export class ChainBackend {
     window.ethereum.on?.("chainChanged", cb);
   }
 
+  // Mở bảng chọn tài khoản của MetaMask (cả khi trang đã kết nối) để cấp quyền thêm tài khoản,
+  // vd. các tài khoản Anvil vừa nhập. Ví không hỗ trợ thì dùng eth_requestAccounts như cũ.
   async connect() {
+    try {
+      await window.ethereum.request({ method: "wallet_requestPermissions", params: [{ eth_accounts: {} }] });
+    } catch (e) {
+      if (e?.code === 4001) throw e;   // người dùng bấm Hủy
+    }
     await this.provider.send("eth_requestAccounts", []);
     this.signer = await this.provider.getSigner();
     return this.signer.getAddress();

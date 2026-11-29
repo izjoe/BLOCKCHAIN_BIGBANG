@@ -7,12 +7,15 @@
 //  B. scenarios.json: chạy từng executionSteps trên contract giả lập, so trạng thái + event + số lượng cuối
 //  C. negative_fixtures.json: dựng setupSteps, chạy attackStep theo signing.mode, so mã lỗi,
 //     expectedPostState và nonce không đổi
-//  D. Luật riêng của DApp chưa có trong fixture
+//  D. Luật của contract chưa có ca trong fixture: giả lập phải xử lý giống DeliveryReconciliation.vy
+//  E. Khớp contract đã phát hành: ABI, TYPEHASH, hằng STATUS_*, mã lỗi, tham số gọi hàm, struct, event
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ethers } from "../vendor/ethers.min.js";
 import { MockBackend, MOCK_CHAIN_ID, MOCK_CONTRACT } from "../js/backend-mock.js";
-import { ACTIONS, EIP712_DOMAIN } from "../js/config.js";
+import { ACTIONS, EIP712_DOMAIN, EIP712_TYPES, STATUS, ERROR_TEXT, CALL_ARGS, mapDelivery } from "../js/config.js";
+import { ABI } from "../js/abi.js";
+import { DEPLOYMENTS } from "../js/deployments.js";
 import { encodeDeliveryId, docHashOf, buildTypedData, typedDigest, recoverSigner } from "../js/eip712.js";
 import { buildDocument } from "../js/docs.js";
 import { findFixtureDir } from "../tools/build_demo_fixture.mjs";
@@ -153,22 +156,113 @@ for (const f of negatives.fixtures) {
   ok(`${f.fixtureId} ${f.name} → ${f.expectedErrorCode}`, problems.length === 0, problems.join("; "));
 }
 
-// ------------------------------------------------------------------ D. luật riêng của DApp
-console.log("\nD. Luật DApp giả lập chưa có trong fixture");
+// ------------------------------------------------------------------ D. luật contract chưa có ca trong fixture
+console.log("\nD. Luật của DeliveryReconciliation.vy chưa có ca trong fixture (giả lập phải khớp)");
+const codeOf = async (fn) => { try { await fn(); return null; } catch (e) { return e.code ?? e.message; } };
 {
   const b = fresh();
   const s11 = scenarios.scenarios.find((s) => s.scenarioId === "S11");
   await runStep(b, s11.executionSteps[0]); await runStep(b, s11.executionSteps[1]);
   const propose = { ...s11.executionSteps[2], parameters: { ...s11.executionSteps[2].parameters, proposedQty: 3 } };
-  let code = null;
-  try { await runStep(b, propose); } catch (e) { code = e.code; }
-  ok("Đề xuất bù ít hơn lượng thiếu ban đầu bị từ chối (agent.md: phải bằng toàn bộ phần thiếu)", code === "ERR_INVALID_REPLACEMENT_QTY", `(nhận ${code})`);
-  const round = { ...s11.executionSteps[2] };
-  await runStep(b, round); await runStep(b, s11.executionSteps[3]);
+  let code = await codeOf(() => runStep(b, propose));
+  ok("Đề xuất bù khác lượng thiếu ban đầu → ERR_INVALID_PROPOSAL_QTY", code === "ERR_INVALID_PROPOSAL_QTY", `(nhận ${code})`);
+  await runStep(b, s11.executionSteps[2]); await runStep(b, s11.executionSteps[3]);
   const wrongRound = { ...s11.executionSteps[4], parameters: { ...s11.executionSteps[4].parameters, round: 1 } };
-  code = null;
-  try { await runStep(b, wrongRound); } catch (e) { code = e.code; }
-  ok("Xuất bù ký với round 1 thay vì 2 bị từ chối", code === "ERR_INVALID_STATE_ORDER", `(nhận ${code})`);
+  code = await codeOf(() => runStep(b, wrongRound));
+  ok("Xuất bù với round 1 → ERR_INVALID_ROUND", code === "ERR_INVALID_ROUND", `(nhận ${code})`);
+}
+{
+  const b = fresh();
+  const s01 = scenarios.scenarios.find((s) => s.scenarioId === "S01").executionSteps[0];
+  // contract không có danh sách nhà cung cấp: ví nào khai xuất thì là nhà cung cấp của phiếu đó
+  const asStranger = { ...s01, callerAddress: b.accounts[2].address, signing: { ...s01.signing, expectedSignerAddress: b.accounts[2].address } };
+  let code = await codeOf(() => runStep(b, asStranger));
+  ok("Ví bất kỳ được khai xuất và trở thành nhà cung cấp của phiếu", code === null && (await b.getDelivery(s01.parameters.deliveryId)).supplier === b.accounts[2].address, `(nhận ${code})`);
+  const b2 = fresh();
+  const selfReceiver = { ...s01, parameters: { ...s01.parameters, receiver: s01.callerAddress } };
+  code = await codeOf(() => runStep(b2, selfReceiver));
+  ok("Kho nhận trùng nhà cung cấp → ERR_INVALID_PARTICIPANT", code === "ERR_INVALID_PARTICIPANT", `(nhận ${code})`);
+  b2.setAccountByAddress(s01.callerAddress);
+  code = await codeOf(async () => {
+    const m = { ...s01.parameters, nonce: 0n, deadline: 0n };
+    const sig = await signAs(b2, walletOf(b2, s01.callerAddress), s01.functionName, m);
+    await b2.send(s01.functionName, m, sig);
+  });
+  ok("deadline = 0 bị từ chối (contract yêu cầu block.timestamp ≤ deadline)", code === "ERR_DEADLINE_EXPIRED", `(nhận ${code})`);
+  code = await codeOf(() => runStep(b2, { ...s01, parameters: { ...s01.parameters, itemCode: "" } }));
+  ok("itemCode rỗng → ERR_INVALID_ITEM_CODE", code === "ERR_INVALID_ITEM_CODE", `(nhận ${code})`);
+}
+
+// ------------------------------------------------------------------ E. khớp contract đã phát hành
+console.log("\nE. Khớp contract đã phát hành (shared/ + blockchain/contracts/)");
+{
+  const repo = join(DIR, "..", "..", "..");
+  const sharedAbi = JSON.parse(readFileSync(join(repo, "shared", "DeliveryReconciliation.abi.json"), "utf8"));
+  const realAbi = Array.isArray(sharedAbi) ? sharedAbi : sharedAbi.abi;
+  ok("js/abi.js trùng shared/DeliveryReconciliation.abi.json (đã chạy tools/sync_contract.mjs)", JSON.stringify(ABI) === JSON.stringify(realAbi));
+  const vy = readFileSync(join(repo, "blockchain", "contracts", "DeliveryReconciliation.vy"), "utf8");
+  const iface = new ethers.Interface(ABI);
+
+  // kiểu ký EIP-712: chuỗi TYPEHASH trong contract = encodeType của DApp
+  for (const [action, types] of Object.entries(EIP712_TYPES)) {
+    const enc = ethers.TypedDataEncoder.from(types).encodeType(Object.keys(types)[0]);
+    ok(`TYPEHASH ${Object.keys(types)[0]} trùng contract`, vy.includes(`"${enc}"`));
+  }
+  ok(`domain name/version trùng contract`, vy.includes(`= "${EIP712_DOMAIN.name}"`) && vy.includes(`= "${EIP712_DOMAIN.version}"`));
+
+  // trạng thái: hằng STATUS_* trong contract
+  const vyStatus = Object.fromEntries([...vy.matchAll(/STATUS_([A-Z_]+): public\(constant\(uint8\)\) = (\d+)/g)].map((m) => [m[1], Number(m[2])]));
+  const snake = (k) => k.replace(/([a-z])([A-Z])/g, "$1_$2").toUpperCase();
+  ok("giá trị STATUS trùng hằng STATUS_* của contract", Object.entries(STATUS).every(([k, v]) => vyStatus[snake(k)] === v.value), JSON.stringify(vyStatus));
+
+  // mã lỗi: mọi ERR_* trong contract đều có câu tiếng Việt
+  const vyErr = [...new Set([...vy.matchAll(/"(ERR_[A-Z0-9_]+):/g)].map((m) => m[1]))];
+  const missing = vyErr.filter((c) => !ERROR_TEXT[c]);
+  ok(`có câu tiếng Việt cho ${vyErr.length} mã lỗi của contract`, missing.length === 0, missing.join(","));
+
+  // CALL_ARGS mã hóa được calldata đúng thứ tự tham số của ABI
+  const sample = { deliveryId: S21.deliveryId, receiver: S21.participants.receiver, itemCode: "STEEL-BOLT-M8",
+    shippedQty: 100n, receivedQty: 95n, proposedQty: 5n, dispatchedQty: 5n, actualReceivedQty: 3n,
+    docHash: docs.goodsDispatchNoteRound1.docHash, nonce: 7n, deadline: 1893456000n, round: 2n };
+  const vrs = { v: 27, r: "0x" + "11".repeat(32), s: "0x" + "22".repeat(32) };
+  for (const action of Object.keys(ACTIONS)) {
+    const args = CALL_ARGS[action](sample, vrs, S21.participants.supplier);
+    let decoded = null;
+    try { decoded = iface.decodeFunctionData(action, iface.encodeFunctionData(action, args)); } catch (e) { decoded = e.message; }
+    const fn = iface.getFunction(action);
+    const good = Array.isArray(decoded) || typeof decoded?.length === "number";
+    const named = good && fn.inputs.every((inp, i) => {
+      const want = { supplier: S21.participants.supplier, receiver: inp.name === "receiver" && action === "confirmReceiptWithSig" ? S21.participants.supplier : undefined }[inp.name];
+      return want === undefined || String(decoded[i]).toLowerCase() === String(want).toLowerCase();
+    });
+    ok(`CALL_ARGS ${action}: ${fn.inputs.length} tham số mã hóa được theo ABI`, good && named, typeof decoded === "string" ? decoded : "");
+  }
+  // mapDelivery đọc đúng struct Delivery trả về từ getDelivery
+  const fake = [S21.deliveryId, S21.participants.supplier, S21.participants.receiver, "STEEL-BOLT-M8", 100, 95, 5, 5, 3, 2,
+    docs.goodsDispatchNoteRound1.docHash, ethers.ZeroHash, docs.replacementDispatchNoteRound2.docHash,
+    [docs.warehouseIntakeReportRound1.docHash, docs.replacementIntakeReportRound2.docHash], 6];
+  const ret = iface.decodeFunctionResult("getDelivery", iface.encodeFunctionResult("getDelivery", [fake]))[0];
+  const m = mapDelivery(ret);
+  ok("mapDelivery đọc đúng struct getDelivery", m.status === "PartialShortage" && m.shippedQty === 100 && m.receivedQty === 95 &&
+    m.confirmedReplacementQty === 3 && m.remainingShortage === 2 && m.itemCode === "STEEL-BOLT-M8" && m.exists &&
+    m.receiptDocHashes[1] === docs.replacementIntakeReportRound2.docHash && m.supplier === S21.participants.supplier);
+  const empty = mapDelivery(iface.decodeFunctionResult("getDelivery", iface.encodeFunctionResult("getDelivery",
+    [[ethers.ZeroHash, ethers.ZeroAddress, ethers.ZeroAddress, "", 0, 0, 0, 0, 0, 0, ethers.ZeroHash, ethers.ZeroHash, ethers.ZeroHash, [ethers.ZeroHash, ethers.ZeroHash], 0]]))[0]);
+  ok("mapDelivery: status 0 (Unset) = phiếu chưa tồn tại", empty.exists === false);
+  // event mà giả lập phát ra có trong ABI, và tên tham số trùng ABI
+  const evNames = new Set(iface.fragments.filter((f) => f.type === "event").map((f) => f.name));
+  const b = fresh();
+  for (const st of S21.executionSteps) await runStep(b, st);
+  const s11 = scenarios.scenarios.find((s) => s.scenarioId === "S11");
+  for (const st of s11.executionSteps) await runStep(b, st);
+  const badEv = b.state.events.filter((e) => {
+    if (!evNames.has(e.name)) return true;
+    const inputs = iface.getEvent(e.name).inputs.map((i) => i.name);
+    return Object.keys(e.args).some((k) => !inputs.includes(k));
+  });
+  ok("event của giả lập có trong ABI, tên tham số trùng ABI", badEv.length === 0, badEv.map((e) => e.name).join(","));
+  ok("địa chỉ Anvil trong js/deployments.js = shared/network_config.json",
+    DEPLOYMENTS.anvil.contractAddress === JSON.parse(readFileSync(join(repo, "shared", "network_config.json"), "utf8")).networks.anvil.contractAddress);
 }
 
 console.log(`\n${pass} đạt, ${fail} lỗi`);
