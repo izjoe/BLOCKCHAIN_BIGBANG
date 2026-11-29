@@ -1,0 +1,391 @@
+{
+  "project": "IS355 - Blockchain Delivery Reconciliation",
+  "group": "Group 04 - BIGBANG",
+  "ownerTask": "Task Dataset, Fixture & Đặc tả dữ liệu",
+  "sharedConsumers": [
+    "Task Smart Contract, Ape & Sepolia",
+    "Task DApp & Workflow",
+    "Task Demo, README & Slide",
+    "Task Scope & Báo cáo"
+  ],
+  "specification": "Unified EIP-712 Schema, Canonical Document Bytes & Hash Rules v3.0",
+  "roundConvention": {
+    "indexing": "1-based",
+    "values": {
+      "1": "Initial delivery dispatch & first warehouse intake count",
+      "2": "Agreed replacement dispatch & warehouse replacement intake count"
+    },
+    "note": "Fixed 1-based integer (`uint256`) shared identically by dataset generator, Vyper contract, Ape tests, and DApp signing UI."
+  },
+  "hashRules": {
+    "deliveryIdRule": "keccak256(utf8(\"BIGBANG-IS355-DELIVERY-{scenarioId}-{itemCode}-{batchNum:04d}\")) -> bytes32",
+    "canonicalJsonRule": "utf8(json.dumps(document, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=False))",
+    "documentHashRule": "keccak256(canonicalJsonBytes) -> bytes32",
+    "eip712DigestRule": "keccak256(0x1901 || domainSeparator || hashStruct(message))",
+    "domainSeparator": "0x6c48f2a77ac52cb5ff7f3022bf58c13e5e8d2b33feda21498a7ecc69e5e0e6ce"
+  },
+  "domain": {
+    "name": "DeliveryReconciliation",
+    "version": "1.0",
+    "chainId": 31337,
+    "verifyingContract": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+  },
+  "types": {
+    "EIP712Domain": [
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "name": "version",
+        "type": "string"
+      },
+      {
+        "name": "chainId",
+        "type": "uint256"
+      },
+      {
+        "name": "verifyingContract",
+        "type": "address"
+      }
+    ],
+    "DeliveryDispatch": [
+      {
+        "name": "deliveryId",
+        "type": "bytes32"
+      },
+      {
+        "name": "receiver",
+        "type": "address"
+      },
+      {
+        "name": "itemCode",
+        "type": "string"
+      },
+      {
+        "name": "shippedQty",
+        "type": "uint256"
+      },
+      {
+        "name": "docHash",
+        "type": "bytes32"
+      },
+      {
+        "name": "nonce",
+        "type": "uint256"
+      },
+      {
+        "name": "deadline",
+        "type": "uint256"
+      }
+    ],
+    "ReceivingReport": [
+      {
+        "name": "deliveryId",
+        "type": "bytes32"
+      },
+      {
+        "name": "receivedQty",
+        "type": "uint256"
+      },
+      {
+        "name": "round",
+        "type": "uint256"
+      },
+      {
+        "name": "docHash",
+        "type": "bytes32"
+      },
+      {
+        "name": "nonce",
+        "type": "uint256"
+      },
+      {
+        "name": "deadline",
+        "type": "uint256"
+      }
+    ],
+    "ReplacementProposal": [
+      {
+        "name": "deliveryId",
+        "type": "bytes32"
+      },
+      {
+        "name": "proposedQty",
+        "type": "uint256"
+      },
+      {
+        "name": "round",
+        "type": "uint256"
+      },
+      {
+        "name": "docHash",
+        "type": "bytes32"
+      },
+      {
+        "name": "nonce",
+        "type": "uint256"
+      },
+      {
+        "name": "deadline",
+        "type": "uint256"
+      }
+    ],
+    "ReplacementDispatch": [
+      {
+        "name": "deliveryId",
+        "type": "bytes32"
+      },
+      {
+        "name": "dispatchedQty",
+        "type": "uint256"
+      },
+      {
+        "name": "round",
+        "type": "uint256"
+      },
+      {
+        "name": "docHash",
+        "type": "bytes32"
+      },
+      {
+        "name": "nonce",
+        "type": "uint256"
+      },
+      {
+        "name": "deadline",
+        "type": "uint256"
+      }
+    ],
+    "ReplacementReceipt": [
+      {
+        "name": "deliveryId",
+        "type": "bytes32"
+      },
+      {
+        "name": "actualReceivedQty",
+        "type": "uint256"
+      },
+      {
+        "name": "round",
+        "type": "uint256"
+      },
+      {
+        "name": "docHash",
+        "type": "bytes32"
+      },
+      {
+        "name": "nonce",
+        "type": "uint256"
+      },
+      {
+        "name": "deadline",
+        "type": "uint256"
+      }
+    ]
+  },
+  "sampleCommercialDocuments": {
+    "goodsDispatchNoteRound1": {
+      "document": {
+        "documentType": "GoodsDispatchNote",
+        "documentNumber": "GDN-2026-S21",
+        "round": 1,
+        "poReference": "PO-UIT-2026-021",
+        "supplierAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiverAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "itemCode": "STEEL-BOLT-M8",
+        "shippedQty": 100,
+        "unit": "PCS"
+      },
+      "canonicalJsonString": "{\"documentNumber\":\"GDN-2026-S21\",\"documentType\":\"GoodsDispatchNote\",\"itemCode\":\"STEEL-BOLT-M8\",\"poReference\":\"PO-UIT-2026-021\",\"receiverAddress\":\"0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC\",\"round\":1,\"shippedQty\":100,\"supplierAddress\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"unit\":\"PCS\"}",
+      "canonicalJsonBytesHex": "0x7b22646f63756d656e744e756d626572223a2247444e2d323032362d533231222c22646f63756d656e7454797065223a22476f6f647344697370617463684e6f7465222c226974656d436f6465223a22535445454c2d424f4c542d4d38222c22706f5265666572656e6365223a22504f2d5549542d323032362d303231222c22726563656976657241646472657373223a22307833433434436444644236613930306661326235383564643239396530336431324641343239334243222c22726f756e64223a312c2273686970706564517479223a3130302c22737570706c69657241646472657373223a22307837303939373937304335313831326463334130313043376430316235306530643137646337394338222c22756e6974223a22504353227d",
+      "docHash": "0xe4fa7c3a5d112bae37fb1943d25e6c390adbc8147a9f462392b8ed91d9eba273",
+      "onChainComparisonField": "deliveries[deliveryId].dispatchDocHash"
+    },
+    "warehouseIntakeReportRound1": {
+      "document": {
+        "documentType": "WarehouseIntakeReport",
+        "documentNumber": "WIR-2026-S21-R1",
+        "linkedDeliveryId": "0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b",
+        "round": 1,
+        "warehouseCode": "WH-MFG-02",
+        "declaredShippedQty": 100,
+        "actualReceivedQty": 95,
+        "shortageQty": 5
+      },
+      "canonicalJsonString": "{\"actualReceivedQty\":95,\"declaredShippedQty\":100,\"documentNumber\":\"WIR-2026-S21-R1\",\"documentType\":\"WarehouseIntakeReport\",\"linkedDeliveryId\":\"0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b\",\"round\":1,\"shortageQty\":5,\"warehouseCode\":\"WH-MFG-02\"}",
+      "canonicalJsonBytesHex": "0x7b2261637475616c5265636569766564517479223a39352c226465636c6172656453686970706564517479223a3130302c22646f63756d656e744e756d626572223a225749522d323032362d5332312d5231222c22646f63756d656e7454797065223a2257617265686f757365496e74616b655265706f7274222c226c696e6b656444656c69766572794964223a22307865666566653233326131613438353930333136393932353866643630383936646638643462376362666138383062376333613434636533613237653137333362222c22726f756e64223a312c2273686f7274616765517479223a352c2277617265686f757365436f6465223a2257482d4d46472d3032227d",
+      "docHash": "0x5563d571d1f134a8b329ae4aef859e15974d49c54c71fc06a66d21b38b96380e",
+      "onChainComparisonField": "deliveries[deliveryId].receiptDocHashes[0]"
+    },
+    "replacementDispatchNoteRound2": {
+      "document": {
+        "documentType": "ReplacementDispatchNote",
+        "documentNumber": "RDN-2026-S21-R2",
+        "linkedDeliveryId": "0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b",
+        "round": 2,
+        "supplierAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "itemCode": "STEEL-BOLT-M8",
+        "dispatchedQty": 5,
+        "unit": "PCS"
+      },
+      "canonicalJsonString": "{\"dispatchedQty\":5,\"documentNumber\":\"RDN-2026-S21-R2\",\"documentType\":\"ReplacementDispatchNote\",\"itemCode\":\"STEEL-BOLT-M8\",\"linkedDeliveryId\":\"0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b\",\"round\":2,\"supplierAddress\":\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\",\"unit\":\"PCS\"}",
+      "canonicalJsonBytesHex": "0x7b2264697370617463686564517479223a352c22646f63756d656e744e756d626572223a2252444e2d323032362d5332312d5232222c22646f63756d656e7454797065223a225265706c6163656d656e7444697370617463684e6f7465222c226974656d436f6465223a22535445454c2d424f4c542d4d38222c226c696e6b656444656c69766572794964223a22307865666566653233326131613438353930333136393932353866643630383936646638643462376362666138383062376333613434636533613237653137333362222c22726f756e64223a322c22737570706c69657241646472657373223a22307837303939373937304335313831326463334130313043376430316235306530643137646337394338222c22756e6974223a22504353227d",
+      "docHash": "0xb72676fb14fcc3414a055c16f248ae836b411c9497da74f85d236bfb3dad3574",
+      "onChainComparisonField": "deliveries[deliveryId].dispatchReplacementDocHash"
+    },
+    "replacementIntakeReportRound2": {
+      "document": {
+        "documentType": "ReplacementIntakeReport",
+        "documentNumber": "WIR-2026-S21-R2",
+        "linkedDeliveryId": "0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b",
+        "round": 2,
+        "warehouseCode": "WH-MFG-02",
+        "dispatchedReplacementQty": 5,
+        "actualReplacementReceivedQty": 3,
+        "remainingOpenShortageQty": 2
+      },
+      "canonicalJsonString": "{\"actualReplacementReceivedQty\":3,\"dispatchedReplacementQty\":5,\"documentNumber\":\"WIR-2026-S21-R2\",\"documentType\":\"ReplacementIntakeReport\",\"linkedDeliveryId\":\"0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b\",\"remainingOpenShortageQty\":2,\"round\":2,\"warehouseCode\":\"WH-MFG-02\"}",
+      "canonicalJsonBytesHex": "0x7b2261637475616c5265706c6163656d656e745265636569766564517479223a332c22646973706174636865645265706c6163656d656e74517479223a352c22646f63756d656e744e756d626572223a225749522d323032362d5332312d5232222c22646f63756d656e7454797065223a225265706c6163656d656e74496e74616b655265706f7274222c226c696e6b656444656c69766572794964223a22307865666566653233326131613438353930333136393932353866643630383936646638643462376362666138383062376333613434636533613237653137333362222c2272656d61696e696e674f70656e53686f7274616765517479223a322c22726f756e64223a322c2277617265686f757365436f6465223a2257482d4d46472d3032227d",
+      "docHash": "0xb9f74b8f263d4a047a4a4580ce4bc4cd5dd48bc631e21512bd55822974c41255",
+      "onChainComparisonField": "deliveries[deliveryId].receiptDocHashes[1]"
+    }
+  },
+  "signedTestVectors": {
+    "supplierDispatchVectorRound1": {
+      "primaryType": "DeliveryDispatch",
+      "signer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "message": {
+        "deliveryId": "0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "itemCode": "STEEL-BOLT-M8",
+        "shippedQty": 100,
+        "docHash": "0xe4fa7c3a5d112bae37fb1943d25e6c390adbc8147a9f462392b8ed91d9eba273",
+        "nonce": 0,
+        "deadline": 1893456000
+      },
+      "structHash": "0xff31673587d63a280cde77c54877e143ef5c76a1526491b4b76f09dcd89763ef",
+      "eip712Digest": "0x829997f48be50ce3da8dc321eb493b256e190a958c683c4db2a11586b61eebc7",
+      "signature": {
+        "v": 28,
+        "r": "0xd0333f4436d667e4c49ef794d355318b82a3545038c4a17008a9135500167035",
+        "s": "0x1cdd0da4185674c3a3d9108b30f4aebe9f167fc2268b581190f895cc250a4412",
+        "signature": "0xd0333f4436d667e4c49ef794d355318b82a3545038c4a17008a91355001670351cdd0da4185674c3a3d9108b30f4aebe9f167fc2268b581190f895cc250a44121c"
+      }
+    },
+    "receiverIntakeVectorRound1": {
+      "primaryType": "ReceivingReport",
+      "signer": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "message": {
+        "deliveryId": "0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b",
+        "receivedQty": 95,
+        "round": 1,
+        "docHash": "0x5563d571d1f134a8b329ae4aef859e15974d49c54c71fc06a66d21b38b96380e",
+        "nonce": 0,
+        "deadline": 1893456000
+      },
+      "structHash": "0x16756ddb312eb605f7ddab2affedffb67a78a1b84f788b06cda7a07294dccfa5",
+      "eip712Digest": "0x4a8630ae1e231a89e2a845632cb0f2364334d74342c371978afe084aa5a7d842",
+      "signature": {
+        "v": 27,
+        "r": "0x0c469e57416e2eb5b2b17aa4aa1f85a21d6be6f148eaba469ce7a3339cf31898",
+        "s": "0x53ba4e2b648c62f990b7b8d9b9cb57299c59d38e49c5c085ab4e1ae1c2defc21",
+        "signature": "0x0c469e57416e2eb5b2b17aa4aa1f85a21d6be6f148eaba469ce7a3339cf3189853ba4e2b648c62f990b7b8d9b9cb57299c59d38e49c5c085ab4e1ae1c2defc211b"
+      }
+    },
+    "supplierReplacementDispatchVectorRound2": {
+      "primaryType": "ReplacementDispatch",
+      "signer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "message": {
+        "deliveryId": "0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b",
+        "dispatchedQty": 5,
+        "round": 2,
+        "docHash": "0xb72676fb14fcc3414a055c16f248ae836b411c9497da74f85d236bfb3dad3574",
+        "nonce": 0,
+        "deadline": 1893456000
+      },
+      "structHash": "0xd0e0ddc68bfe8dabe15226379253fb451a76c327c60526603a3984877b7f7740",
+      "eip712Digest": "0x18bd8da57f71fc459187ddab593609f7c23e6a4dca55c645c28c91643e4c772e",
+      "signature": {
+        "v": 28,
+        "r": "0x3d0571091ae23434c418407f9665b6783c17041db1f92c708439bda21076c572",
+        "s": "0x2b69bc0b9b92a7e98f6e5a651774b610f3621013874982987011de7dd2cfa65d",
+        "signature": "0x3d0571091ae23434c418407f9665b6783c17041db1f92c708439bda21076c5722b69bc0b9b92a7e98f6e5a651774b610f3621013874982987011de7dd2cfa65d1c"
+      }
+    },
+    "receiverReplacementIntakeVectorRound2": {
+      "primaryType": "ReplacementReceipt",
+      "signer": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "message": {
+        "deliveryId": "0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b",
+        "actualReceivedQty": 3,
+        "round": 2,
+        "docHash": "0xb9f74b8f263d4a047a4a4580ce4bc4cd5dd48bc631e21512bd55822974c41255",
+        "nonce": 0,
+        "deadline": 1893456000
+      },
+      "structHash": "0x76ca22f873065a1a66de36449eef0a9d917c715fa75361de74adbf77e88d1c68",
+      "eip712Digest": "0x658e811be1af9a21a4a372a17bf9956f96676ee139d0227267954b7eeae88a6d",
+      "signature": {
+        "v": 27,
+        "r": "0xa55c14fbf1bf5c211068f4c05fea01b8f4dc6db7c5f4aafb68648271d070a2f9",
+        "s": "0x56b296f2d2b4359526c0473b4dde6e8c5c04bc74ade7d602133857830e189c8d",
+        "signature": "0xa55c14fbf1bf5c211068f4c05fea01b8f4dc6db7c5f4aafb68648271d070a2f956b296f2d2b4359526c0473b4dde6e8c5c04bc74ade7d602133857830e189c8d1b"
+      }
+    }
+  },
+  "documentResponsibilityMatrix": [
+    {
+      "step": "Bước 1 (Round 1)",
+      "documentName": "Phiếu Xuất Kho (Goods Dispatch Note)",
+      "dataOwnerResponsibility": "Nhà Cung Ứng chịu trách nhiệm số xuất (shippedQty)",
+      "whoAuthors_Lap": "Điều vận Nhà Cung Ứng",
+      "whoSigns_Ky": "Ví Supplier ký EIP-712 DeliveryDispatch (round=1)",
+      "whoSubmits_Gui": "Supplier / DApp gọi createDelivery / createDeliveryWithSig()",
+      "whoStoresAndWhere_Luu": "On-chain: shippedQty + dispatchDocHash; Off-chain: ERP Supplier",
+      "comparisonHashField": "dispatchDocHash"
+    },
+    {
+      "step": "Bước 2 (Round 1)",
+      "documentName": "Biên Bản Kiểm Đếm Đợt 1 (Warehouse Intake Report)",
+      "dataOwnerResponsibility": "Kho Nhà Máy chịu trách nhiệm số nhận lần 1 (receivedQty)",
+      "whoAuthors_Lap": "Nhân viên kiểm đếm Kho",
+      "whoSigns_Ky": "Ví Receiver ký EIP-712 ReceivingReport (round=1)",
+      "whoSubmits_Gui": "Kho / DApp gọi confirmReceipt / confirmReceiptWithSig()",
+      "whoStoresAndWhere_Luu": "On-chain: receivedQty + receiptDocHashes[0]; Off-chain: Lưu tại Kho",
+      "comparisonHashField": "receiptDocHashes[0]"
+    },
+    {
+      "step": "Bước 3 (Round 2)",
+      "documentName": "Đề Xuất Bù Hàng (Replenishment Proposal)",
+      "dataOwnerResponsibility": "Nhà Cung Ứng đề xuất lượng bù (proposedQty)",
+      "whoAuthors_Lap": "Điều phối Nhà Cung Ứng",
+      "whoSigns_Ky": "Ví Supplier ký proposeReplacement / ReplacementProposal (round=2)",
+      "whoSubmits_Gui": "Supplier gọi proposeReplacement()",
+      "whoStoresAndWhere_Luu": "On-chain: proposedReplacementQty (lưu tách biệt)",
+      "comparisonHashField": "proposalDocHash"
+    },
+    {
+      "step": "Bước 5 (Round 2 - MỚI)",
+      "documentName": "Phiếu Ký Xuất Bù (Replacement Dispatch Note)",
+      "dataOwnerResponsibility": "Nhà Cung Ứng ký xác nhận số xuất bù khớp lượng đã duyệt (dispatchedQty)",
+      "whoAuthors_Lap": "Điều vận Nhà Cung Ứng",
+      "whoSigns_Ky": "Ví Supplier ký EIP-712 ReplacementDispatch (round=2)",
+      "whoSubmits_Gui": "Supplier / Relayer gọi dispatchReplacementWithSig()",
+      "whoStoresAndWhere_Luu": "On-chain: dispatchedReplacementQty + dispatchReplacementDocHash; Off-chain: JSON xuất bù",
+      "comparisonHashField": "dispatchReplacementDocHash"
+    },
+    {
+      "step": "Bước 6 (Round 2)",
+      "documentName": "Biên Bản Thực Nhận Đợt Bù (Replacement Intake Report)",
+      "dataOwnerResponsibility": "Kho Nhà Máy chịu trách nhiệm số thực nhận khi bù (actualReceivedQty)",
+      "whoAuthors_Lap": "Nhân viên kiểm đếm Kho (đợt bù)",
+      "whoSigns_Ky": "Ví Receiver ký EIP-712 ReplacementReceipt (round=2)",
+      "whoSubmits_Gui": "Kho gọi confirmReplacementReceipt()",
+      "whoStoresAndWhere_Luu": "On-chain: confirmedReplacementQty + receiptDocHashes[1] + status; Off-chain: Kho",
+      "comparisonHashField": "receiptDocHashes[1]"
+    }
+  ],
+  "fixtureInterface": "fixture_interface.json",
+  "vectorUsage": "Fixed sample domain only. Runtime fixtures sign against the active deployment and its current nonce."
+}

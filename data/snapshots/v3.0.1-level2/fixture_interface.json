@@ -1,0 +1,117 @@
+{
+  "version": "3.0.1-level2",
+  "abiStatus": "Proposed interface for TV2 implementation and verification against compiled ABI",
+  "unsignedMethods": {
+    "proposeReplacement": [
+      "deliveryId",
+      "proposedQty",
+      "docHash"
+    ],
+    "acceptReplacement": [
+      "deliveryId"
+    ]
+  },
+  "signedMethods": {
+    "createDeliveryWithSig": {
+      "primaryType": "DeliveryDispatch",
+      "round": null,
+      "abiArgumentOrder": [
+        "deliveryId",
+        "receiver",
+        "itemCode",
+        "shippedQty",
+        "docHash",
+        "nonce",
+        "deadline",
+        "supplier",
+        "v",
+        "r",
+        "s"
+      ],
+      "messageFieldOrder": [
+        "deliveryId",
+        "receiver",
+        "itemCode",
+        "shippedQty",
+        "docHash",
+        "nonce",
+        "deadline"
+      ]
+    },
+    "confirmReceiptWithSig": {
+      "primaryType": "ReceivingReport",
+      "round": 1,
+      "abiArgumentOrder": [
+        "deliveryId",
+        "receivedQty",
+        "round",
+        "docHash",
+        "nonce",
+        "deadline",
+        "receiver",
+        "v",
+        "r",
+        "s"
+      ],
+      "messageFieldOrder": [
+        "deliveryId",
+        "receivedQty",
+        "round",
+        "docHash",
+        "nonce",
+        "deadline"
+      ]
+    },
+    "dispatchReplacementWithSig": {
+      "primaryType": "ReplacementDispatch",
+      "round": 2,
+      "abiArgumentOrder": [
+        "deliveryId",
+        "dispatchedQty",
+        "round",
+        "docHash",
+        "nonce",
+        "deadline",
+        "v",
+        "r",
+        "s"
+      ],
+      "messageFieldOrder": [
+        "deliveryId",
+        "dispatchedQty",
+        "round",
+        "docHash",
+        "nonce",
+        "deadline"
+      ]
+    },
+    "confirmReplacementReceiptWithSig": {
+      "primaryType": "ReplacementReceipt",
+      "round": 2,
+      "abiArgumentOrder": [
+        "deliveryId",
+        "actualReceivedQty",
+        "round",
+        "docHash",
+        "nonce",
+        "deadline",
+        "v",
+        "r",
+        "s"
+      ],
+      "messageFieldOrder": [
+        "deliveryId",
+        "actualReceivedQty",
+        "round",
+        "docHash",
+        "nonce",
+        "deadline"
+      ]
+    }
+  },
+  "domainPolicy": "Use deployment chainId and verifyingContract, with name and version from eip712_schemas.json. The sample domain is for fixed cryptographic vectors only.",
+  "rolePolicy": "The assigned supplier or receiver is both caller and signer.",
+  "noncePolicy": "Read getNonce(expectedSigner) just before signing. Consume the nonce only on a successful signed call.",
+  "deadlinePolicy": "Use current block timestamp plus 3600 seconds for valid calls and minus 1 second for the expiration fixture.",
+  "proposalPolicy": "The proposal is a role-authenticated transaction. Its typed schema may be used as a reference and is not a required signature for step 3."
+}

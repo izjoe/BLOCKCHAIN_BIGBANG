@@ -1,0 +1,2504 @@
+{
+  "project": "IS355 - Blockchain Delivery Reconciliation",
+  "group": "Group 04 - BIGBANG",
+  "version": "3.0.1-level2-core",
+  "seed": 20260355,
+  "roundConvention": "1-based (1=Initial, 2=Replacement)",
+  "syntheticDesignDisclaimer": "50% Complete (10/20) and 50% Shortage (10/20) is an intentional synthetic balanced design, not an industrial failure rate.",
+  "hashAlgorithm": "Keccak-256",
+  "totalScenarios": 20,
+  "totalCalls": 80,
+  "scenarios": [
+    {
+      "scenarioId": "S01",
+      "scopeTier": "Core_M2",
+      "category": "Complete Delivery",
+      "path": "Path A",
+      "itemCode": "STEEL-BOLT-M8",
+      "deliveryId": "0x1c2c4bccb7d7b5de7ec36ae742640b63881cf197850a2843a8e9eeff5c378e0f",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": "DEMO_PATH_A",
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 100,
+        "receivedQty": 100,
+        "initialShortageQty": 0,
+        "proposedReplacementQty": 0,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0,
+        "finalCumulativeReceived": 100,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 100,
+          "docHash": "0xd358a60111db05940925447f859911b2d2b007852c33fb54d7020f2fc23ced56"
+        }
+      ],
+      "rounds": 1,
+      "callCount": 2,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 2,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x1c2c4bccb7d7b5de7ec36ae742640b63881cf197850a2843a8e9eeff5c378e0f",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "STEEL-BOLT-M8",
+            "shippedQty": 100,
+            "docHash": "0x796ad5b58c268a4713578226b6961dea3cbf9d98cd36acb8cff7edafa5620a1d"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Full Receipt Confirmation (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x1c2c4bccb7d7b5de7ec36ae742640b63881cf197850a2843a8e9eeff5c378e0f",
+            "receivedQty": 100,
+            "docHash": "0xd358a60111db05940925447f859911b2d2b007852c33fb54d7020f2fc23ced56",
+            "round": 1
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Baseline Complete batch (100/100). Demo Path A."
+    },
+    {
+      "scenarioId": "S02",
+      "scopeTier": "Core_M2",
+      "category": "Complete Delivery",
+      "path": "Path A",
+      "itemCode": "VALVE-PNEU-24V",
+      "deliveryId": "0xcdf96461d26171ca94b8b62a04f10ca567e17a4e33779e66673759223ffc68a2",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 500,
+        "receivedQty": 500,
+        "initialShortageQty": 0,
+        "proposedReplacementQty": 0,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0,
+        "finalCumulativeReceived": 500,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 500,
+          "docHash": "0x1d20faedd841c8ba6de05e14158909d4725f783299ab82d10caa29b7b1b05076"
+        }
+      ],
+      "rounds": 1,
+      "callCount": 2,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 2,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0xcdf96461d26171ca94b8b62a04f10ca567e17a4e33779e66673759223ffc68a2",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "VALVE-PNEU-24V",
+            "shippedQty": 500,
+            "docHash": "0x29fac73af346af1cb50d26021af23bd746d667df18a189cb4a2a4c1336af43a4"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Full Receipt Confirmation (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0xcdf96461d26171ca94b8b62a04f10ca567e17a4e33779e66673759223ffc68a2",
+            "receivedQty": 500,
+            "docHash": "0x1d20faedd841c8ba6de05e14158909d4725f783299ab82d10caa29b7b1b05076",
+            "round": 1
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Seeded Complete batch (500/500, seed=20260355)."
+    },
+    {
+      "scenarioId": "S03",
+      "scopeTier": "Core_M2",
+      "category": "Complete Delivery",
+      "path": "Path A",
+      "itemCode": "ALUM-SHEET-2MM",
+      "deliveryId": "0x28b34fec64d1f655d5c0819b46d6ea1c203c6e443a2b6ad983abaeff6394516c",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 150,
+        "receivedQty": 150,
+        "initialShortageQty": 0,
+        "proposedReplacementQty": 0,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0,
+        "finalCumulativeReceived": 150,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 150,
+          "docHash": "0x546380dee83e25586f1e68ba31c035c77647a4273313a0d6b32d05b88ef79a48"
+        }
+      ],
+      "rounds": 1,
+      "callCount": 2,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 2,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x28b34fec64d1f655d5c0819b46d6ea1c203c6e443a2b6ad983abaeff6394516c",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "ALUM-SHEET-2MM",
+            "shippedQty": 150,
+            "docHash": "0x602b7fbb155d170da262b4d55d9e6374eef1e6a785ae3aca9063bcee54104a08"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Full Receipt Confirmation (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x28b34fec64d1f655d5c0819b46d6ea1c203c6e443a2b6ad983abaeff6394516c",
+            "receivedQty": 150,
+            "docHash": "0x546380dee83e25586f1e68ba31c035c77647a4273313a0d6b32d05b88ef79a48",
+            "round": 1
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Seeded Complete batch (150/150, seed=20260355)."
+    },
+    {
+      "scenarioId": "S04",
+      "scopeTier": "Core_M2",
+      "category": "Complete Delivery",
+      "path": "Path A",
+      "itemCode": "SENSOR-TEMP-PT100",
+      "deliveryId": "0xc7d4e427f828df4288b8d71a430a5b810e50c1f5721787182ef11bdb4499acf0",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 400,
+        "receivedQty": 400,
+        "initialShortageQty": 0,
+        "proposedReplacementQty": 0,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0,
+        "finalCumulativeReceived": 400,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 400,
+          "docHash": "0x2763ac1f3f2737c07a9175d3f0c630388f4654e1fafcfd99a7fe0dd51c450124"
+        }
+      ],
+      "rounds": 1,
+      "callCount": 2,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 2,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0xc7d4e427f828df4288b8d71a430a5b810e50c1f5721787182ef11bdb4499acf0",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "SENSOR-TEMP-PT100",
+            "shippedQty": 400,
+            "docHash": "0xd420e790afbc361d7bbfa2cdec320f911e4698c731b0f516fd60661828260213"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Full Receipt Confirmation (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0xc7d4e427f828df4288b8d71a430a5b810e50c1f5721787182ef11bdb4499acf0",
+            "receivedQty": 400,
+            "docHash": "0x2763ac1f3f2737c07a9175d3f0c630388f4654e1fafcfd99a7fe0dd51c450124",
+            "round": 1
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Seeded Complete batch (400/400, seed=20260355)."
+    },
+    {
+      "scenarioId": "S05",
+      "scopeTier": "Core_M2",
+      "category": "Complete Delivery",
+      "path": "Path A",
+      "itemCode": "RESISTOR-10K-0805",
+      "deliveryId": "0x6b2badb2f9f7b8e5c4479f5077582dbd50e984a740a9dd77f8e60bc17a6facc9",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 1000,
+        "receivedQty": 1000,
+        "initialShortageQty": 0,
+        "proposedReplacementQty": 0,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0,
+        "finalCumulativeReceived": 1000,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 1000,
+          "docHash": "0xccc460a9bb69589e5e8b58b219abefa82fee789bc3ed9960cfd33b2796b9679a"
+        }
+      ],
+      "rounds": 1,
+      "callCount": 2,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 2,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x6b2badb2f9f7b8e5c4479f5077582dbd50e984a740a9dd77f8e60bc17a6facc9",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "RESISTOR-10K-0805",
+            "shippedQty": 1000,
+            "docHash": "0xefd62bd785c33e3934f8f51399c1b3e042ac3bb9fcaf956662074637040dbdf8"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Full Receipt Confirmation (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x6b2badb2f9f7b8e5c4479f5077582dbd50e984a740a9dd77f8e60bc17a6facc9",
+            "receivedQty": 1000,
+            "docHash": "0xccc460a9bb69589e5e8b58b219abefa82fee789bc3ed9960cfd33b2796b9679a",
+            "round": 1
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Seeded Complete batch (1000/1000, seed=20260355)."
+    },
+    {
+      "scenarioId": "S06",
+      "scopeTier": "Core_M2",
+      "category": "Complete Delivery",
+      "path": "Path A",
+      "itemCode": "PCB-MCU-STM32",
+      "deliveryId": "0xc49768f3dbb0d27b75a43d7caae5d0f7784a5198b883f9aa1364ad2cf9b3a327",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 200,
+        "receivedQty": 200,
+        "initialShortageQty": 0,
+        "proposedReplacementQty": 0,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0,
+        "finalCumulativeReceived": 200,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 200,
+          "docHash": "0x5d4eafad8774b4d49913251d8f38b0a143289914d5d1538f8f0b068c5d51c083"
+        }
+      ],
+      "rounds": 1,
+      "callCount": 2,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 2,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0xc49768f3dbb0d27b75a43d7caae5d0f7784a5198b883f9aa1364ad2cf9b3a327",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "PCB-MCU-STM32",
+            "shippedQty": 200,
+            "docHash": "0xd658b8e1d70b142722f2044fb38f4582d2201bcde312612b587371150b7f5137"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Full Receipt Confirmation (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0xc49768f3dbb0d27b75a43d7caae5d0f7784a5198b883f9aa1364ad2cf9b3a327",
+            "receivedQty": 200,
+            "docHash": "0x5d4eafad8774b4d49913251d8f38b0a143289914d5d1538f8f0b068c5d51c083",
+            "round": 1
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Seeded Complete batch (200/200, seed=20260355)."
+    },
+    {
+      "scenarioId": "S07",
+      "scopeTier": "Core_M2",
+      "category": "Complete Delivery",
+      "path": "Path A",
+      "itemCode": "CAPACITOR-100UF",
+      "deliveryId": "0x3470d61636dcf8240423f39eae6bd0fcf68daec14295a4471a5b20e368f6fb99",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 300,
+        "receivedQty": 300,
+        "initialShortageQty": 0,
+        "proposedReplacementQty": 0,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0,
+        "finalCumulativeReceived": 300,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 300,
+          "docHash": "0xf6f85578406c7b71d9c9a4ded7ba8b7c3f2ca33728f5f9ec25b76630e473d13d"
+        }
+      ],
+      "rounds": 1,
+      "callCount": 2,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 2,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x3470d61636dcf8240423f39eae6bd0fcf68daec14295a4471a5b20e368f6fb99",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "CAPACITOR-100UF",
+            "shippedQty": 300,
+            "docHash": "0x25d637f21ca94a1cebc0626ee739e4e364c9e946f9228a50c4e25e2f54885dcc"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Full Receipt Confirmation (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x3470d61636dcf8240423f39eae6bd0fcf68daec14295a4471a5b20e368f6fb99",
+            "receivedQty": 300,
+            "docHash": "0xf6f85578406c7b71d9c9a4ded7ba8b7c3f2ca33728f5f9ec25b76630e473d13d",
+            "round": 1
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Seeded Complete batch (300/300, seed=20260355)."
+    },
+    {
+      "scenarioId": "S08",
+      "scopeTier": "Core_M2",
+      "category": "Complete Delivery",
+      "path": "Path A",
+      "itemCode": "COPPER-WIRE-AWG14",
+      "deliveryId": "0x4a865b6b8d92adcd34cb9b49ff59fa5c2e4a3fcf2fbd11434ef11b1a9c0eb647",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 120,
+        "receivedQty": 120,
+        "initialShortageQty": 0,
+        "proposedReplacementQty": 0,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0,
+        "finalCumulativeReceived": 120,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 120,
+          "docHash": "0x092bfac022e0b6b7e8704e57c70e22b3f30d20c0d254e14d10ccbe27f80e669c"
+        }
+      ],
+      "rounds": 1,
+      "callCount": 2,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 2,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x4a865b6b8d92adcd34cb9b49ff59fa5c2e4a3fcf2fbd11434ef11b1a9c0eb647",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "COPPER-WIRE-AWG14",
+            "shippedQty": 120,
+            "docHash": "0x0c8b5473a0ef8cd3e818e4253a3457e3903f4e549cdf78603c728575248809e4"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Full Receipt Confirmation (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x4a865b6b8d92adcd34cb9b49ff59fa5c2e4a3fcf2fbd11434ef11b1a9c0eb647",
+            "receivedQty": 120,
+            "docHash": "0x092bfac022e0b6b7e8704e57c70e22b3f30d20c0d254e14d10ccbe27f80e669c",
+            "round": 1
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Seeded Complete batch (120/120, seed=20260355)."
+    },
+    {
+      "scenarioId": "S09",
+      "scopeTier": "Core_M2",
+      "category": "Complete Delivery",
+      "path": "Path A",
+      "itemCode": "BEARING-608ZZ",
+      "deliveryId": "0xf3cf49fdd5bb26f9e6fd9a2980f98e9ce345d9dd16baddc74f57acda317f851a",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 250,
+        "receivedQty": 250,
+        "initialShortageQty": 0,
+        "proposedReplacementQty": 0,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0,
+        "finalCumulativeReceived": 250,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 250,
+          "docHash": "0x37e26680298f4f265c3ca7ea7fc4ca71f52fe7484a02d0489cdb36ecc64e2a68"
+        }
+      ],
+      "rounds": 1,
+      "callCount": 2,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 2,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0xf3cf49fdd5bb26f9e6fd9a2980f98e9ce345d9dd16baddc74f57acda317f851a",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "BEARING-608ZZ",
+            "shippedQty": 250,
+            "docHash": "0xb4d041552e25799c97e7cd61fac60266408465c6d590be091552301ac850bb51"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Full Receipt Confirmation (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0xf3cf49fdd5bb26f9e6fd9a2980f98e9ce345d9dd16baddc74f57acda317f851a",
+            "receivedQty": 250,
+            "docHash": "0x37e26680298f4f265c3ca7ea7fc4ca71f52fe7484a02d0489cdb36ecc64e2a68",
+            "round": 1
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Seeded Complete batch (250/250, seed=20260355)."
+    },
+    {
+      "scenarioId": "S10",
+      "scopeTier": "Core_M2",
+      "category": "Complete Delivery",
+      "path": "Path A",
+      "itemCode": "RUBBER-O-RING-50",
+      "deliveryId": "0x67f5394b1be01d68c72ca5cb366cad5dc26dca400f12361280e47b7f11fc542f",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 800,
+        "receivedQty": 800,
+        "initialShortageQty": 0,
+        "proposedReplacementQty": 0,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0,
+        "finalCumulativeReceived": 800,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 800,
+          "docHash": "0x9e764821343c993ffe0df44ba959fd9669ad3bd546685405a13b05482eba9c7e"
+        }
+      ],
+      "rounds": 1,
+      "callCount": 2,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 2,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x67f5394b1be01d68c72ca5cb366cad5dc26dca400f12361280e47b7f11fc542f",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "RUBBER-O-RING-50",
+            "shippedQty": 800,
+            "docHash": "0x0141a33ad6224ad5bd7b28b27c2b0e19d23d5e2c30dafa4a4ebbcdcd125a6058"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Full Receipt Confirmation (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x67f5394b1be01d68c72ca5cb366cad5dc26dca400f12361280e47b7f11fc542f",
+            "receivedQty": 800,
+            "docHash": "0x9e764821343c993ffe0df44ba959fd9669ad3bd546685405a13b05482eba9c7e",
+            "round": 1
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Seeded Complete batch (800/800, seed=20260355)."
+    },
+    {
+      "scenarioId": "S11",
+      "scopeTier": "Core_M2",
+      "category": "Standard Shortage",
+      "path": "Path B",
+      "itemCode": "STEEL-BOLT-M8",
+      "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": "DEMO_PATH_B",
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 100,
+        "receivedQty": 95,
+        "initialShortageQty": 5,
+        "proposedReplacementQty": 5,
+        "dispatchedReplacementQty": 5,
+        "confirmedReplacementQty": 5,
+        "finalCumulativeReceived": 100,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 95,
+          "docHash": "0x4e6bfe2b94b63f281909ac7a67651190bb461f90fbfa3e588bbdc28abd32ef72"
+        },
+        {
+          "round": 2,
+          "type": "replacement",
+          "proposedQty": 5,
+          "dispatchedQty": 5,
+          "actualReceivedQty": 5,
+          "dispatchDocHash": "0x29c8135c925fb5189336572f7dabc550314a3815f8dba7f743d8352fda3adeeb",
+          "receiptDocHash": "0xc3804c082ce0ee93276121f01d5a1894ad5ec0f204b1293ede9159d5a9d5c03a"
+        }
+      ],
+      "rounds": 2,
+      "callCount": 6,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 6,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "STEEL-BOLT-M8",
+            "shippedQty": 100,
+            "docHash": "0x17aeb5a781c881cbe6463bd100f98a3b3975c72078e1901e7cbee67f6469a5ec"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Shortage Declaration (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "receivedQty": 95,
+            "docHash": "0x4e6bfe2b94b63f281909ac7a67651190bb461f90fbfa3e588bbdc28abd32ef72",
+            "round": 1
+          },
+          "expectedStateAfter": "Received",
+          "emitsEvent": "ReceiptConfirmed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        },
+        {
+          "stepNumber": 3,
+          "action": "Propose Replacement (5 units)",
+          "functionName": "proposeReplacement",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "proposedQty": 5,
+            "docHash": "0x45d3e213c03d92fa7e0539af42fe79942d0cae556ce6da0fdd17bad16c2b20de"
+          },
+          "expectedStateAfter": "ReplacementProposed",
+          "emitsEvent": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "action": "Accept Replacement Schedule",
+          "functionName": "acceptReplacement",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3"
+          },
+          "expectedStateAfter": "ReplacementAccepted",
+          "emitsEvent": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "action": "Sign & Record Replacement Dispatch (5 units, Round 2)",
+          "functionName": "dispatchReplacementWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "dispatchedQty": 5,
+            "docHash": "0x29c8135c925fb5189336572f7dabc550314a3815f8dba7f743d8352fda3adeeb",
+            "round": 2
+          },
+          "expectedStateAfter": "ReplacementDispatched",
+          "emitsEvent": "ReplacementDispatched",
+          "signing": {
+            "primaryType": "ReplacementDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 6,
+          "action": "Confirm Replacement Intake (5 actual units, Round 2)",
+          "functionName": "confirmReplacementReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "actualReceivedQty": 5,
+            "docHash": "0xc3804c082ce0ee93276121f01d5a1894ad5ec0f204b1293ede9159d5a9d5c03a",
+            "round": 2
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReplacementReceipt",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Baseline Standard Shortage (5% loss: 100 shipped, 95 received, 5 replaced via signed dispatch)."
+    },
+    {
+      "scenarioId": "S12",
+      "scopeTier": "Core_M2",
+      "category": "Standard Shortage",
+      "path": "Path B",
+      "itemCode": "RESISTOR-10K-0805",
+      "deliveryId": "0x1764b5d1e686e23ec5ad7611a93de64a94e1cd6ded90fa870f21d7c8efc0019e",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 150,
+        "receivedQty": 135,
+        "initialShortageQty": 15,
+        "proposedReplacementQty": 15,
+        "dispatchedReplacementQty": 15,
+        "confirmedReplacementQty": 15,
+        "finalCumulativeReceived": 150,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 135,
+          "docHash": "0xc8a2e98dbfa97ebc703a81d35081c4c29ccbfd013b6b11e9f106e687a2241ab7"
+        },
+        {
+          "round": 2,
+          "type": "replacement",
+          "proposedQty": 15,
+          "dispatchedQty": 15,
+          "actualReceivedQty": 15,
+          "dispatchDocHash": "0xfa308629b11ded8f35271bcb8b6fa7d674fb9cd1d6c93b4084f3c88093d61d5d",
+          "receiptDocHash": "0xb4bf1675879f3b228ae0d65c459ee0d75a62716a30ce00cf892728fe347e132d"
+        }
+      ],
+      "rounds": 2,
+      "callCount": 6,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 6,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x1764b5d1e686e23ec5ad7611a93de64a94e1cd6ded90fa870f21d7c8efc0019e",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "RESISTOR-10K-0805",
+            "shippedQty": 150,
+            "docHash": "0x9913cc94c9d68095361b09a06673ac216e3f363238b9cc3a858f25195f2befc3"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Shortage Declaration (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x1764b5d1e686e23ec5ad7611a93de64a94e1cd6ded90fa870f21d7c8efc0019e",
+            "receivedQty": 135,
+            "docHash": "0xc8a2e98dbfa97ebc703a81d35081c4c29ccbfd013b6b11e9f106e687a2241ab7",
+            "round": 1
+          },
+          "expectedStateAfter": "Received",
+          "emitsEvent": "ReceiptConfirmed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        },
+        {
+          "stepNumber": 3,
+          "action": "Propose Replacement (15 units)",
+          "functionName": "proposeReplacement",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x1764b5d1e686e23ec5ad7611a93de64a94e1cd6ded90fa870f21d7c8efc0019e",
+            "proposedQty": 15,
+            "docHash": "0xa705326b7995d4ea02a280ac5ae066f73e2449c8058cb98f5f345622796a8846"
+          },
+          "expectedStateAfter": "ReplacementProposed",
+          "emitsEvent": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "action": "Accept Replacement Schedule",
+          "functionName": "acceptReplacement",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x1764b5d1e686e23ec5ad7611a93de64a94e1cd6ded90fa870f21d7c8efc0019e"
+          },
+          "expectedStateAfter": "ReplacementAccepted",
+          "emitsEvent": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "action": "Sign & Record Replacement Dispatch (15 units, Round 2)",
+          "functionName": "dispatchReplacementWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x1764b5d1e686e23ec5ad7611a93de64a94e1cd6ded90fa870f21d7c8efc0019e",
+            "dispatchedQty": 15,
+            "docHash": "0xfa308629b11ded8f35271bcb8b6fa7d674fb9cd1d6c93b4084f3c88093d61d5d",
+            "round": 2
+          },
+          "expectedStateAfter": "ReplacementDispatched",
+          "emitsEvent": "ReplacementDispatched",
+          "signing": {
+            "primaryType": "ReplacementDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 6,
+          "action": "Confirm Replacement Intake (15 actual units, Round 2)",
+          "functionName": "confirmReplacementReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x1764b5d1e686e23ec5ad7611a93de64a94e1cd6ded90fa870f21d7c8efc0019e",
+            "actualReceivedQty": 15,
+            "docHash": "0xb4bf1675879f3b228ae0d65c459ee0d75a62716a30ce00cf892728fe347e132d",
+            "round": 2
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReplacementReceipt",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Seeded Standard Shortage (10.0% loss: 150 shipped, 135 received, 15 short)."
+    },
+    {
+      "scenarioId": "S13",
+      "scopeTier": "Core_M2",
+      "category": "Standard Shortage",
+      "path": "Path B",
+      "itemCode": "PCB-MCU-STM32",
+      "deliveryId": "0x249592d1f5d5340f34990efa51317221c6a63324781bb1c53b0eab8f9be902ad",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 200,
+        "receivedQty": 168,
+        "initialShortageQty": 32,
+        "proposedReplacementQty": 32,
+        "dispatchedReplacementQty": 32,
+        "confirmedReplacementQty": 32,
+        "finalCumulativeReceived": 200,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 168,
+          "docHash": "0x4ea5157d039d82ceac864c4105db59c7d355d92b4da41b6ac9d3327faf89bdec"
+        },
+        {
+          "round": 2,
+          "type": "replacement",
+          "proposedQty": 32,
+          "dispatchedQty": 32,
+          "actualReceivedQty": 32,
+          "dispatchDocHash": "0x466cd220b7644b33d5d8a7aa019635348253dbbb0e06c7ef7c2b57ff9fd286b0",
+          "receiptDocHash": "0x55395fe48f3c06fec83a2770d696ac61df1541a7b6272bf343a8e97f88a46953"
+        }
+      ],
+      "rounds": 2,
+      "callCount": 6,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 6,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x249592d1f5d5340f34990efa51317221c6a63324781bb1c53b0eab8f9be902ad",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "PCB-MCU-STM32",
+            "shippedQty": 200,
+            "docHash": "0xa56f09a5ec76e35fea792e1cb1f4b918010ffc75526a578a64ea8dfd802fc42b"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Shortage Declaration (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x249592d1f5d5340f34990efa51317221c6a63324781bb1c53b0eab8f9be902ad",
+            "receivedQty": 168,
+            "docHash": "0x4ea5157d039d82ceac864c4105db59c7d355d92b4da41b6ac9d3327faf89bdec",
+            "round": 1
+          },
+          "expectedStateAfter": "Received",
+          "emitsEvent": "ReceiptConfirmed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        },
+        {
+          "stepNumber": 3,
+          "action": "Propose Replacement (32 units)",
+          "functionName": "proposeReplacement",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x249592d1f5d5340f34990efa51317221c6a63324781bb1c53b0eab8f9be902ad",
+            "proposedQty": 32,
+            "docHash": "0x395f4790f6efaa629972bd369af46c7f7e4cb1e8c0f526e85e101a04169df9b5"
+          },
+          "expectedStateAfter": "ReplacementProposed",
+          "emitsEvent": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "action": "Accept Replacement Schedule",
+          "functionName": "acceptReplacement",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x249592d1f5d5340f34990efa51317221c6a63324781bb1c53b0eab8f9be902ad"
+          },
+          "expectedStateAfter": "ReplacementAccepted",
+          "emitsEvent": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "action": "Sign & Record Replacement Dispatch (32 units, Round 2)",
+          "functionName": "dispatchReplacementWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x249592d1f5d5340f34990efa51317221c6a63324781bb1c53b0eab8f9be902ad",
+            "dispatchedQty": 32,
+            "docHash": "0x466cd220b7644b33d5d8a7aa019635348253dbbb0e06c7ef7c2b57ff9fd286b0",
+            "round": 2
+          },
+          "expectedStateAfter": "ReplacementDispatched",
+          "emitsEvent": "ReplacementDispatched",
+          "signing": {
+            "primaryType": "ReplacementDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 6,
+          "action": "Confirm Replacement Intake (32 actual units, Round 2)",
+          "functionName": "confirmReplacementReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x249592d1f5d5340f34990efa51317221c6a63324781bb1c53b0eab8f9be902ad",
+            "actualReceivedQty": 32,
+            "docHash": "0x55395fe48f3c06fec83a2770d696ac61df1541a7b6272bf343a8e97f88a46953",
+            "round": 2
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReplacementReceipt",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Seeded Standard Shortage (16.0% loss: 200 shipped, 168 received, 32 short)."
+    },
+    {
+      "scenarioId": "S14",
+      "scopeTier": "Core_M2",
+      "category": "Standard Shortage",
+      "path": "Path B",
+      "itemCode": "COPPER-WIRE-AWG14",
+      "deliveryId": "0x92ebdbbc11a2bd4bd30b4c93a9f8b3682523fe935f382396584e6341792adceb",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 250,
+        "receivedQty": 238,
+        "initialShortageQty": 12,
+        "proposedReplacementQty": 12,
+        "dispatchedReplacementQty": 12,
+        "confirmedReplacementQty": 12,
+        "finalCumulativeReceived": 250,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 238,
+          "docHash": "0xb6000f6fc80f4c2b384e861d15f6bf55acb9dacd6a695cfd4857f7bdae76dc3f"
+        },
+        {
+          "round": 2,
+          "type": "replacement",
+          "proposedQty": 12,
+          "dispatchedQty": 12,
+          "actualReceivedQty": 12,
+          "dispatchDocHash": "0xb3d49cc888ac7a4d90ad900102658bb98afd5bf7d55674c630873b46e5e39ab2",
+          "receiptDocHash": "0xab07b84cdbed2e9c0c5e1b52b7581d943bb26710c4de35965ad4b9bde1989078"
+        }
+      ],
+      "rounds": 2,
+      "callCount": 6,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 6,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x92ebdbbc11a2bd4bd30b4c93a9f8b3682523fe935f382396584e6341792adceb",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "COPPER-WIRE-AWG14",
+            "shippedQty": 250,
+            "docHash": "0x6f25cb8c667c0affe3f2b5c2caa64352f22d5a20ff8a9b14cc0abe351db8d333"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Shortage Declaration (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x92ebdbbc11a2bd4bd30b4c93a9f8b3682523fe935f382396584e6341792adceb",
+            "receivedQty": 238,
+            "docHash": "0xb6000f6fc80f4c2b384e861d15f6bf55acb9dacd6a695cfd4857f7bdae76dc3f",
+            "round": 1
+          },
+          "expectedStateAfter": "Received",
+          "emitsEvent": "ReceiptConfirmed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        },
+        {
+          "stepNumber": 3,
+          "action": "Propose Replacement (12 units)",
+          "functionName": "proposeReplacement",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x92ebdbbc11a2bd4bd30b4c93a9f8b3682523fe935f382396584e6341792adceb",
+            "proposedQty": 12,
+            "docHash": "0x76bf9e3d1a45e927a724f72bfc0d5cc42ebc1ad7628add4f4d84c742c718636c"
+          },
+          "expectedStateAfter": "ReplacementProposed",
+          "emitsEvent": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "action": "Accept Replacement Schedule",
+          "functionName": "acceptReplacement",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x92ebdbbc11a2bd4bd30b4c93a9f8b3682523fe935f382396584e6341792adceb"
+          },
+          "expectedStateAfter": "ReplacementAccepted",
+          "emitsEvent": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "action": "Sign & Record Replacement Dispatch (12 units, Round 2)",
+          "functionName": "dispatchReplacementWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x92ebdbbc11a2bd4bd30b4c93a9f8b3682523fe935f382396584e6341792adceb",
+            "dispatchedQty": 12,
+            "docHash": "0xb3d49cc888ac7a4d90ad900102658bb98afd5bf7d55674c630873b46e5e39ab2",
+            "round": 2
+          },
+          "expectedStateAfter": "ReplacementDispatched",
+          "emitsEvent": "ReplacementDispatched",
+          "signing": {
+            "primaryType": "ReplacementDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 6,
+          "action": "Confirm Replacement Intake (12 actual units, Round 2)",
+          "functionName": "confirmReplacementReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x92ebdbbc11a2bd4bd30b4c93a9f8b3682523fe935f382396584e6341792adceb",
+            "actualReceivedQty": 12,
+            "docHash": "0xab07b84cdbed2e9c0c5e1b52b7581d943bb26710c4de35965ad4b9bde1989078",
+            "round": 2
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReplacementReceipt",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Seeded Standard Shortage (4.8% loss: 250 shipped, 238 received, 12 short)."
+    },
+    {
+      "scenarioId": "S15",
+      "scopeTier": "Core_M2",
+      "category": "Standard Shortage",
+      "path": "Path B",
+      "itemCode": "ALUM-SHEET-2MM",
+      "deliveryId": "0x842da89e372dfc86dcfd6b75100bf9001c9a5d92e5d0f95afc71879de5be24fd",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 300,
+        "receivedQty": 264,
+        "initialShortageQty": 36,
+        "proposedReplacementQty": 36,
+        "dispatchedReplacementQty": 36,
+        "confirmedReplacementQty": 36,
+        "finalCumulativeReceived": 300,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 264,
+          "docHash": "0xd1628da3678af7e477f239ef21687183381f3c45ddbb295bce3a56429362d76e"
+        },
+        {
+          "round": 2,
+          "type": "replacement",
+          "proposedQty": 36,
+          "dispatchedQty": 36,
+          "actualReceivedQty": 36,
+          "dispatchDocHash": "0x470f834c435eecb7ff675fa00276378edbaec5a31dec49669bf639a477f87524",
+          "receiptDocHash": "0x8b6cbbfe7755383ecebe375330ad6acf9a368cfc9d5494125bcdc4339106b92c"
+        }
+      ],
+      "rounds": 2,
+      "callCount": 6,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 6,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x842da89e372dfc86dcfd6b75100bf9001c9a5d92e5d0f95afc71879de5be24fd",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "ALUM-SHEET-2MM",
+            "shippedQty": 300,
+            "docHash": "0x81d29a8e0e3adb2357ea5617d22edd0f1658b0297a83d4717e54766108f549de"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Shortage Declaration (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x842da89e372dfc86dcfd6b75100bf9001c9a5d92e5d0f95afc71879de5be24fd",
+            "receivedQty": 264,
+            "docHash": "0xd1628da3678af7e477f239ef21687183381f3c45ddbb295bce3a56429362d76e",
+            "round": 1
+          },
+          "expectedStateAfter": "Received",
+          "emitsEvent": "ReceiptConfirmed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        },
+        {
+          "stepNumber": 3,
+          "action": "Propose Replacement (36 units)",
+          "functionName": "proposeReplacement",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x842da89e372dfc86dcfd6b75100bf9001c9a5d92e5d0f95afc71879de5be24fd",
+            "proposedQty": 36,
+            "docHash": "0x1bdd1f5e74c8064a4527c909b94cbbc648345ddca0acac783455003d772144b7"
+          },
+          "expectedStateAfter": "ReplacementProposed",
+          "emitsEvent": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "action": "Accept Replacement Schedule",
+          "functionName": "acceptReplacement",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x842da89e372dfc86dcfd6b75100bf9001c9a5d92e5d0f95afc71879de5be24fd"
+          },
+          "expectedStateAfter": "ReplacementAccepted",
+          "emitsEvent": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "action": "Sign & Record Replacement Dispatch (36 units, Round 2)",
+          "functionName": "dispatchReplacementWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x842da89e372dfc86dcfd6b75100bf9001c9a5d92e5d0f95afc71879de5be24fd",
+            "dispatchedQty": 36,
+            "docHash": "0x470f834c435eecb7ff675fa00276378edbaec5a31dec49669bf639a477f87524",
+            "round": 2
+          },
+          "expectedStateAfter": "ReplacementDispatched",
+          "emitsEvent": "ReplacementDispatched",
+          "signing": {
+            "primaryType": "ReplacementDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 6,
+          "action": "Confirm Replacement Intake (36 actual units, Round 2)",
+          "functionName": "confirmReplacementReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x842da89e372dfc86dcfd6b75100bf9001c9a5d92e5d0f95afc71879de5be24fd",
+            "actualReceivedQty": 36,
+            "docHash": "0x8b6cbbfe7755383ecebe375330ad6acf9a368cfc9d5494125bcdc4339106b92c",
+            "round": 2
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReplacementReceipt",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Seeded Standard Shortage (12.0% loss: 300 shipped, 264 received, 36 short)."
+    },
+    {
+      "scenarioId": "S16",
+      "scopeTier": "Core_M2",
+      "category": "Standard Shortage",
+      "path": "Path B",
+      "itemCode": "VALVE-PNEU-24V",
+      "deliveryId": "0xbd284b2327807ed8358f013e7ba3ff21713dcec89c1a7a60bce3ce8be7258186",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 500,
+        "receivedQty": 460,
+        "initialShortageQty": 40,
+        "proposedReplacementQty": 40,
+        "dispatchedReplacementQty": 40,
+        "confirmedReplacementQty": 40,
+        "finalCumulativeReceived": 500,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 460,
+          "docHash": "0xf263ddefd44665d449214d68927aa6d859e02777a18e0f0de36148675215ae88"
+        },
+        {
+          "round": 2,
+          "type": "replacement",
+          "proposedQty": 40,
+          "dispatchedQty": 40,
+          "actualReceivedQty": 40,
+          "dispatchDocHash": "0xd1c53d56a63681e018413d70be0b30d395307cc9a91ea7d0029179275ba704db",
+          "receiptDocHash": "0xacb1970b0bc2a392f1cbbb219a9dc0c31bffd82b1244c507c32220ad646da886"
+        }
+      ],
+      "rounds": 2,
+      "callCount": 6,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 6,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0xbd284b2327807ed8358f013e7ba3ff21713dcec89c1a7a60bce3ce8be7258186",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "VALVE-PNEU-24V",
+            "shippedQty": 500,
+            "docHash": "0xab1b4dfab6613cd598c2967e55cb68e3760f158712127c71c34df502a3b021de"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Shortage Declaration (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0xbd284b2327807ed8358f013e7ba3ff21713dcec89c1a7a60bce3ce8be7258186",
+            "receivedQty": 460,
+            "docHash": "0xf263ddefd44665d449214d68927aa6d859e02777a18e0f0de36148675215ae88",
+            "round": 1
+          },
+          "expectedStateAfter": "Received",
+          "emitsEvent": "ReceiptConfirmed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        },
+        {
+          "stepNumber": 3,
+          "action": "Propose Replacement (40 units)",
+          "functionName": "proposeReplacement",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0xbd284b2327807ed8358f013e7ba3ff21713dcec89c1a7a60bce3ce8be7258186",
+            "proposedQty": 40,
+            "docHash": "0x6046f55792b7aceb64b78f0d1e94ac1e230ab035810ffaa539de7af370f2feb6"
+          },
+          "expectedStateAfter": "ReplacementProposed",
+          "emitsEvent": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "action": "Accept Replacement Schedule",
+          "functionName": "acceptReplacement",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0xbd284b2327807ed8358f013e7ba3ff21713dcec89c1a7a60bce3ce8be7258186"
+          },
+          "expectedStateAfter": "ReplacementAccepted",
+          "emitsEvent": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "action": "Sign & Record Replacement Dispatch (40 units, Round 2)",
+          "functionName": "dispatchReplacementWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0xbd284b2327807ed8358f013e7ba3ff21713dcec89c1a7a60bce3ce8be7258186",
+            "dispatchedQty": 40,
+            "docHash": "0xd1c53d56a63681e018413d70be0b30d395307cc9a91ea7d0029179275ba704db",
+            "round": 2
+          },
+          "expectedStateAfter": "ReplacementDispatched",
+          "emitsEvent": "ReplacementDispatched",
+          "signing": {
+            "primaryType": "ReplacementDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 6,
+          "action": "Confirm Replacement Intake (40 actual units, Round 2)",
+          "functionName": "confirmReplacementReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0xbd284b2327807ed8358f013e7ba3ff21713dcec89c1a7a60bce3ce8be7258186",
+            "actualReceivedQty": 40,
+            "docHash": "0xacb1970b0bc2a392f1cbbb219a9dc0c31bffd82b1244c507c32220ad646da886",
+            "round": 2
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReplacementReceipt",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Seeded Standard Shortage (8.0% loss: 500 shipped, 460 received, 40 short)."
+    },
+    {
+      "scenarioId": "S17",
+      "scopeTier": "Core_M2",
+      "category": "Severe Shortage (Zero Receipt)",
+      "path": "Path B",
+      "itemCode": "PCB-MCU-STM32",
+      "deliveryId": "0x52f515c238ce44f6468d13bc4e8c942aecaec6b63a09c320370755f8555e1645",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 50,
+        "receivedQty": 0,
+        "initialShortageQty": 50,
+        "proposedReplacementQty": 50,
+        "dispatchedReplacementQty": 50,
+        "confirmedReplacementQty": 50,
+        "finalCumulativeReceived": 50,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 0,
+          "docHash": "0x610f6e537586ea378cfafbe91ab0d2a66c4de9b72607490a53db9cc0050a3796"
+        },
+        {
+          "round": 2,
+          "type": "replacement",
+          "proposedQty": 50,
+          "dispatchedQty": 50,
+          "actualReceivedQty": 50,
+          "dispatchDocHash": "0x2402cc4770b61c8e657676f48cc6069f0e93bf6ce95c32524ebb931255e8bbef",
+          "receiptDocHash": "0x9bd8728ee74544d763356fcee3a0d1e2b606dfb00dd80670f375f6edd3495672"
+        }
+      ],
+      "rounds": 2,
+      "callCount": 6,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 6,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x52f515c238ce44f6468d13bc4e8c942aecaec6b63a09c320370755f8555e1645",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "PCB-MCU-STM32",
+            "shippedQty": 50,
+            "docHash": "0x854c6a7afb2a7c37857856ff210838e87e0ccbcf5f360a28ceadf36274a398a0"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Shortage Declaration (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x52f515c238ce44f6468d13bc4e8c942aecaec6b63a09c320370755f8555e1645",
+            "receivedQty": 0,
+            "docHash": "0x610f6e537586ea378cfafbe91ab0d2a66c4de9b72607490a53db9cc0050a3796",
+            "round": 1
+          },
+          "expectedStateAfter": "Received",
+          "emitsEvent": "ReceiptConfirmed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        },
+        {
+          "stepNumber": 3,
+          "action": "Propose Replacement (50 units)",
+          "functionName": "proposeReplacement",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x52f515c238ce44f6468d13bc4e8c942aecaec6b63a09c320370755f8555e1645",
+            "proposedQty": 50,
+            "docHash": "0x20a8a24ae920f8f3da037e18c9c53e3675463b30af6ed5106620a5991baf7861"
+          },
+          "expectedStateAfter": "ReplacementProposed",
+          "emitsEvent": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "action": "Accept Replacement Schedule",
+          "functionName": "acceptReplacement",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x52f515c238ce44f6468d13bc4e8c942aecaec6b63a09c320370755f8555e1645"
+          },
+          "expectedStateAfter": "ReplacementAccepted",
+          "emitsEvent": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "action": "Sign & Record Replacement Dispatch (50 units, Round 2)",
+          "functionName": "dispatchReplacementWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x52f515c238ce44f6468d13bc4e8c942aecaec6b63a09c320370755f8555e1645",
+            "dispatchedQty": 50,
+            "docHash": "0x2402cc4770b61c8e657676f48cc6069f0e93bf6ce95c32524ebb931255e8bbef",
+            "round": 2
+          },
+          "expectedStateAfter": "ReplacementDispatched",
+          "emitsEvent": "ReplacementDispatched",
+          "signing": {
+            "primaryType": "ReplacementDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 6,
+          "action": "Confirm Replacement Intake (50 actual units, Round 2)",
+          "functionName": "confirmReplacementReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x52f515c238ce44f6468d13bc4e8c942aecaec6b63a09c320370755f8555e1645",
+            "actualReceivedQty": 50,
+            "docHash": "0x9bd8728ee74544d763356fcee3a0d1e2b606dfb00dd80670f375f6edd3495672",
+            "round": 2
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReplacementReceipt",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Edge Case (Zero Receipt): 0/50 received; 100% replacement dispatched & confirmed."
+    },
+    {
+      "scenarioId": "S18",
+      "scopeTier": "Core_M2",
+      "category": "Severe Shortage (Zero Receipt)",
+      "path": "Path B",
+      "itemCode": "VALVE-PNEU-24V",
+      "deliveryId": "0x28cf2d8772a2912a87e1fc775183fde813f704945ec894fbcf15cc66008437fa",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 120,
+        "receivedQty": 0,
+        "initialShortageQty": 120,
+        "proposedReplacementQty": 120,
+        "dispatchedReplacementQty": 120,
+        "confirmedReplacementQty": 120,
+        "finalCumulativeReceived": 120,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 0,
+          "docHash": "0x12429321a0bbbc0d7d8a27528e58a527d934c5d30f9835b7126fddf9021addad"
+        },
+        {
+          "round": 2,
+          "type": "replacement",
+          "proposedQty": 120,
+          "dispatchedQty": 120,
+          "actualReceivedQty": 120,
+          "dispatchDocHash": "0x7a8f6f2e9114cc8e606108d2ffc99427ef21f7b758652a23abd7d39fa7fd2f3c",
+          "receiptDocHash": "0x92b80e0f5894a19e55842a95003506e5819193816a505505f44e2f2ce8abeb8d"
+        }
+      ],
+      "rounds": 2,
+      "callCount": 6,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 6,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x28cf2d8772a2912a87e1fc775183fde813f704945ec894fbcf15cc66008437fa",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "VALVE-PNEU-24V",
+            "shippedQty": 120,
+            "docHash": "0x65f09c06221161a8e2dca834cfc532f3fc4b1d9b18381e45d8dea6b736cc18d9"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Shortage Declaration (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x28cf2d8772a2912a87e1fc775183fde813f704945ec894fbcf15cc66008437fa",
+            "receivedQty": 0,
+            "docHash": "0x12429321a0bbbc0d7d8a27528e58a527d934c5d30f9835b7126fddf9021addad",
+            "round": 1
+          },
+          "expectedStateAfter": "Received",
+          "emitsEvent": "ReceiptConfirmed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        },
+        {
+          "stepNumber": 3,
+          "action": "Propose Replacement (120 units)",
+          "functionName": "proposeReplacement",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x28cf2d8772a2912a87e1fc775183fde813f704945ec894fbcf15cc66008437fa",
+            "proposedQty": 120,
+            "docHash": "0xd87d17067249f45da8030205a1dd03139b3cc1ded5216d07d5906d06f75b55f1"
+          },
+          "expectedStateAfter": "ReplacementProposed",
+          "emitsEvent": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "action": "Accept Replacement Schedule",
+          "functionName": "acceptReplacement",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x28cf2d8772a2912a87e1fc775183fde813f704945ec894fbcf15cc66008437fa"
+          },
+          "expectedStateAfter": "ReplacementAccepted",
+          "emitsEvent": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "action": "Sign & Record Replacement Dispatch (120 units, Round 2)",
+          "functionName": "dispatchReplacementWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x28cf2d8772a2912a87e1fc775183fde813f704945ec894fbcf15cc66008437fa",
+            "dispatchedQty": 120,
+            "docHash": "0x7a8f6f2e9114cc8e606108d2ffc99427ef21f7b758652a23abd7d39fa7fd2f3c",
+            "round": 2
+          },
+          "expectedStateAfter": "ReplacementDispatched",
+          "emitsEvent": "ReplacementDispatched",
+          "signing": {
+            "primaryType": "ReplacementDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 6,
+          "action": "Confirm Replacement Intake (120 actual units, Round 2)",
+          "functionName": "confirmReplacementReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x28cf2d8772a2912a87e1fc775183fde813f704945ec894fbcf15cc66008437fa",
+            "actualReceivedQty": 120,
+            "docHash": "0x92b80e0f5894a19e55842a95003506e5819193816a505505f44e2f2ce8abeb8d",
+            "round": 2
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReplacementReceipt",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Edge Case (Zero Receipt): 0/120 received; 100% replacement dispatched & confirmed."
+    },
+    {
+      "scenarioId": "S19",
+      "scopeTier": "Core_M2",
+      "category": "Marginal Shortage (Short 1)",
+      "path": "Path B",
+      "itemCode": "CAPACITOR-100UF",
+      "deliveryId": "0x54b613d1c1f5242f8c687419b0bf1da38affddeb423e1f6d1707514a982dbf45",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 100,
+        "receivedQty": 99,
+        "initialShortageQty": 1,
+        "proposedReplacementQty": 1,
+        "dispatchedReplacementQty": 1,
+        "confirmedReplacementQty": 1,
+        "finalCumulativeReceived": 100,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 99,
+          "docHash": "0xef08ea12c5e7469f19dd60fdd18fb565ee7385f4dc6e259d3af332eff9e1869c"
+        },
+        {
+          "round": 2,
+          "type": "replacement",
+          "proposedQty": 1,
+          "dispatchedQty": 1,
+          "actualReceivedQty": 1,
+          "dispatchDocHash": "0x6d59d7762e2a15b0946f209f94845d085517cf0bfe4899f8d554d69396da7cc6",
+          "receiptDocHash": "0x967e33f36f961c74edd08daeb3cc53f635a0e33adf95735eaeaef2db76795667"
+        }
+      ],
+      "rounds": 2,
+      "callCount": 6,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 6,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x54b613d1c1f5242f8c687419b0bf1da38affddeb423e1f6d1707514a982dbf45",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "CAPACITOR-100UF",
+            "shippedQty": 100,
+            "docHash": "0x37b117e2c7148c1e19cabd0d5d72c42e72143d3a025d14da70749b659d0df3d9"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Shortage Declaration (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x54b613d1c1f5242f8c687419b0bf1da38affddeb423e1f6d1707514a982dbf45",
+            "receivedQty": 99,
+            "docHash": "0xef08ea12c5e7469f19dd60fdd18fb565ee7385f4dc6e259d3af332eff9e1869c",
+            "round": 1
+          },
+          "expectedStateAfter": "Received",
+          "emitsEvent": "ReceiptConfirmed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        },
+        {
+          "stepNumber": 3,
+          "action": "Propose Replacement (1 units)",
+          "functionName": "proposeReplacement",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x54b613d1c1f5242f8c687419b0bf1da38affddeb423e1f6d1707514a982dbf45",
+            "proposedQty": 1,
+            "docHash": "0x59128c1f6773e40e651e651beff3801185819bc62d0a21d5b1e7c06d9070d5f1"
+          },
+          "expectedStateAfter": "ReplacementProposed",
+          "emitsEvent": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "action": "Accept Replacement Schedule",
+          "functionName": "acceptReplacement",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x54b613d1c1f5242f8c687419b0bf1da38affddeb423e1f6d1707514a982dbf45"
+          },
+          "expectedStateAfter": "ReplacementAccepted",
+          "emitsEvent": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "action": "Sign & Record Replacement Dispatch (1 units, Round 2)",
+          "functionName": "dispatchReplacementWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x54b613d1c1f5242f8c687419b0bf1da38affddeb423e1f6d1707514a982dbf45",
+            "dispatchedQty": 1,
+            "docHash": "0x6d59d7762e2a15b0946f209f94845d085517cf0bfe4899f8d554d69396da7cc6",
+            "round": 2
+          },
+          "expectedStateAfter": "ReplacementDispatched",
+          "emitsEvent": "ReplacementDispatched",
+          "signing": {
+            "primaryType": "ReplacementDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 6,
+          "action": "Confirm Replacement Intake (1 actual units, Round 2)",
+          "functionName": "confirmReplacementReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x54b613d1c1f5242f8c687419b0bf1da38affddeb423e1f6d1707514a982dbf45",
+            "actualReceivedQty": 1,
+            "docHash": "0x967e33f36f961c74edd08daeb3cc53f635a0e33adf95735eaeaef2db76795667",
+            "round": 2
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReplacementReceipt",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Boundary Case (Short 1): 99/100 received; 1 unit replaced."
+    },
+    {
+      "scenarioId": "S20",
+      "scopeTier": "Core_M2",
+      "category": "Marginal Shortage (Short 1)",
+      "path": "Path B",
+      "itemCode": "RESISTOR-10K-0805",
+      "deliveryId": "0xfc804c0120a34a48511174bfb67cc45fa03f967facb0dcffcd1ce81b0a421199",
+      "hashAlgorithm": "Keccak-256",
+      "roundConvention": "1-based (1=Initial, 2=Replacement)",
+      "demoTag": null,
+      "participants": {
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+      },
+      "quantities": {
+        "shippedQty": 500,
+        "receivedQty": 499,
+        "initialShortageQty": 1,
+        "proposedReplacementQty": 1,
+        "dispatchedReplacementQty": 1,
+        "confirmedReplacementQty": 1,
+        "finalCumulativeReceived": 500,
+        "remainingShortageQty": 0
+      },
+      "roundReceipts": [
+        {
+          "round": 1,
+          "type": "initial",
+          "receivedQty": 499,
+          "docHash": "0x0414a03c2d7c4c64bff9a1312dc687dea19ed8e9e0b9f730742f1f249f1515f7"
+        },
+        {
+          "round": 2,
+          "type": "replacement",
+          "proposedQty": 1,
+          "dispatchedQty": 1,
+          "actualReceivedQty": 1,
+          "dispatchDocHash": "0xb792a4fdd0e32cad364e6134957649f1690fdc1248e6af7f04106e91beb9f9a1",
+          "receiptDocHash": "0x78d642d287a6ae4e7bcd2375ea78c13444501451a2b2844e254a2bc6cc1ece4a"
+        }
+      ],
+      "rounds": 2,
+      "callCount": 6,
+      "expectedOutcome": {
+        "finalStatus": "Closed",
+        "totalTransactions": 6,
+        "isReconciled": true
+      },
+      "executionSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0xfc804c0120a34a48511174bfb67cc45fa03f967facb0dcffcd1ce81b0a421199",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "RESISTOR-10K-0805",
+            "shippedQty": 500,
+            "docHash": "0xedcee31d61c28f6d794b92deee02ba9d24324bc032791b72741a7b460a3e48dc"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Shortage Declaration (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0xfc804c0120a34a48511174bfb67cc45fa03f967facb0dcffcd1ce81b0a421199",
+            "receivedQty": 499,
+            "docHash": "0x0414a03c2d7c4c64bff9a1312dc687dea19ed8e9e0b9f730742f1f249f1515f7",
+            "round": 1
+          },
+          "expectedStateAfter": "Received",
+          "emitsEvent": "ReceiptConfirmed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        },
+        {
+          "stepNumber": 3,
+          "action": "Propose Replacement (1 units)",
+          "functionName": "proposeReplacement",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0xfc804c0120a34a48511174bfb67cc45fa03f967facb0dcffcd1ce81b0a421199",
+            "proposedQty": 1,
+            "docHash": "0xe700209db1f0f11cab67970fbdf1571cf959721dd95cdba0b2a447adfdb04bc8"
+          },
+          "expectedStateAfter": "ReplacementProposed",
+          "emitsEvent": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "action": "Accept Replacement Schedule",
+          "functionName": "acceptReplacement",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0xfc804c0120a34a48511174bfb67cc45fa03f967facb0dcffcd1ce81b0a421199"
+          },
+          "expectedStateAfter": "ReplacementAccepted",
+          "emitsEvent": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "action": "Sign & Record Replacement Dispatch (1 units, Round 2)",
+          "functionName": "dispatchReplacementWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0xfc804c0120a34a48511174bfb67cc45fa03f967facb0dcffcd1ce81b0a421199",
+            "dispatchedQty": 1,
+            "docHash": "0xb792a4fdd0e32cad364e6134957649f1690fdc1248e6af7f04106e91beb9f9a1",
+            "round": 2
+          },
+          "expectedStateAfter": "ReplacementDispatched",
+          "emitsEvent": "ReplacementDispatched",
+          "signing": {
+            "primaryType": "ReplacementDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 6,
+          "action": "Confirm Replacement Intake (1 actual units, Round 2)",
+          "functionName": "confirmReplacementReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0xfc804c0120a34a48511174bfb67cc45fa03f967facb0dcffcd1ce81b0a421199",
+            "actualReceivedQty": 1,
+            "docHash": "0x78d642d287a6ae4e7bcd2375ea78c13444501451a2b2844e254a2bc6cc1ece4a",
+            "round": 2
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReplacementReceipt",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "operationalContext": "Boundary Case (Short 1): 499/500 received; 1 unit replaced."
+    }
+  ],
+  "fixtureInterface": "fixture_interface.json"
+}

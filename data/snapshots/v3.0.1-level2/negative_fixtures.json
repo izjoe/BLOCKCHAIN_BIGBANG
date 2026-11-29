@@ -1,0 +1,1241 @@
+{
+  "project": "IS355 - Blockchain Delivery Reconciliation",
+  "group": "Group 04 - BIGBANG",
+  "suite": "Level-2 Negative Test Fixtures v3.0.1",
+  "hashAlgorithm": "Keccak-256",
+  "totalFixtures": 17,
+  "fixtures": [
+    {
+      "fixtureId": "NEG-01",
+      "name": "Duplicate Delivery ID",
+      "setupSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x1c2c4bccb7d7b5de7ec36ae742640b63881cf197850a2843a8e9eeff5c378e0f",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "STEEL-BOLT-M8",
+            "shippedQty": 100,
+            "docHash": "0x796ad5b58c268a4713578226b6961dea3cbf9d98cd36acb8cff7edafa5620a1d"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        }
+      ],
+      "attackStep": {
+        "functionName": "createDeliveryWithSig",
+        "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "parameters": {
+          "deliveryId": "0x1c2c4bccb7d7b5de7ec36ae742640b63881cf197850a2843a8e9eeff5c378e0f",
+          "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "itemCode": "STEEL-BOLT-M8",
+          "shippedQty": 100,
+          "docHash": "0x796ad5b58c268a4713578226b6961dea3cbf9d98cd36acb8cff7edafa5620a1d"
+        },
+        "signing": {
+          "primaryType": "DeliveryDispatch",
+          "mode": "signAtRuntime",
+          "expectedSignerRole": "supplier",
+          "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+        }
+      },
+      "initialState": "Created (S01 already registered)",
+      "expectedResult": "REVERT",
+      "expectedErrorCode": "ERR_DUPLICATE_ID",
+      "expectedRevertReason": "Delivery ID already exists",
+      "expectedPostState": {
+        "status": "Created",
+        "shippedQty": 100,
+        "receivedQty": 0,
+        "proposedReplacementQty": 0,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0
+      },
+      "demoTag": null
+    },
+    {
+      "fixtureId": "NEG-02",
+      "name": "Zero Shipped Quantity",
+      "setupSteps": [],
+      "attackStep": {
+        "functionName": "createDeliveryWithSig",
+        "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "parameters": {
+          "deliveryId": "0xc57ddb963d28a48c61d397100e17f95c3b1c5c0ec19b25cdcd82624614fb1185",
+          "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "itemCode": "STEEL-BOLT-M8",
+          "shippedQty": 0,
+          "docHash": "0x796ad5b58c268a4713578226b6961dea3cbf9d98cd36acb8cff7edafa5620a1d"
+        },
+        "signing": {
+          "primaryType": "DeliveryDispatch",
+          "mode": "signAtRuntime",
+          "expectedSignerRole": "supplier",
+          "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+        }
+      },
+      "initialState": "Unset",
+      "expectedResult": "REVERT",
+      "expectedErrorCode": "ERR_ZERO_SHIPMENT",
+      "expectedRevertReason": "shippedQty must be greater than zero",
+      "expectedPostState": {
+        "status": "Unset"
+      },
+      "demoTag": null
+    },
+    {
+      "fixtureId": "NEG-03A",
+      "name": "Overdelivery on Initial Intake (receivedQty > shippedQty)",
+      "setupSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x1c2c4bccb7d7b5de7ec36ae742640b63881cf197850a2843a8e9eeff5c378e0f",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "STEEL-BOLT-M8",
+            "shippedQty": 100,
+            "docHash": "0x796ad5b58c268a4713578226b6961dea3cbf9d98cd36acb8cff7edafa5620a1d"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        }
+      ],
+      "attackStep": {
+        "functionName": "confirmReceiptWithSig",
+        "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "parameters": {
+          "deliveryId": "0x1c2c4bccb7d7b5de7ec36ae742640b63881cf197850a2843a8e9eeff5c378e0f",
+          "receivedQty": 120,
+          "docHash": "0x4e6bfe2b94b63f281909ac7a67651190bb461f90fbfa3e588bbdc28abd32ef72",
+          "round": 1
+        },
+        "signing": {
+          "primaryType": "ReceivingReport",
+          "mode": "signAtRuntime",
+          "expectedSignerRole": "receiver",
+          "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+        }
+      },
+      "initialState": "Created (shippedQty = 100)",
+      "expectedResult": "REVERT",
+      "expectedErrorCode": "ERR_OVERDELIVERY",
+      "expectedRevertReason": "receivedQty cannot exceed shippedQty",
+      "expectedPostState": {
+        "status": "Created",
+        "shippedQty": 100,
+        "receivedQty": 0,
+        "proposedReplacementQty": 0,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0
+      },
+      "demoTag": null
+    },
+    {
+      "fixtureId": "NEG-03B",
+      "name": "Overdelivery on Replacement Intake (actualReceivedQty > dispatchedReplacementQty)",
+      "setupSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "STEEL-BOLT-M8",
+            "shippedQty": 100,
+            "docHash": "0x17aeb5a781c881cbe6463bd100f98a3b3975c72078e1901e7cbee67f6469a5ec"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Shortage Declaration (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "receivedQty": 95,
+            "docHash": "0x4e6bfe2b94b63f281909ac7a67651190bb461f90fbfa3e588bbdc28abd32ef72",
+            "round": 1
+          },
+          "expectedStateAfter": "Received",
+          "emitsEvent": "ReceiptConfirmed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        },
+        {
+          "stepNumber": 3,
+          "action": "Propose Replacement (5 units)",
+          "functionName": "proposeReplacement",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "proposedQty": 5,
+            "docHash": "0x45d3e213c03d92fa7e0539af42fe79942d0cae556ce6da0fdd17bad16c2b20de"
+          },
+          "expectedStateAfter": "ReplacementProposed",
+          "emitsEvent": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "action": "Accept Replacement Schedule",
+          "functionName": "acceptReplacement",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3"
+          },
+          "expectedStateAfter": "ReplacementAccepted",
+          "emitsEvent": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "action": "Sign & Record Replacement Dispatch (5 units, Round 2)",
+          "functionName": "dispatchReplacementWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "dispatchedQty": 5,
+            "docHash": "0x29c8135c925fb5189336572f7dabc550314a3815f8dba7f743d8352fda3adeeb",
+            "round": 2
+          },
+          "expectedStateAfter": "ReplacementDispatched",
+          "emitsEvent": "ReplacementDispatched",
+          "signing": {
+            "primaryType": "ReplacementDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        }
+      ],
+      "attackStep": {
+        "functionName": "confirmReplacementReceiptWithSig",
+        "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "parameters": {
+          "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+          "actualReceivedQty": 6,
+          "docHash": "0x4e6bfe2b94b63f281909ac7a67651190bb461f90fbfa3e588bbdc28abd32ef72",
+          "round": 2
+        },
+        "signing": {
+          "primaryType": "ReplacementReceipt",
+          "mode": "signAtRuntime",
+          "expectedSignerRole": "receiver",
+          "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+        }
+      },
+      "initialState": "ReplacementDispatched (proposed=5, dispatchedReplacementQty=5)",
+      "expectedResult": "REVERT",
+      "expectedErrorCode": "ERR_OVERDELIVERY",
+      "expectedRevertReason": "actualReceivedQty (6) exceeds dispatchedReplacementQty (5)",
+      "expectedPostState": {
+        "status": "ReplacementDispatched",
+        "shippedQty": 100,
+        "receivedQty": 95,
+        "proposedReplacementQty": 5,
+        "dispatchedReplacementQty": 5,
+        "confirmedReplacementQty": 0
+      },
+      "demoTag": null
+    },
+    {
+      "fixtureId": "NEG-04A",
+      "name": "Unauthorized Third Party Caller on confirmReceipt",
+      "setupSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x1c2c4bccb7d7b5de7ec36ae742640b63881cf197850a2843a8e9eeff5c378e0f",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "STEEL-BOLT-M8",
+            "shippedQty": 100,
+            "docHash": "0x796ad5b58c268a4713578226b6961dea3cbf9d98cd36acb8cff7edafa5620a1d"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        }
+      ],
+      "attackStep": {
+        "functionName": "confirmReceiptWithSig",
+        "callerAddress": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "parameters": {
+          "deliveryId": "0x1c2c4bccb7d7b5de7ec36ae742640b63881cf197850a2843a8e9eeff5c378e0f",
+          "receivedQty": 100,
+          "docHash": "0x4e6bfe2b94b63f281909ac7a67651190bb461f90fbfa3e588bbdc28abd32ef72",
+          "round": 1
+        },
+        "signing": {
+          "primaryType": "ReceivingReport",
+          "mode": "wrongCaller",
+          "expectedSignerRole": "receiver",
+          "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "signerRole": "receiver"
+        }
+      },
+      "initialState": "Created",
+      "expectedResult": "REVERT",
+      "expectedErrorCode": "ERR_UNAUTHORIZED_CALLER",
+      "expectedRevertReason": "Caller is not designated receiver",
+      "expectedPostState": {
+        "status": "Created",
+        "shippedQty": 100,
+        "receivedQty": 0,
+        "proposedReplacementQty": 0,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0
+      },
+      "demoTag": "DEMO_REJECT_ROLE"
+    },
+    {
+      "fixtureId": "NEG-04B",
+      "name": "Cross-Role Call (Supplier attempts confirmReceipt)",
+      "setupSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x1c2c4bccb7d7b5de7ec36ae742640b63881cf197850a2843a8e9eeff5c378e0f",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "STEEL-BOLT-M8",
+            "shippedQty": 100,
+            "docHash": "0x796ad5b58c268a4713578226b6961dea3cbf9d98cd36acb8cff7edafa5620a1d"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        }
+      ],
+      "attackStep": {
+        "functionName": "confirmReceiptWithSig",
+        "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "parameters": {
+          "deliveryId": "0x1c2c4bccb7d7b5de7ec36ae742640b63881cf197850a2843a8e9eeff5c378e0f",
+          "receivedQty": 100,
+          "docHash": "0x4e6bfe2b94b63f281909ac7a67651190bb461f90fbfa3e588bbdc28abd32ef72",
+          "round": 1
+        },
+        "signing": {
+          "primaryType": "ReceivingReport",
+          "mode": "wrongCaller",
+          "expectedSignerRole": "receiver",
+          "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "signerRole": "receiver"
+        }
+      },
+      "initialState": "Created",
+      "expectedResult": "REVERT",
+      "expectedErrorCode": "ERR_UNAUTHORIZED_CALLER",
+      "expectedRevertReason": "Caller is not designated receiver",
+      "expectedPostState": {
+        "status": "Created",
+        "shippedQty": 100,
+        "receivedQty": 0,
+        "proposedReplacementQty": 0,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0
+      },
+      "demoTag": null
+    },
+    {
+      "fixtureId": "NEG-04C",
+      "name": "Wrong Role Calls Replacement Dispatch (Receiver attempts dispatchReplacement)",
+      "setupSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "STEEL-BOLT-M8",
+            "shippedQty": 100,
+            "docHash": "0x17aeb5a781c881cbe6463bd100f98a3b3975c72078e1901e7cbee67f6469a5ec"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Shortage Declaration (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "receivedQty": 95,
+            "docHash": "0x4e6bfe2b94b63f281909ac7a67651190bb461f90fbfa3e588bbdc28abd32ef72",
+            "round": 1
+          },
+          "expectedStateAfter": "Received",
+          "emitsEvent": "ReceiptConfirmed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        },
+        {
+          "stepNumber": 3,
+          "action": "Propose Replacement (5 units)",
+          "functionName": "proposeReplacement",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "proposedQty": 5,
+            "docHash": "0x45d3e213c03d92fa7e0539af42fe79942d0cae556ce6da0fdd17bad16c2b20de"
+          },
+          "expectedStateAfter": "ReplacementProposed",
+          "emitsEvent": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "action": "Accept Replacement Schedule",
+          "functionName": "acceptReplacement",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3"
+          },
+          "expectedStateAfter": "ReplacementAccepted",
+          "emitsEvent": "ReplacementAccepted"
+        }
+      ],
+      "attackStep": {
+        "functionName": "dispatchReplacementWithSig",
+        "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "parameters": {
+          "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+          "dispatchedQty": 5,
+          "docHash": "0x29c8135c925fb5189336572f7dabc550314a3815f8dba7f743d8352fda3adeeb",
+          "round": 2
+        },
+        "signing": {
+          "primaryType": "ReplacementDispatch",
+          "mode": "wrongCaller",
+          "expectedSignerRole": "supplier",
+          "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "signerRole": "supplier"
+        }
+      },
+      "initialState": "ReplacementAccepted (onlySupplier required for replacement dispatch)",
+      "expectedResult": "REVERT",
+      "expectedErrorCode": "ERR_UNAUTHORIZED_CALLER",
+      "expectedRevertReason": "Caller is not designated supplier",
+      "expectedPostState": {
+        "status": "ReplacementAccepted",
+        "shippedQty": 100,
+        "receivedQty": 95,
+        "proposedReplacementQty": 5,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0
+      },
+      "demoTag": null
+    },
+    {
+      "fixtureId": "NEG-05A",
+      "name": "Invalid State Order (acceptReplacement before proposeReplacement)",
+      "setupSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "STEEL-BOLT-M8",
+            "shippedQty": 100,
+            "docHash": "0x17aeb5a781c881cbe6463bd100f98a3b3975c72078e1901e7cbee67f6469a5ec"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Shortage Declaration (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "receivedQty": 95,
+            "docHash": "0x4e6bfe2b94b63f281909ac7a67651190bb461f90fbfa3e588bbdc28abd32ef72",
+            "round": 1
+          },
+          "expectedStateAfter": "Received",
+          "emitsEvent": "ReceiptConfirmed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "attackStep": {
+        "functionName": "acceptReplacement",
+        "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "parameters": {
+          "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3"
+        }
+      },
+      "initialState": "Received (no proposal yet)",
+      "expectedResult": "REVERT",
+      "expectedErrorCode": "ERR_INVALID_STATE_ORDER",
+      "expectedRevertReason": "Invalid state Received, expected ReplacementProposed",
+      "expectedPostState": {
+        "status": "Received",
+        "shippedQty": 100,
+        "receivedQty": 95,
+        "proposedReplacementQty": 0,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0
+      },
+      "demoTag": null
+    },
+    {
+      "fixtureId": "NEG-05B",
+      "name": "Confirm Replacement Receipt Before Replacement Dispatch",
+      "setupSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "STEEL-BOLT-M8",
+            "shippedQty": 100,
+            "docHash": "0x17aeb5a781c881cbe6463bd100f98a3b3975c72078e1901e7cbee67f6469a5ec"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Shortage Declaration (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "receivedQty": 95,
+            "docHash": "0x4e6bfe2b94b63f281909ac7a67651190bb461f90fbfa3e588bbdc28abd32ef72",
+            "round": 1
+          },
+          "expectedStateAfter": "Received",
+          "emitsEvent": "ReceiptConfirmed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        },
+        {
+          "stepNumber": 3,
+          "action": "Propose Replacement (5 units)",
+          "functionName": "proposeReplacement",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "proposedQty": 5,
+            "docHash": "0x45d3e213c03d92fa7e0539af42fe79942d0cae556ce6da0fdd17bad16c2b20de"
+          },
+          "expectedStateAfter": "ReplacementProposed",
+          "emitsEvent": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "action": "Accept Replacement Schedule",
+          "functionName": "acceptReplacement",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3"
+          },
+          "expectedStateAfter": "ReplacementAccepted",
+          "emitsEvent": "ReplacementAccepted"
+        }
+      ],
+      "attackStep": {
+        "functionName": "confirmReplacementReceiptWithSig",
+        "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "parameters": {
+          "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+          "actualReceivedQty": 5,
+          "docHash": "0x4e6bfe2b94b63f281909ac7a67651190bb461f90fbfa3e588bbdc28abd32ef72",
+          "round": 2
+        },
+        "signing": {
+          "primaryType": "ReplacementReceipt",
+          "mode": "signAtRuntime",
+          "expectedSignerRole": "receiver",
+          "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+        }
+      },
+      "initialState": "ReplacementAccepted (Supplier has NOT signed & dispatched replacement yet)",
+      "expectedResult": "REVERT",
+      "expectedErrorCode": "ERR_INVALID_STATE_ORDER",
+      "expectedRevertReason": "Invalid state ReplacementAccepted, expected ReplacementDispatched",
+      "expectedPostState": {
+        "status": "ReplacementAccepted",
+        "shippedQty": 100,
+        "receivedQty": 95,
+        "proposedReplacementQty": 5,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0
+      },
+      "demoTag": "DEMO_REJECT_BEFORE_DISPATCH"
+    },
+    {
+      "fixtureId": "NEG-06",
+      "name": "Modify Closed Delivery Record",
+      "setupSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x1c2c4bccb7d7b5de7ec36ae742640b63881cf197850a2843a8e9eeff5c378e0f",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "STEEL-BOLT-M8",
+            "shippedQty": 100,
+            "docHash": "0x796ad5b58c268a4713578226b6961dea3cbf9d98cd36acb8cff7edafa5620a1d"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Full Receipt Confirmation (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x1c2c4bccb7d7b5de7ec36ae742640b63881cf197850a2843a8e9eeff5c378e0f",
+            "receivedQty": 100,
+            "docHash": "0xd358a60111db05940925447f859911b2d2b007852c33fb54d7020f2fc23ced56",
+            "round": 1
+          },
+          "expectedStateAfter": "Closed",
+          "emitsEvent": "DeliveryClosed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "attackStep": {
+        "functionName": "proposeReplacement",
+        "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "parameters": {
+          "deliveryId": "0x1c2c4bccb7d7b5de7ec36ae742640b63881cf197850a2843a8e9eeff5c378e0f",
+          "proposedQty": 10,
+          "docHash": "0x796ad5b58c268a4713578226b6961dea3cbf9d98cd36acb8cff7edafa5620a1d"
+        }
+      },
+      "initialState": "Closed (S01 finalized)",
+      "expectedResult": "REVERT",
+      "expectedErrorCode": "ERR_MUTATION_ON_CLOSED",
+      "expectedRevertReason": "Cannot modify a closed delivery record",
+      "expectedPostState": {
+        "status": "Closed",
+        "shippedQty": 100,
+        "receivedQty": 100,
+        "proposedReplacementQty": 0,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0
+      },
+      "demoTag": null
+    },
+    {
+      "fixtureId": "NEG-07A",
+      "name": "Forged EIP-712 Signature on Initial Dispatch",
+      "setupSteps": [],
+      "attackStep": {
+        "functionName": "createDeliveryWithSig",
+        "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "parameters": {
+          "deliveryId": "0x56f01f2ca86120e0fa79282720e78b06e2e0358659c68d108482415f2c02b76c",
+          "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "itemCode": "STEEL-BOLT-M8",
+          "shippedQty": 100,
+          "docHash": "0x285831a6fea4fc37f2541aec26542155f4b0fde9ccae9a2b723ca12acc4d797b"
+        },
+        "signing": {
+          "primaryType": "DeliveryDispatch",
+          "mode": "wrongSigner",
+          "expectedSignerRole": "supplier",
+          "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "signerRole": "unrelatedTestAccount"
+        }
+      },
+      "initialState": "Unset (Signed with Attacker private key)",
+      "expectedResult": "REVERT",
+      "expectedErrorCode": "ERR_INVALID_SIGNATURE",
+      "expectedRevertReason": "ecrecover recovered wrong signer",
+      "expectedPostState": {
+        "status": "Unset"
+      },
+      "demoTag": null
+    },
+    {
+      "fixtureId": "NEG-07B",
+      "name": "Forged EIP-712 Signature on Replacement Dispatch (Wrong Signer)",
+      "setupSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "STEEL-BOLT-M8",
+            "shippedQty": 100,
+            "docHash": "0x17aeb5a781c881cbe6463bd100f98a3b3975c72078e1901e7cbee67f6469a5ec"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Shortage Declaration (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "receivedQty": 95,
+            "docHash": "0x4e6bfe2b94b63f281909ac7a67651190bb461f90fbfa3e588bbdc28abd32ef72",
+            "round": 1
+          },
+          "expectedStateAfter": "Received",
+          "emitsEvent": "ReceiptConfirmed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        },
+        {
+          "stepNumber": 3,
+          "action": "Propose Replacement (5 units)",
+          "functionName": "proposeReplacement",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "proposedQty": 5,
+            "docHash": "0x45d3e213c03d92fa7e0539af42fe79942d0cae556ce6da0fdd17bad16c2b20de"
+          },
+          "expectedStateAfter": "ReplacementProposed",
+          "emitsEvent": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "action": "Accept Replacement Schedule",
+          "functionName": "acceptReplacement",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3"
+          },
+          "expectedStateAfter": "ReplacementAccepted",
+          "emitsEvent": "ReplacementAccepted"
+        }
+      ],
+      "attackStep": {
+        "functionName": "dispatchReplacementWithSig",
+        "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "parameters": {
+          "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+          "dispatchedQty": 5,
+          "docHash": "0x29c8135c925fb5189336572f7dabc550314a3815f8dba7f743d8352fda3adeeb",
+          "round": 2
+        },
+        "signing": {
+          "primaryType": "ReplacementDispatch",
+          "mode": "wrongSigner",
+          "expectedSignerRole": "supplier",
+          "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "signerRole": "unrelatedTestAccount"
+        }
+      },
+      "initialState": "ReplacementAccepted (ReplacementDispatch signed by Attacker key 0x7c85... instead of Supplier)",
+      "expectedResult": "REVERT",
+      "expectedErrorCode": "ERR_INVALID_SIGNATURE",
+      "expectedRevertReason": "ecrecover recovered wrong signer",
+      "expectedPostState": {
+        "status": "ReplacementAccepted",
+        "shippedQty": 100,
+        "receivedQty": 95,
+        "proposedReplacementQty": 5,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0
+      },
+      "demoTag": null
+    },
+    {
+      "fixtureId": "NEG-08",
+      "name": "Tampered Payload Post-Signing (Quantity modified 100 -> 50)",
+      "setupSteps": [],
+      "attackStep": {
+        "functionName": "createDeliveryWithSig",
+        "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "parameters": {
+          "deliveryId": "0x1d074616d1af1260fd928a560f572d1cb4bdb8a9e5cb64c31dd712f70c002c29",
+          "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "itemCode": "STEEL-BOLT-M8",
+          "shippedQty": 50,
+          "docHash": "0xd232bf53d8c8ba60e262dbeb03f1bc54f22b7767210b70965ca14f2a74b625c0"
+        },
+        "signing": {
+          "primaryType": "DeliveryDispatch",
+          "mode": "tamperAfterSigning",
+          "expectedSignerRole": "supplier",
+          "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "signValueOverrides": {
+            "shippedQty": 100
+          }
+        }
+      },
+      "initialState": "Unset (Valid sig for 100, submitted payload tampered to 50)",
+      "expectedResult": "REVERT",
+      "expectedErrorCode": "ERR_INVALID_SIGNATURE",
+      "expectedRevertReason": "EIP-712 digest mismatch causes ecrecover failure",
+      "expectedPostState": {
+        "status": "Unset"
+      },
+      "demoTag": "DEMO_REJECT_TAMPER"
+    },
+    {
+      "fixtureId": "NEG-09",
+      "name": "EIP-712 Signature Replay Attack (Consumed Nonce = 0)",
+      "setupSteps": [
+        {
+          "functionName": "createDeliveryWithSig",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0xbb368b948a90b2a9bf5df58748ad1cc6154a254d19cb27167d6f51e4428f0a19",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "STEEL-BOLT-M8",
+            "shippedQty": 100,
+            "docHash": "0xded121228665b73d12e97c6bc378e5d94e6355ee8c6d7fc1a0d5552e9148129e"
+          },
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        }
+      ],
+      "attackStep": {
+        "functionName": "createDeliveryWithSig",
+        "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "parameters": {
+          "deliveryId": "0xbb368b948a90b2a9bf5df58748ad1cc6154a254d19cb27167d6f51e4428f0a19",
+          "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "itemCode": "STEEL-BOLT-M8",
+          "shippedQty": 100,
+          "docHash": "0xded121228665b73d12e97c6bc378e5d94e6355ee8c6d7fc1a0d5552e9148129e"
+        },
+        "signing": {
+          "primaryType": "DeliveryDispatch",
+          "mode": "reuseSetupSignature",
+          "expectedSignerRole": "supplier",
+          "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "reuseSetupStepIndex": 0
+        }
+      },
+      "initialState": "Created (Nonce 0 consumed by first valid dispatch)",
+      "expectedResult": "REVERT",
+      "expectedErrorCode": "ERR_SIGNATURE_REPLAY",
+      "expectedRevertReason": "Nonce mismatch: expected 1, got 0",
+      "expectedPostState": {
+        "status": "Created",
+        "shippedQty": 100,
+        "receivedQty": 0,
+        "proposedReplacementQty": 0,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0
+      },
+      "demoTag": null
+    },
+    {
+      "fixtureId": "NEG-10",
+      "name": "Expired EIP-712 Deadline",
+      "setupSteps": [],
+      "attackStep": {
+        "functionName": "createDeliveryWithSig",
+        "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "parameters": {
+          "deliveryId": "0xe796e7afe321eee831f844d34cd991c11e5d91e58c89119ba293403e8526ba94",
+          "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "itemCode": "STEEL-BOLT-M8",
+          "shippedQty": 100,
+          "docHash": "0x0ea830ac0403e4281759c9c9ac2b7ae2d73eb56305913d49bd6b40216dd73586"
+        },
+        "signing": {
+          "primaryType": "DeliveryDispatch",
+          "mode": "expiredDeadline",
+          "expectedSignerRole": "supplier",
+          "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+        }
+      },
+      "initialState": "Unset (deadline=1700000000 < block.timestamp=1796000000)",
+      "expectedResult": "REVERT",
+      "expectedErrorCode": "ERR_DEADLINE_EXPIRED",
+      "expectedRevertReason": "EIP-712 signature deadline has expired",
+      "expectedPostState": {
+        "status": "Unset"
+      },
+      "demoTag": null
+    },
+    {
+      "fixtureId": "NEG-11",
+      "name": "Second Replacement Round Rejected (Level-2 Single-Replacement Policy)",
+      "setupSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "STEEL-BOLT-M8",
+            "shippedQty": 100,
+            "docHash": "0x3ef4f1c8c56a71ab2f4336897a98980e123ee5ddfea49a43b310081e7d1b3af0"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Shortage Declaration (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b",
+            "receivedQty": 95,
+            "docHash": "0x2e9cfa78eb1a0be9cde73a08a27eca22e3de2ee6decaef2289a3d9709475ea6d",
+            "round": 1
+          },
+          "expectedStateAfter": "Received",
+          "emitsEvent": "ReceiptConfirmed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        },
+        {
+          "stepNumber": 3,
+          "action": "Propose Replacement (5 units)",
+          "functionName": "proposeReplacement",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b",
+            "proposedQty": 5,
+            "docHash": "0xa44aca7be471d8b54c7be3dedf0e9bf1350af7983b60467c9e3608eaf25a1083"
+          },
+          "expectedStateAfter": "ReplacementProposed",
+          "emitsEvent": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "action": "Accept Replacement Schedule",
+          "functionName": "acceptReplacement",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b"
+          },
+          "expectedStateAfter": "ReplacementAccepted",
+          "emitsEvent": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "action": "Sign & Record Replacement Dispatch (5 units, Round 2)",
+          "functionName": "dispatchReplacementWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b",
+            "dispatchedQty": 5,
+            "docHash": "0x1140a6071350a03672cbed3e2b8e880c0081650a9be3c67e55fce77343c8c985",
+            "round": 2
+          },
+          "expectedStateAfter": "ReplacementDispatched",
+          "emitsEvent": "ReplacementDispatched",
+          "signing": {
+            "primaryType": "ReplacementDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 6,
+          "action": "Confirm Replacement Intake (3 actual units, Round 2)",
+          "functionName": "confirmReplacementReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b",
+            "actualReceivedQty": 3,
+            "docHash": "0x28708a18379f71ea3aaca2e894c23791e22fd73b7d4413cc0fe485bf7ef20643",
+            "round": 2
+          },
+          "expectedStateAfter": "PartialShortage",
+          "emitsEvent": "PartialReplacementReceived",
+          "signing": {
+            "primaryType": "ReplacementReceipt",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        }
+      ],
+      "attackStep": {
+        "functionName": "proposeReplacement",
+        "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "parameters": {
+          "deliveryId": "0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b",
+          "proposedQty": 2,
+          "docHash": "0xa44aca7be471d8b54c7be3dedf0e9bf1350af7983b60467c9e3608eaf25a1083"
+        }
+      },
+      "initialState": "PartialShortage (S21 completed 1 replacement cycle: proposed=5, dispatched=5, actual=3, deficit=2)",
+      "expectedResult": "REVERT",
+      "expectedErrorCode": "ERR_SECOND_REPLACEMENT_NOT_ALLOWED",
+      "expectedRevertReason": "Second replacement round is not permitted under single-replacement policy",
+      "expectedPostState": {
+        "status": "PartialShortage",
+        "shippedQty": 100,
+        "receivedQty": 95,
+        "proposedReplacementQty": 5,
+        "dispatchedReplacementQty": 5,
+        "confirmedReplacementQty": 3
+      },
+      "demoTag": null
+    },
+    {
+      "fixtureId": "NEG-12",
+      "name": "Dispatched Replacement Qty Differs From Accepted Proposal (4 != 5)",
+      "setupSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Dispatch Initial Cargo (Round 1)",
+          "functionName": "createDeliveryWithSig",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "itemCode": "STEEL-BOLT-M8",
+            "shippedQty": 100,
+            "docHash": "0x17aeb5a781c881cbe6463bd100f98a3b3975c72078e1901e7cbee67f6469a5ec"
+          },
+          "expectedStateAfter": "Created",
+          "emitsEvent": "DeliveryCreated",
+          "signing": {
+            "primaryType": "DeliveryDispatch",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "supplier",
+            "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          }
+        },
+        {
+          "stepNumber": 2,
+          "action": "Dock Inspection & Shortage Declaration (Round 1)",
+          "functionName": "confirmReceiptWithSig",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "receivedQty": 95,
+            "docHash": "0x4e6bfe2b94b63f281909ac7a67651190bb461f90fbfa3e588bbdc28abd32ef72",
+            "round": 1
+          },
+          "expectedStateAfter": "Received",
+          "emitsEvent": "ReceiptConfirmed",
+          "signing": {
+            "primaryType": "ReceivingReport",
+            "mode": "signAtRuntime",
+            "expectedSignerRole": "receiver",
+            "expectedSignerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          }
+        },
+        {
+          "stepNumber": 3,
+          "action": "Propose Replacement (5 units)",
+          "functionName": "proposeReplacement",
+          "callerRole": "Supplier",
+          "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+            "proposedQty": 5,
+            "docHash": "0x45d3e213c03d92fa7e0539af42fe79942d0cae556ce6da0fdd17bad16c2b20de"
+          },
+          "expectedStateAfter": "ReplacementProposed",
+          "emitsEvent": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "action": "Accept Replacement Schedule",
+          "functionName": "acceptReplacement",
+          "callerRole": "Receiver",
+          "callerAddress": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "parameters": {
+            "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3"
+          },
+          "expectedStateAfter": "ReplacementAccepted",
+          "emitsEvent": "ReplacementAccepted"
+        }
+      ],
+      "attackStep": {
+        "functionName": "dispatchReplacementWithSig",
+        "callerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "parameters": {
+          "deliveryId": "0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3",
+          "dispatchedQty": 4,
+          "docHash": "0x29c8135c925fb5189336572f7dabc550314a3815f8dba7f743d8352fda3adeeb",
+          "round": 2
+        },
+        "signing": {
+          "primaryType": "ReplacementDispatch",
+          "mode": "signAtRuntime",
+          "expectedSignerRole": "supplier",
+          "expectedSignerAddress": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+        }
+      },
+      "initialState": "ReplacementAccepted (accepted proposedQty = 5; Supplier tries dispatching 4)",
+      "expectedResult": "REVERT",
+      "expectedErrorCode": "ERR_DISPATCH_QTY_MISMATCH",
+      "expectedRevertReason": "dispatchedQty (4) must match accepted proposedReplacementQty (5)",
+      "expectedPostState": {
+        "status": "ReplacementAccepted",
+        "shippedQty": 100,
+        "receivedQty": 95,
+        "proposedReplacementQty": 5,
+        "dispatchedReplacementQty": 0,
+        "confirmedReplacementQty": 0
+      },
+      "demoTag": null
+    }
+  ],
+  "fixtureInterface": "fixture_interface.json"
+}

@@ -1,0 +1,22 @@
+{
+  "_instructions": "Người làm Task Smart Contract & Ape điền gasUsed thực tế lấy từ transaction receipt khi chạy test Vyper bằng Ape, đổi tên thành `ape_gas_results.json`, rồi chạy lại analytics.py.",
+  "framework": "ApeWorX (eth-ape)",
+  "compiler": "Vyper",
+  "network": "local (eth-tester / anvil) / sepolia",
+  "pathA_expectedTxCount": 2,
+  "pathB_expectedTxCount": 6,
+  "averageGasPerFunction": {
+    "Path A": {
+      "createDeliveryWithSig": null,
+      "confirmReceiptWithSig": null
+    },
+    "Path B": {
+      "createDeliveryWithSig": null,
+      "confirmReceiptWithSig": null,
+      "proposeReplacement": null,
+      "acceptReplacement": null,
+      "dispatchReplacementWithSig": null,
+      "confirmReplacementReceiptWithSig": null
+    }
+  }
+}
