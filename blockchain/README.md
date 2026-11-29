@@ -66,9 +66,30 @@ cd blockchain
   - `test_negative_fixtures_all_17`: **17/17 ca lỗi (`NEG-01`..`NEG-12`)** revert đúng mã lỗi, giữ nguyên `expectedPostState` và `nonce`.
 - **Gas triển khai (`deployGasUsed`):** `2,903,356` gas
 - **Gas trung bình Path A (2 giao dịch):** `createDeliveryWithSig` = `257,215`, `confirmReceiptWithSig` = `115,645` (tổng luồng: `372,860`).
-- **Gas trung bình Path B (6 giao dịch):** `createDeliveryWithSig` = `255,495`, `confirmReceiptWithSig` = `114,184`, `proposeReplacement` = `103,844`, `acceptReplacement` = `62,632`, `dispatchReplacementWithSig` = `114,919`, `confirmReplacementReceiptWithSig` = `113,544` (tổng luồng: `764,618`).
+- **Gas trung bình Path B (6 giao dịch):** `createDeliveryWithSig` = `255,495`, `confirmReceiptWithSig` = `114,184`, `proposeReplacement` = `103,844`, `acceptReplacement` = `62,632`, `dispatchReplacementWithSig` = `114,919`, `confirmReplacementReceiptWithSig` = `113,544` (trung bình theo phiếu: `764,617` gas/phiếu).
 
-## 4. Triển khai và xác minh mã nguồn trên Sepolia
+## 4. Triển khai Anvil (`chainId = 31337`) cho TV4
+
+1. Khởi chạy node Anvil cục bộ (terminal riêng):
+   ```bash
+   anvil --chain-id 31337 --host 127.0.0.1 --port 8545
+   ```
+2. Deploy hợp đồng lên Anvil (tự động ghi `contractAddress` và `deployTxHash` vào [network_config.json](../shared/network_config.json)):
+   ```bash
+   cd blockchain
+   ./.venv/bin/ape run deploy --network http://127.0.0.1:8545
+   ```
+3. (Tuỳ chọn) Chạy các giao dịch mẫu `S01`, `S11`, `S21` trên Anvil:
+   ```bash
+   ./.venv/bin/ape run demo_sepolia --network http://127.0.0.1:8545
+   ```
+
+Thông tin Anvil đã xác nhận trong [network_config.json](../shared/network_config.json):
+- **RPC URL:** `http://127.0.0.1:8545` (`chainId = 31337`)
+- **Contract Address:** `0x5FbDB2315678afecb367f032d93F642f64180aa3`
+- **Deploy Tx Hash:** `0x03b3c44655b2a038fdc6dcb87fd92fd3f9103d5b9509ccbf7fd31de419bb7788`
+
+## 5. Triển khai và xác minh mã nguồn trên Sepolia
 
 1. Cài plugin mạng & explorer (nếu chưa có):
    ```bash
@@ -89,8 +110,14 @@ cd blockchain
    ```bash
    ./.venv/bin/ape etherscan verify DeliveryReconciliation --network ethereum:sepolia:alchemy
    ```
+5. Chạy giao dịch minh chứng `S01`, `S11`, `S21` trên Sepolia:
+   ```bash
+   export APE_SUPPLIER_ALIAS="<your-supplier-alias>"
+   export APE_RECEIVER_ALIAS="<your-receiver-alias>"
+   ./.venv/bin/ape run demo_sepolia --network ethereum:sepolia:alchemy
+   ```
 
-## 5. Giao phẩm bàn giao trong `shared/` và `blockchain/reports/`
+## 6. Giao phẩm bàn giao trong `shared/` và `blockchain/reports/`
 
 - [DeliveryReconciliation.abi.json](../shared/DeliveryReconciliation.abi.json) — ABI biên dịch cho TV3 và TV4.
 - [ape_gas_results.json](../shared/ape_gas_results.json) — Kết quả đo gas chuẩn hóa cho TV1 và TV3.

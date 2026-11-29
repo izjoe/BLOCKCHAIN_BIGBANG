@@ -14,7 +14,31 @@
     "anvil": {
       "chainId": 31337,
       "rpcUrl": "http://127.0.0.1:8545",
-      "contractAddress": null
+      "contractAddress": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "deployTxHash": "0x03b3c44655b2a038fdc6dcb87fd92fd3f9103d5b9509ccbf7fd31de419bb7788",
+      "status": "DEPLOYED",
+      "demoTxHashes": {
+        "S01": [
+          "0x18de148353245e2ec28f566a9c4cb64b6b9959e5f4c7eae3c4497d16e2ed294f",
+          "0xe8c2b1e0f5eb24356399890a89a5ef51b0d1302d08ee01a7de801241a1339fe3"
+        ],
+        "S11": [
+          "0xaa952fc8e4d614dbdb5213a31285ac72f855ae5522fba812387ae197708b0ddf",
+          "0xa05c185c3ed0aa897c0ace02e57ce387e5313a22c72216898b95ffeeb6d678bf",
+          "0x10097c30e6a58d775f8bd68153ca90d6b1545185013c2ee9efed650c26cb7ff1",
+          "0xbc3d2bb5ec3c440db2cdbc162a8c4695ccf31e7f0fc2d1096d4410b1211270d7",
+          "0xa102b1c30d57406a6d8db12e28fc8de4f4150e369af699668455af1c95e0631a",
+          "0xb0f40f078c5a3f80b42a3667c63b4ba2ede19f8beb84b573beb6a269f67cb796"
+        ],
+        "S21": [
+          "0x05e283a2356198e30d367456909d03f6f2f5dc1472332fd627403e55ed200dfa",
+          "0x97e2662fffc8b3035f3bbccb02358357b7f8b38eb2e8f0bbe631895d6c8551e4",
+          "0x9389a303f10bd13edfbd8e35182e9c368b73a07f862df9270487af148235e5e1",
+          "0x233ef831a0ec95546ff5d46e369995f272c4d5f68096835ff13390d97a9108a3",
+          "0x8275f048878f238a4774c4cf885085044e1650d573a8fd4b279bbea9de57476a",
+          "0x9156649cc35ad7c95d3d7592b8c3ccef437593f99840ee0fc5affa1ec32c8c67"
+        ]
+      }
     },
     "sepolia": {
       "chainId": 11155111,

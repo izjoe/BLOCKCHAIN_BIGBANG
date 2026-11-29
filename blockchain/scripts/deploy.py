@@ -26,7 +26,14 @@ def main():
     net_cfg_path = SHARED_DIR / "network_config.json"
     if net_cfg_path.exists():
         cfg = json.loads(net_cfg_path.read_text(encoding="utf-8"))
-        if chain.chain_id == 11155111:
+        if chain.chain_id == 31337:
+            cfg["networks"]["anvil"]["contractAddress"] = contract.address
+            cfg["networks"]["anvil"]["deployTxHash"] = deploy_receipt.txn_hash
+            cfg["networks"]["anvil"]["rpcUrl"] = "http://127.0.0.1:8545"
+            cfg["networks"]["anvil"]["status"] = "DEPLOYED"
+            net_cfg_path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+            print(f"Updated {net_cfg_path} with Anvil (31337) deployment info.")
+        elif chain.chain_id == 11155111:
             cfg["networks"]["sepolia"]["contractAddress"] = contract.address
             cfg["networks"]["sepolia"]["verifiedSourceUrl"] = (
                 f"https://sepolia.etherscan.io/address/{contract.address}#code"

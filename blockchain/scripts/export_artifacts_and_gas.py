@@ -204,6 +204,9 @@ def main():
         ]
     }
 
+    path_a_totals = [s["totalGasUsed"] for s in scenario_logs if s["path"] == "Path A"]
+    path_b_totals = [s["totalGasUsed"] for s in scenario_logs if s["path"] == "Path B"]
+
     gas_results = {
         "framework": "ApeWorX (eth-ape 0.8.55)",
         "compiler": "Vyper 0.4.3",
@@ -218,10 +221,10 @@ def main():
             "totalTransactions": 80,
             "pathAScenarios": 10,
             "pathATransactions": 20,
-            "pathAAvgWorkflowGas": sum(path_a_avg.values()),
+            "pathAAvgWorkflowGas": round(statistics.mean(path_a_totals)),
             "pathBScenarios": 10,
             "pathBTransactions": 60,
-            "pathBAvgWorkflowGas": sum(path_b_avg.values()),
+            "pathBAvgWorkflowGas": round(statistics.mean(path_b_totals)),
         },
         "averageGasPerFunction": {
             "Path A": path_a_avg,
@@ -255,6 +258,10 @@ def main():
     }
     (REPORTS_DIR / "ape_test_report.json").write_text(json.dumps(test_report, indent=2) + "\n", encoding="utf-8")
 
+    net_cfg_path = SHARED_DIR / "network_config.json"
+    existing_cfg = json.loads(net_cfg_path.read_text(encoding="utf-8")) if net_cfg_path.exists() else {}
+    existing_nets = existing_cfg.get("networks", {})
+
     network_config = {
         "contractName": "DeliveryReconciliation",
         "abiPath": "shared/DeliveryReconciliation.abi.json",
@@ -268,22 +275,28 @@ def main():
                 "provider": "eth-tester",
                 "contractAddress": contract.address,
             },
-            "anvil": {
-                "chainId": 31337,
-                "rpcUrl": "http://127.0.0.1:8545",
-                "contractAddress": None,
-            },
-            "sepolia": {
-                "chainId": 11155111,
-                "explorerBaseUrl": "https://sepolia.etherscan.io",
-                "contractAddress": None,
-                "verifiedSourceUrl": None,
-                "demoTxHashes": {},
-                "status": "PENDING_DEPLOYMENT_CREDENTIALS",
-            },
+            "anvil": existing_nets.get(
+                "anvil",
+                {
+                    "chainId": 31337,
+                    "rpcUrl": "http://127.0.0.1:8545",
+                    "contractAddress": None,
+                },
+            ),
+            "sepolia": existing_nets.get(
+                "sepolia",
+                {
+                    "chainId": 11155111,
+                    "explorerBaseUrl": "https://sepolia.etherscan.io",
+                    "contractAddress": None,
+                    "verifiedSourceUrl": None,
+                    "demoTxHashes": {},
+                    "status": "PENDING_DEPLOYMENT_CREDENTIALS",
+                },
+            ),
         },
     }
-    (SHARED_DIR / "network_config.json").write_text(json.dumps(network_config, indent=2) + "\n", encoding="utf-8")
+    net_cfg_path.write_text(json.dumps(network_config, indent=2) + "\n", encoding="utf-8")
 
     print(f"Deploy gas: {deploy_gas}")
     print(f"Path A avg gas/fn: {path_a_avg} (workflow sum: {sum(path_a_avg.values())})")
