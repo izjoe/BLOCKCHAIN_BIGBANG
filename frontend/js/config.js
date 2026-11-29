@@ -1,43 +1,53 @@
 // =====================================================================
-//  CẤU HÌNH DAPP — luồng 6 bước, theo fixture v3.0.1-level2
-//  (data/snapshots/v3.0.1-level2: fixture_interface.json, eip712_schemas.json)
-//  Chỗ còn chờ ABI đã biên dịch đánh dấu TODO(ABI).
+//  CẤU HÌNH DAPP — luồng 6 bước, khớp contract DeliveryReconciliation.vy
+//  ABI + địa chỉ: js/abi.js, js/deployments.js (sinh bởi tools/sync_contract.mjs từ shared/)
+//  Kiểu ký, chứng từ, ca demo: fixture v3.0.1-level2
 // =====================================================================
+import { DEPLOYMENTS } from "./deployments.js";
 
 export const FIXTURE_VERSION = "3.0.1-level2";
 
-// ---------- 1. Mạng ----------
+// ---------- 1. Mạng & chế độ chạy ----------
+// Mặc định: CHẾ ĐỘ GIẢ LẬP (contract mô phỏng trong trình duyệt, không cần MetaMask).
+// Thêm ?network=anvil hoặc ?network=sepolia vào URL để chạy với contract thật qua MetaMask.
 export const NETWORKS = {
+  anvil: {
+    chainId: 31337, chainIdHex: "0x7a69", name: "Anvil 31337",
+    explorer: null,
+    rpcUrls: [DEPLOYMENTS.anvil?.rpcUrl ?? "http://127.0.0.1:8545"],
+    contractAddress: DEPLOYMENTS.anvil?.contractAddress ?? null,
+    deployBlock: 0,
+    // Gợi ý vai trò để hiện huy hiệu: tài khoản mặc định #1, #2 của Anvil (trùng fixture).
+    // Contract KHÔNG có danh sách vai trò: ví nào khai xuất thì là nhà cung cấp của phiếu đó.
+    roles: { supplier: ["0x70997970C51812dc3A010C7d01b50e0d17dc79C8"], receiver: ["0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"] },
+  },
   sepolia: {
     chainId: 11155111, chainIdHex: "0xaa36a7", name: "Sepolia",
-    explorer: "https://sepolia.etherscan.io",
+    explorer: DEPLOYMENTS.sepolia?.explorer ?? "https://sepolia.etherscan.io",
     rpcUrls: ["https://rpc.sepolia.org"],
-  },
-  local: {   // mạng Ape cục bộ (anvil / hardhat node)
-    chainId: 31337, chainIdHex: "0x7a69", name: "Local 31337",
-    explorer: null,
-    rpcUrls: ["http://127.0.0.1:8545"],
+    contractAddress: DEPLOYMENTS.sepolia?.contractAddress ?? null,   // chờ deploy Sepolia
+    deployBlock: 0,                                                   // TODO: block deploy Sepolia
+    // ⚠️ KHÔNG dùng ví mẫu 0x7099… / 0x3C44… trên Sepolia (khóa bí mật công khai).
+    roles: { supplier: [], receiver: [] },                            // TODO: ví test Sepolia của nhóm
   },
 };
-export const ACTIVE_NETWORK = "local";            // TODO(ABI): "local" khi tích hợp cục bộ, "sepolia" khi demo
-export const NETWORK = NETWORKS[ACTIVE_NETWORK];
+
+const urlNetwork = (() => {
+  try { return new URLSearchParams(globalThis.location?.search ?? "").get("network"); } catch { return null; }
+})();
+// null = giả lập
+export const ACTIVE_NETWORK = NETWORKS[urlNetwork] ? urlNetwork : null;
+export const NETWORK = NETWORKS[ACTIVE_NETWORK ?? "anvil"];
 
 // ---------- 2. Contract ----------
-// Để trống CONTRACT_ADDRESS  => DApp chạy CHẾ ĐỘ GIẢ LẬP (không cần MetaMask).
-// Điền địa chỉ được bàn giao  => DApp chạy CHẾ ĐỘ THẬT trên NETWORK ở trên.
-export const CONTRACT_ADDRESS = "";  // TODO(ABI)
-export const DEPLOY_BLOCK = 0;       // TODO(ABI): block lúc deploy, để đọc lịch sử event nhanh hơn
-
-// Ví theo vai trò (để DApp hiện huy hiệu vai trò và báo lỗi sớm). Lớp bảo vệ thật là contract.
-// ⚠️ Trên Sepolia KHÔNG dùng ví mẫu 0x7099… / 0x3C44… (khóa bí mật công khai).
-export const ROLE_ADDRESSES = {
-  supplier: [],                      // TODO(ABI)
-  receiver: [],                      // TODO(ABI)
-};
+export const CONTRACT_ADDRESS = ACTIVE_NETWORK ? (NETWORK.contractAddress ?? "") : "";
+export const NETWORK_NOT_DEPLOYED = !!ACTIVE_NETWORK && !CONTRACT_ADDRESS;
+export const DEPLOY_BLOCK = NETWORK.deployBlock;
+export const ROLE_ADDRESSES = NETWORK.roles;
 
 // ---------- 3. Trạng thái phiếu (DATASET_SPECIFICATION v3.0.1, mục 3.2) ----------
 // uint8: 0 Unset, 1 Created, 2 Received, 3 ReplacementProposed, 4 ReplacementAccepted,
-//        5 ReplacementDispatched, 6 PartialShortage, 7 Closed.   TODO(ABI): đối chiếu enum Vyper
+//        5 ReplacementDispatched, 6 PartialShortage, 7 Closed  (= STATUS_* trong DeliveryReconciliation.vy)
 export const STATUS = {
   Created:               { value: 1, label: "Đã khai xuất",       color: "blue"   },
   Received:              { value: 2, label: "Thiếu hàng",         color: "amber"  },
@@ -150,48 +160,51 @@ export const CALL_ARGS = {
     [m.deliveryId, m.actualReceivedQty, m.round, m.docHash, m.nonce, m.deadline, s.v, s.r, s.s],
 };
 
-// Chuẩn hóa dữ liệu getDelivery() trả về -> object DApp dùng (tên trường theo data dictionary v3.0.1).
-// TODO(ABI): sửa theo đúng struct trong Vyper.
+// Chuẩn hóa struct Delivery mà getDelivery() trả về -> object DApp dùng.
+// Thứ tự trường theo DeliveryReconciliation.vy (struct Delivery).
 export function mapDelivery(raw) {
   const g = (name, i) => raw[name] ?? raw[i];
-  const hashes = g("receiptDocHashes", 9) ?? [];
+  const hashes = g("receiptDocHashes", 13) ?? [];
+  const status = statusName(g("status", 14));
   return {
-    supplier:                 g("supplier", 0),
-    receiver:                 g("receiver", 1),
-    itemCode:                 g("itemCode", 2),
-    shippedQty:               Number(g("shippedQty", 3)),
-    receivedQty:              Number(g("receivedQty", 4)),
-    proposedReplacementQty:   Number(g("proposedReplacementQty", 5)),
-    dispatchedReplacementQty: Number(g("dispatchedReplacementQty", 6)),
-    confirmedReplacementQty:  Number(g("confirmedReplacementQty", 7)),
-    dispatchDocHash:            g("dispatchDocHash", 8),
+    deliveryId:               g("deliveryId", 0),
+    supplier:                 g("supplier", 1),
+    receiver:                 g("receiver", 2),
+    itemCode:                 g("itemCode", 3),
+    shippedQty:               Number(g("shippedQty", 4)),
+    receivedQty:              Number(g("receivedQty", 5)),
+    proposedReplacementQty:   Number(g("proposedReplacementQty", 6)),
+    dispatchedReplacementQty: Number(g("dispatchedReplacementQty", 7)),
+    confirmedReplacementQty:  Number(g("confirmedReplacementQty", 8)),
+    remainingShortage:        Number(g("remainingShortage", 9)),
+    dispatchDocHash:            g("dispatchDocHash", 10),
+    proposalDocHash:            g("proposalDocHash", 11),
+    dispatchReplacementDocHash: g("dispatchReplacementDocHash", 12),
     receiptDocHashes:           [hashes[0], hashes[1]],
-    proposalDocHash:            g("proposalDocHash", 10),
-    dispatchReplacementDocHash: g("dispatchReplacementDocHash", 11),
-    status:                   statusName(g("status", 12)),
-    replacementUsed:          Boolean(g("replacementUsed", 13)),
-    exists:                   statusName(g("status", 12)) !== null,
+    status,
+    exists:                   status !== null,   // STATUS_UNSET (0) = chưa có phiếu
   };
 }
 
-// Hàm đọc nonce (fixture_interface.json: noncePolicy "getNonce(expectedSigner)")
+// Hàm đọc nonce: getNonce(signer)
 export const NONCE_FUNCTION = "getNonce";
 
-// ---------- 7. Mã lỗi revert -> câu tiếng Việt (negative_fixtures.json v3.0.1) ----------
+// ---------- 7. Mã lỗi revert -> câu tiếng Việt (chuỗi assert trong DeliveryReconciliation.vy) ----------
 export const ERROR_TEXT = {
+  ERR_INVALID_ID:                     "deliveryId không được bằng 0",
+  ERR_INVALID_PARTICIPANT:            "Địa chỉ nhà cung cấp / kho nhận không hợp lệ (kho phải khác nhà cung cấp)",
+  ERR_INVALID_ITEM_CODE:              "Mã hàng (SKU) không được để trống",
   ERR_DUPLICATE_ID:                   "Mã phiếu đã tồn tại",
   ERR_ZERO_SHIPMENT:                  "Số lượng xuất phải lớn hơn 0",
   ERR_OVERDELIVERY:                   "Số nhận vượt số đã xuất (đề tài không xử lý giao dư)",
   ERR_UNAUTHORIZED_CALLER:            "Ví gửi giao dịch không đúng vai trò của phiếu",
   ERR_INVALID_STATE_ORDER:            "Sai thứ tự bước so với trạng thái hiện tại của phiếu",
+  ERR_INVALID_ROUND:                  "Sai đợt giao (round): giao ban đầu là 1, giao bù là 2",
   ERR_MUTATION_ON_CLOSED:             "Phiếu đã đóng, không thể thay đổi",
   ERR_INVALID_SIGNATURE:              "Chữ ký không khớp người gửi hoặc nội dung đã bị sửa",
   ERR_SIGNATURE_REPLAY:               "Nonce sai: chữ ký đã được dùng",
   ERR_DEADLINE_EXPIRED:               "Chữ ký đã quá hạn (deadline)",
   ERR_SECOND_REPLACEMENT_NOT_ALLOWED: "Đã dùng đợt bù duy nhất, không được đề xuất bù lần hai",
+  ERR_INVALID_PROPOSAL_QTY:           "Số đề xuất bù phải bằng toàn bộ lượng thiếu ban đầu",
   ERR_DISPATCH_QTY_MISMATCH:          "Số xuất bù phải bằng số bù đã chấp nhận",
-  // Hai mã dưới không có trong fixture: DApp giả lập tự đặt để báo lỗi rõ hơn.
-  ERR_INVALID_REPLACEMENT_QTY:        "Số đề xuất bù phải bằng toàn bộ lượng thiếu ban đầu",
-  ERR_DELIVERY_NOT_FOUND:             "Phiếu không tồn tại",
-  ERR_INVALID_RECEIVER:               "Thiếu hoặc sai địa chỉ ví kho nhận",
 };
