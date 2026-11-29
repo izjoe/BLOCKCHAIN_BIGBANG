@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="2308" viewBox="0 0 1400 2308" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="mInk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2328"/></marker>
+<marker id="mGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker>
+</defs>
+<rect x="0" y="0" width="1400" height="2308" fill="#FFFFFF"/>
+<rect x="30.0" y="90.0" width="340.0" height="1814.0" rx="10" fill="#EAF1FD" stroke="#EAF1FD" stroke-width="1.6"/>
+<rect x="460.0" y="90.0" width="480.0" height="1814.0" rx="10" fill="#F4EFFC" stroke="#6B48B8" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="1030.0" y="90.0" width="340.0" height="1814.0" rx="10" fill="#E9F7EE" stroke="#E9F7EE" stroke-width="1.6"/>
+<path d="M360.0,208.0 L470.0,208.0" fill="none" stroke="#1F2328" stroke-width="2.2" marker-end="url(#mInk)"/>
+<path d="M610.0,329.0 L610.0,365.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#mGray)"/>
+<path d="M1040.0,475.0 L930.0,475.0" fill="none" stroke="#1F2328" stroke-width="2.2" marker-end="url(#mInk)"/>
+<path d="M610.0,409.0 L610.0,439.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#mGray)"/>
+<path d="M610.0,634.0 L610.0,670.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#mGray)"/>
+<path d="M830.0,634.0 L830.0,670.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#mGray)"/>
+<path d="M360.0,780.0 L470.0,780.0" fill="none" stroke="#1F2328" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#mInk)"/>
+<path d="M610.0,714.0 L610.0,744.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#mGray)"/>
+<path d="M610.0,901.0 L610.0,937.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#mGray)"/>
+<path d="M1040.0,1047.0 L930.0,1047.0" fill="none" stroke="#1F2328" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#mInk)"/>
+<path d="M610.0,981.0 L610.0,1011.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#mGray)"/>
+<path d="M610.0,1149.0 L610.0,1185.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#mGray)"/>
+<path d="M360.0,1295.0 L470.0,1295.0" fill="none" stroke="#1F2328" stroke-width="2.2" marker-end="url(#mInk)"/>
+<path d="M610.0,1229.0 L610.0,1259.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#mGray)"/>
+<path d="M610.0,1435.0 L610.0,1471.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#mGray)"/>
+<path d="M1040.0,1581.0 L930.0,1581.0" fill="none" stroke="#1F2328" stroke-width="2.2" marker-end="url(#mInk)"/>
+<path d="M610.0,1515.0 L610.0,1545.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#mGray)"/>
+<path d="M610.0,1740.0 L610.0,1776.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#mGray)"/>
+<path d="M830.0,1740.0 L830.0,1776.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#mGray)"/>
+<text x="30.0" y="42.6" font-size="24" font-weight="700" fill="#1F2328" text-anchor="start">Workflow đối soát số lượng giao hàng · 6 bước (phạm vi mức 2)</text>
+<text x="30.0" y="64.5" font-size="14" font-weight="400" fill="#57606A" text-anchor="start">Nhóm BIGBANG · IS355 · Path A: bước 1–2 (2 giao dịch) · Path B: bước 1–6 (6 giao dịch)</text>
+<rect x="40.0" y="96.0" width="320.0" height="54.0" rx="6" fill="#2F64C8" stroke="#2F64C8" stroke-width="1.6"/>
+<text x="200.0" y="120.4" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">NHÀ CUNG CẤP</text>
+<text x="200.0" y="136.8" font-size="12" font-weight="400" fill="#FFFFFF" text-anchor="middle">off-chain · lập, ký, lưu chứng từ xuất</text>
+<rect x="470.0" y="96.0" width="460.0" height="54.0" rx="6" fill="#6B48B8" stroke="#6B48B8" stroke-width="1.6"/>
+<text x="700.0" y="120.4" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">SMART CONTRACT (Vyper)</text>
+<text x="700.0" y="136.8" font-size="12" font-weight="400" fill="#FFFFFF" text-anchor="middle">on-chain · kiểm tra, ghi số liệu và trạng thái</text>
+<rect x="1040.0" y="96.0" width="320.0" height="54.0" rx="6" fill="#25864C" stroke="#25864C" stroke-width="1.6"/>
+<text x="1200.0" y="120.4" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">KHO NHẬN</text>
+<text x="1200.0" y="136.8" font-size="12" font-weight="400" fill="#FFFFFF" text-anchor="middle">off-chain · kiểm đếm, ký, lưu biên bản nhận</text>
+<rect x="470.0" y="172.0" width="460.0" height="157.0" rx="8" fill="#FFFFFF" stroke="#6B48B8" stroke-width="1.6"/>
+<text x="482.0" y="198.9" font-size="15" font-weight="700" fill="#6B48B8" text-anchor="start">createDeliveryWithSig()</text>
+<text x="482.0" y="217.5" font-size="14" font-weight="700" fill="#6B48B8" text-anchor="start">Kiểm tra</text>
+<text x="482.0" y="236.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• caller = signer = nhà cung cấp</text>
+<text x="482.0" y="255.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• chữ ký EIP-712, nonce, deadline</text>
+<text x="482.0" y="274.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• deliveryId chưa tồn tại, shippedQty &gt; 0</text>
+<text x="482.0" y="293.5" font-size="14" font-weight="700" fill="#6B48B8" text-anchor="start">Ghi on-chain</text>
+<text x="482.0" y="312.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">shippedQty, receiver, itemCode, dispatchDocHash</text>
+<rect x="890.0" y="181.0" width="30.0" height="20.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="1"/>
+<text x="905.0" y="195.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">I3</text>
+<rect x="856.0" y="181.0" width="30.0" height="20.0" rx="4" fill="#6B48B8" stroke="#6B48B8" stroke-width="1"/>
+<text x="871.0" y="195.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">I2</text>
+<rect x="40.0" y="172.0" width="320.0" height="157.0" rx="8" fill="#FFFFFF" stroke="#2F64C8" stroke-width="1.6"/>
+<text x="52.0" y="198.9" font-size="15" font-weight="700" fill="#2F64C8" text-anchor="start">① Khai xuất ban đầu</text>
+<text x="52.0" y="217.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Lập phiếu xuất kho (JSON)</text>
+<text x="52.0" y="236.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">docHash = keccak256(JSON chuẩn hóa)</text>
+<text x="52.0" y="255.5" font-size="14" font-weight="700" fill="#2F64C8" text-anchor="start">Ký EIP-712 DeliveryDispatch</text>
+<text x="52.0" y="274.5" font-size="14" font-weight="400" fill="#57606A" text-anchor="start">deliveryId, receiver, itemCode,</text>
+<text x="52.0" y="293.5" font-size="14" font-weight="400" fill="#57606A" text-anchor="start">shippedQty, docHash, nonce, deadline</text>
+<text x="52.0" y="312.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Lưu: JSON gốc tại ERP nhà cung cấp</text>
+<text x="415.0" y="184.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">gửi tx</text>
+<text x="415.0" y="200.3" font-size="12" font-weight="400" fill="#57606A" text-anchor="middle">+ chữ ký</text>
+<rect x="510.0" y="365.0" width="200.0" height="44.0" rx="22" fill="#DCE8FB" stroke="#2F64C8" stroke-width="1.8"/>
+<text x="610.0" y="392.0" font-size="14" font-weight="700" fill="#2F64C8" text-anchor="middle">Created</text>
+<rect x="470.0" y="439.0" width="460.0" height="195.0" rx="8" fill="#FFFFFF" stroke="#6B48B8" stroke-width="1.6"/>
+<text x="482.0" y="465.9" font-size="15" font-weight="700" fill="#6B48B8" text-anchor="start">confirmReceiptWithSig()</text>
+<text x="482.0" y="484.5" font-size="14" font-weight="700" fill="#6B48B8" text-anchor="start">Kiểm tra</text>
+<text x="482.0" y="503.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• caller = signer = kho nhận của phiếu</text>
+<text x="482.0" y="522.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• chữ ký EIP-712, nonce, deadline</text>
+<text x="482.0" y="541.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• trạng thái = Created</text>
+<text x="482.0" y="560.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• 0 ≤ receivedQty ≤ shippedQty</text>
+<text x="482.0" y="579.5" font-size="14" font-weight="700" fill="#6B48B8" text-anchor="start">Ghi on-chain</text>
+<text x="482.0" y="598.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">receivedQty, receiptDocHashes[0]</text>
+<text x="482.0" y="617.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">thiếu ban đầu = shippedQty − receivedQty</text>
+<rect x="890.0" y="448.0" width="30.0" height="20.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="1"/>
+<text x="905.0" y="462.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">I3</text>
+<rect x="856.0" y="448.0" width="30.0" height="20.0" rx="4" fill="#6B48B8" stroke="#6B48B8" stroke-width="1"/>
+<text x="871.0" y="462.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">I2</text>
+<rect x="822.0" y="448.0" width="30.0" height="20.0" rx="4" fill="#0E7490" stroke="#0E7490" stroke-width="1"/>
+<text x="837.0" y="462.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">I1</text>
+<rect x="1040.0" y="439.0" width="320.0" height="157.0" rx="8" fill="#FFFFFF" stroke="#25864C" stroke-width="1.6"/>
+<text x="1052.0" y="465.9" font-size="15" font-weight="700" fill="#25864C" text-anchor="start">② Xác nhận nhận ban đầu</text>
+<text x="1052.0" y="484.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Kiểm đếm, lập biên bản nhận (JSON)</text>
+<text x="1052.0" y="503.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">docHash = keccak256(JSON chuẩn hóa)</text>
+<text x="1052.0" y="522.5" font-size="14" font-weight="700" fill="#25864C" text-anchor="start">Ký EIP-712 ReceivingReport</text>
+<text x="1052.0" y="541.5" font-size="14" font-weight="400" fill="#57606A" text-anchor="start">deliveryId, receivedQty, round = 1,</text>
+<text x="1052.0" y="560.5" font-size="14" font-weight="400" fill="#57606A" text-anchor="start">docHash, nonce, deadline</text>
+<text x="1052.0" y="579.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Lưu: JSON gốc tại kho nhà máy</text>
+<text x="985.0" y="451.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">gửi tx</text>
+<text x="985.0" y="467.3" font-size="12" font-weight="400" fill="#57606A" text-anchor="middle">+ chữ ký</text>
+<rect x="510.0" y="670.0" width="200.0" height="44.0" rx="22" fill="#FDEFD3" stroke="#B7791F" stroke-width="1.8"/>
+<text x="610.0" y="697.0" font-size="14" font-weight="700" fill="#B7791F" text-anchor="middle">Received</text>
+<text x="604.0" y="655.3" font-size="12" font-weight="400" fill="#57606A" text-anchor="end">thiếu ban đầu &gt; 0</text>
+<rect x="735.0" y="670.0" width="190.0" height="44.0" rx="22" fill="#D8F3DF" stroke="#1E7B3C" stroke-width="1.8"/>
+<text x="830.0" y="689.0" font-size="14" font-weight="700" fill="#1E7B3C" text-anchor="middle">Closed</text>
+<text x="830.0" y="705.8" font-size="12" font-weight="400" fill="#1E7B3C" text-anchor="middle">Path A · 2 giao dịch</text>
+<text x="824.0" y="655.3" font-size="12" font-weight="400" fill="#57606A" text-anchor="end">thiếu = 0</text>
+<rect x="470.0" y="744.0" width="460.0" height="157.0" rx="8" fill="#FFFFFF" stroke="#6B48B8" stroke-width="1.6"/>
+<text x="482.0" y="770.9" font-size="15" font-weight="700" fill="#6B48B8" text-anchor="start">proposeReplacement()</text>
+<text x="482.0" y="789.5" font-size="14" font-weight="700" fill="#6B48B8" text-anchor="start">Kiểm tra (không chữ ký, chỉ kiểm tra vai trò)</text>
+<text x="482.0" y="808.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• caller = nhà cung cấp của phiếu</text>
+<text x="482.0" y="827.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• trạng thái = Received, chưa dùng đợt bù</text>
+<text x="482.0" y="846.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• proposedQty = thiếu ban đầu</text>
+<text x="482.0" y="865.5" font-size="14" font-weight="700" fill="#6B48B8" text-anchor="start">Ghi on-chain</text>
+<text x="482.0" y="884.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">proposedReplacementQty, proposalDocHash</text>
+<rect x="890.0" y="753.0" width="30.0" height="20.0" rx="4" fill="#0E7490" stroke="#0E7490" stroke-width="1"/>
+<text x="905.0" y="767.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">I1</text>
+<rect x="40.0" y="744.0" width="320.0" height="119.0" rx="8" fill="#FFFFFF" stroke="#2F64C8" stroke-width="1.6"/>
+<text x="52.0" y="770.9" font-size="15" font-weight="700" fill="#2F64C8" text-anchor="start">③ Đề xuất giao bù</text>
+<text x="52.0" y="789.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Lập đề xuất bù (JSON) → docHash</text>
+<text x="52.0" y="808.5" font-size="14" font-weight="700" fill="#2F64C8" text-anchor="start">Không ký EIP-712</text>
+<text x="52.0" y="827.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Gửi: deliveryId, proposedQty, docHash</text>
+<text x="52.0" y="846.5" font-size="14" font-weight="400" fill="#57606A" text-anchor="start">proposedQty = toàn bộ thiếu ban đầu</text>
+<text x="415.0" y="756.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">gửi tx</text>
+<text x="415.0" y="772.3" font-size="12" font-weight="400" fill="#57606A" text-anchor="middle">không ký</text>
+<rect x="510.0" y="937.0" width="200.0" height="44.0" rx="22" fill="#FDE4D3" stroke="#C05621" stroke-width="1.8"/>
+<text x="610.0" y="964.0" font-size="14" font-weight="700" fill="#C05621" text-anchor="middle">ReplacementProposed</text>
+<rect x="470.0" y="1011.0" width="460.0" height="138.0" rx="8" fill="#FFFFFF" stroke="#6B48B8" stroke-width="1.6"/>
+<text x="482.0" y="1037.9" font-size="15" font-weight="700" fill="#6B48B8" text-anchor="start">acceptReplacement()</text>
+<text x="482.0" y="1056.5" font-size="14" font-weight="700" fill="#6B48B8" text-anchor="start">Kiểm tra (không chữ ký, chỉ kiểm tra vai trò)</text>
+<text x="482.0" y="1075.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• caller = kho nhận của phiếu</text>
+<text x="482.0" y="1094.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• trạng thái = ReplacementProposed</text>
+<text x="482.0" y="1113.5" font-size="14" font-weight="700" fill="#6B48B8" text-anchor="start">Ghi on-chain</text>
+<text x="482.0" y="1132.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">chấp nhận proposedReplacementQty</text>
+<rect x="1040.0" y="1011.0" width="320.0" height="100.0" rx="8" fill="#FFFFFF" stroke="#25864C" stroke-width="1.6"/>
+<text x="1052.0" y="1037.9" font-size="15" font-weight="700" fill="#25864C" text-anchor="start">④ Chấp nhận giao bù</text>
+<text x="1052.0" y="1056.5" font-size="14" font-weight="700" fill="#25864C" text-anchor="start">Không ký EIP-712</text>
+<text x="1052.0" y="1075.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Gửi giao dịch: deliveryId</text>
+<text x="1052.0" y="1094.5" font-size="14" font-weight="400" fill="#57606A" text-anchor="start">chấp nhận đúng đề xuất của phiếu</text>
+<text x="985.0" y="1023.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">gửi tx</text>
+<text x="985.0" y="1039.3" font-size="12" font-weight="400" fill="#57606A" text-anchor="middle">không ký</text>
+<rect x="510.0" y="1185.0" width="200.0" height="44.0" rx="22" fill="#ECE3FB" stroke="#6B48B8" stroke-width="1.8"/>
+<text x="610.0" y="1212.0" font-size="14" font-weight="700" fill="#6B48B8" text-anchor="middle">ReplacementAccepted</text>
+<rect x="470.0" y="1259.0" width="460.0" height="176.0" rx="8" fill="#FFFFFF" stroke="#6B48B8" stroke-width="1.6"/>
+<text x="482.0" y="1285.9" font-size="15" font-weight="700" fill="#6B48B8" text-anchor="start">dispatchReplacementWithSig()</text>
+<text x="482.0" y="1304.5" font-size="14" font-weight="700" fill="#6B48B8" text-anchor="start">Kiểm tra</text>
+<text x="482.0" y="1323.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• caller = signer = nhà cung cấp</text>
+<text x="482.0" y="1342.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• chữ ký EIP-712, nonce, deadline</text>
+<text x="482.0" y="1361.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• trạng thái = ReplacementAccepted</text>
+<text x="482.0" y="1380.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• dispatchedQty = proposedReplacementQty</text>
+<text x="482.0" y="1399.5" font-size="14" font-weight="700" fill="#6B48B8" text-anchor="start">Ghi on-chain</text>
+<text x="482.0" y="1418.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">dispatchedReplacementQty, dispatchReplacementDocHash</text>
+<rect x="890.0" y="1268.0" width="30.0" height="20.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="1"/>
+<text x="905.0" y="1282.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">I3</text>
+<rect x="856.0" y="1268.0" width="30.0" height="20.0" rx="4" fill="#6B48B8" stroke="#6B48B8" stroke-width="1"/>
+<text x="871.0" y="1282.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">I2</text>
+<rect x="40.0" y="1259.0" width="320.0" height="157.0" rx="8" fill="#FFFFFF" stroke="#2F64C8" stroke-width="1.6"/>
+<text x="52.0" y="1285.9" font-size="15" font-weight="700" fill="#2F64C8" text-anchor="start">⑤ Xác nhận xuất bù</text>
+<text x="52.0" y="1304.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Lập phiếu xuất bù (JSON)</text>
+<text x="52.0" y="1323.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">docHash = keccak256(JSON chuẩn hóa)</text>
+<text x="52.0" y="1342.5" font-size="14" font-weight="700" fill="#2F64C8" text-anchor="start">Ký EIP-712 ReplacementDispatch</text>
+<text x="52.0" y="1361.5" font-size="14" font-weight="400" fill="#57606A" text-anchor="start">deliveryId, dispatchedQty, round = 2,</text>
+<text x="52.0" y="1380.5" font-size="14" font-weight="400" fill="#57606A" text-anchor="start">docHash, nonce, deadline</text>
+<text x="52.0" y="1399.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Lưu: JSON gốc tại ERP nhà cung cấp</text>
+<text x="415.0" y="1271.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">gửi tx</text>
+<text x="415.0" y="1287.3" font-size="12" font-weight="400" fill="#57606A" text-anchor="middle">+ chữ ký</text>
+<rect x="510.0" y="1471.0" width="200.0" height="44.0" rx="22" fill="#D7F2F0" stroke="#1F7F78" stroke-width="1.8"/>
+<text x="610.0" y="1498.0" font-size="14" font-weight="700" fill="#1F7F78" text-anchor="middle">ReplacementDispatched</text>
+<rect x="470.0" y="1545.0" width="460.0" height="195.0" rx="8" fill="#FFFFFF" stroke="#6B48B8" stroke-width="1.6"/>
+<text x="482.0" y="1571.9" font-size="15" font-weight="700" fill="#6B48B8" text-anchor="start">confirmReplacementReceiptWithSig()</text>
+<text x="482.0" y="1590.5" font-size="14" font-weight="700" fill="#6B48B8" text-anchor="start">Kiểm tra</text>
+<text x="482.0" y="1609.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• caller = signer = kho nhận của phiếu</text>
+<text x="482.0" y="1628.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• chữ ký EIP-712, nonce, deadline</text>
+<text x="482.0" y="1647.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• trạng thái = ReplacementDispatched</text>
+<text x="482.0" y="1666.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• 0 ≤ actualReceivedQty ≤ dispatchedReplacementQty</text>
+<text x="482.0" y="1685.5" font-size="14" font-weight="700" fill="#6B48B8" text-anchor="start">Ghi on-chain</text>
+<text x="482.0" y="1704.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">confirmedReplacementQty, receiptDocHashes[1]</text>
+<text x="482.0" y="1723.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">thiếu còn lại = xuất − nhận − nhận bù</text>
+<rect x="890.0" y="1554.0" width="30.0" height="20.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="1"/>
+<text x="905.0" y="1568.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">I3</text>
+<rect x="856.0" y="1554.0" width="30.0" height="20.0" rx="4" fill="#6B48B8" stroke="#6B48B8" stroke-width="1"/>
+<text x="871.0" y="1568.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">I2</text>
+<rect x="822.0" y="1554.0" width="30.0" height="20.0" rx="4" fill="#0E7490" stroke="#0E7490" stroke-width="1"/>
+<text x="837.0" y="1568.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">I1</text>
+<rect x="1040.0" y="1545.0" width="320.0" height="157.0" rx="8" fill="#FFFFFF" stroke="#25864C" stroke-width="1.6"/>
+<text x="1052.0" y="1571.9" font-size="15" font-weight="700" fill="#25864C" text-anchor="start">⑥ Xác nhận thực nhận bù</text>
+<text x="1052.0" y="1590.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Kiểm đếm, lập biên bản nhận bù (JSON)</text>
+<text x="1052.0" y="1609.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">docHash = keccak256(JSON chuẩn hóa)</text>
+<text x="1052.0" y="1628.5" font-size="14" font-weight="700" fill="#25864C" text-anchor="start">Ký EIP-712 ReplacementReceipt</text>
+<text x="1052.0" y="1647.5" font-size="14" font-weight="400" fill="#57606A" text-anchor="start">deliveryId, actualReceivedQty,</text>
+<text x="1052.0" y="1666.5" font-size="14" font-weight="400" fill="#57606A" text-anchor="start">round = 2, docHash, nonce, deadline</text>
+<text x="1052.0" y="1685.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Lưu: JSON gốc tại kho nhà máy</text>
+<text x="985.0" y="1557.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">gửi tx</text>
+<text x="985.0" y="1573.3" font-size="12" font-weight="400" fill="#57606A" text-anchor="middle">+ chữ ký</text>
+<rect x="510.0" y="1776.0" width="200.0" height="44.0" rx="22" fill="#D8F3DF" stroke="#1E7B3C" stroke-width="1.8"/>
+<text x="610.0" y="1795.0" font-size="14" font-weight="700" fill="#1E7B3C" text-anchor="middle">Closed</text>
+<text x="610.0" y="1811.8" font-size="12" font-weight="400" fill="#1E7B3C" text-anchor="middle">Path B · 6 giao dịch</text>
+<text x="604.0" y="1761.3" font-size="12" font-weight="400" fill="#57606A" text-anchor="end">thiếu còn lại = 0</text>
+<rect x="735.0" y="1776.0" width="190.0" height="44.0" rx="22" fill="#FBDADA" stroke="#B42318" stroke-width="1.8"/>
+<text x="830.0" y="1795.0" font-size="14" font-weight="700" fill="#B42318" text-anchor="middle">PartialShortage</text>
+<text x="830.0" y="1811.8" font-size="12" font-weight="400" fill="#B42318" text-anchor="middle">còn thiếu, phiếu vẫn mở</text>
+<text x="824.0" y="1761.3" font-size="12" font-weight="400" fill="#57606A" text-anchor="end">thiếu còn lại &gt; 0</text>
+<rect x="735.0" y="1830.0" width="190.0" height="48.0" rx="6" fill="#FFFFFF" stroke="#B42318" stroke-width="1.2" stroke-dasharray="7 5"/>
+<text x="830.0" y="1850.3" font-size="12" font-weight="400" fill="#57606A" text-anchor="middle">Ca S21: chuyển theo dõi thủ công</text>
+<text x="830.0" y="1866.3" font-size="12" font-weight="400" fill="#57606A" text-anchor="middle">Đề xuất bù lần 2 → revert (NEG-11)</text>
+<rect x="30.0" y="1930.0" width="1340.0" height="128.0" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.2"/>
+<text x="46.0" y="1956.5" font-size="14" font-weight="700" fill="#1F2328" text-anchor="start">Cải tiến được đánh giá (ký hiệu ở góc các ô contract)</text>
+<rect x="46.0" y="1972.0" width="30.0" height="20.0" rx="4" fill="#0E7490" stroke="#0E7490" stroke-width="1"/>
+<text x="61.0" y="1986.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">I1</text>
+<text x="88.0" y="1987.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Đối chiếu và đóng phiếu theo số thực nhận — baseline: ghi số xuất, số nhận và đóng phiếu thủ công</text>
+<rect x="46.0" y="2000.0" width="30.0" height="20.0" rx="4" fill="#6B48B8" stroke="#6B48B8" stroke-width="1"/>
+<text x="61.0" y="2014.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">I2</text>
+<text x="88.0" y="2015.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Xác minh khai báo bằng EIP-712 — baseline: chỉ xác thực theo địa chỉ gửi giao dịch</text>
+<rect x="46.0" y="2028.0" width="30.0" height="20.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="1"/>
+<text x="61.0" y="2042.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">I3</text>
+<text x="88.0" y="2043.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Gắn hash chứng từ với khai báo đã ký — baseline: lưu mã tham chiếu chứng từ, không gắn với chữ ký</text>
+<rect x="30.0" y="2074.0" width="660.0" height="188.0" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.2"/>
+<text x="44.0" y="2102.5" font-size="14" font-weight="700" fill="#1F2328" text-anchor="start">Quy tắc chung</text>
+<text x="44.0" y="2121.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• Kiểm tra sai → revert; trạng thái và số liệu giữ nguyên</text>
+<text x="44.0" y="2140.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• nonce chỉ được đánh dấu đã dùng khi giao dịch thành công</text>
+<text x="44.0" y="2159.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• Số xuất và số nhận ban đầu không đổi sau khi đã ghi</text>
+<text x="44.0" y="2178.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• Tối đa 1 đợt bù; bên ký đồng thời là bên gửi giao dịch</text>
+<text x="44.0" y="2197.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• Chỉ hash lên chain; JSON gốc lưu tại bên lập chứng từ</text>
+<text x="44.0" y="2216.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">• Phiếu đã Closed không thể sửa</text>
+<rect x="710.0" y="2074.0" width="660.0" height="188.0" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.2"/>
+<text x="724.0" y="2102.5" font-size="14" font-weight="700" fill="#1F2328" text-anchor="start">Ký hiệu</text>
+<text x="814.0" y="2134.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Giao dịch kèm chữ ký EIP-712 (bước ①, ②, ⑤, ⑥)</text>
+<text x="814.0" y="2160.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Giao dịch chỉ kiểm tra vai trò, không ký (bước ③, ④)</text>
+<text x="814.0" y="2186.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Ghi trạng thái / chuyển sang bước kế tiếp</text>
+<rect x="726.0" y="2198.0" width="74.0" height="18.0" rx="4" fill="#F4EFFC" stroke="#6B48B8" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="814.0" y="2212.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Vùng on-chain; hai bên là off-chain</text>
+<rect x="726.0" y="2223.0" width="74.0" height="20.0" rx="10" fill="#DCE8FB" stroke="#2F64C8" stroke-width="1.4"/>
+<text x="763.0" y="2237.3" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">Created</text>
+<text x="814.0" y="2238.5" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Trạng thái phiếu sau bước</text>
+<text x="30.0" y="2286.3" font-size="12" font-weight="400" fill="#57606A" text-anchor="start">Tên hàm, trạng thái và kiểu EIP-712 theo fixture v3.0.1-level2 (fixture_interface.json, eip712_schemas.json). Tên trường lưu trữ theo data dictionary v3.0.1; chờ đối chiếu ABI biên dịch.</text>
+<path d="M726.0,2129.0 L800.0,2129.0" fill="none" stroke="#1F2328" stroke-width="2.2" marker-end="url(#mInk)"/>
+<path d="M726.0,2155.0 L800.0,2155.0" fill="none" stroke="#1F2328" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#mInk)"/>
+<path d="M726.0,2181.0 L800.0,2181.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#mGray)"/>
+</svg>
