@@ -1,0 +1,16 @@
+name: bigbang-delivery-reconciliation
+
+plugins:
+  - name: vyper
+
+vyper:
+  evm_version: paris
+
+ethereum:
+  default_network: local
+  local:
+    default_provider: test
+
+test:
+  mnemonic: test test test test test test test test test test test junk
+  number_of_accounts: 10

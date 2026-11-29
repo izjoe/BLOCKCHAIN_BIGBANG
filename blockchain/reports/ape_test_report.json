@@ -1,0 +1,998 @@
+{
+  "datasetVersion": "v3.0.1-level2",
+  "compiler": "Vyper 0.4.3",
+  "evmVersion": "paris",
+  "chainId": 1337,
+  "deployGasUsed": 2903356,
+  "coreScenariosPassed": 20,
+  "coreTransactionsPassed": 80,
+  "boundaryS21Passed": true,
+  "negativeFixturesPassed": 17,
+  "scenarios": [
+    {
+      "scenarioId": "S01",
+      "path": "Path A",
+      "txCount": 2,
+      "totalGasUsed": 403577,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 272565,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 131012,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S02",
+      "path": "Path A",
+      "txCount": 2,
+      "totalGasUsed": 369451,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255503,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113948,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S03",
+      "path": "Path A",
+      "txCount": 2,
+      "totalGasUsed": 369413,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255491,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113922,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S04",
+      "path": "Path A",
+      "txCount": 2,
+      "totalGasUsed": 369473,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255537,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113936,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S05",
+      "path": "Path A",
+      "txCount": 2,
+      "totalGasUsed": 369475,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255539,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113936,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S06",
+      "path": "Path A",
+      "txCount": 2,
+      "totalGasUsed": 369413,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255477,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113936,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S07",
+      "path": "Path A",
+      "txCount": 2,
+      "totalGasUsed": 369461,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255515,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113946,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S08",
+      "path": "Path A",
+      "txCount": 2,
+      "totalGasUsed": 369463,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255527,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113936,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S09",
+      "path": "Path A",
+      "txCount": 2,
+      "totalGasUsed": 369415,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255479,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113936,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S10",
+      "path": "Path A",
+      "txCount": 2,
+      "totalGasUsed": 369459,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255513,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113946,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S11",
+      "path": "Path B",
+      "txCount": 6,
+      "totalGasUsed": 769141,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255465,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 118729,
+          "event": "ReceiptConfirmed",
+          "stateAfter": "Received"
+        },
+        {
+          "stepNumber": 3,
+          "functionName": "proposeReplacement",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 103849,
+          "event": "ReplacementProposed",
+          "stateAfter": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "functionName": "acceptReplacement",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 62634,
+          "event": "ReplacementAccepted",
+          "stateAfter": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "functionName": "dispatchReplacementWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 114913,
+          "event": "ReplacementDispatched",
+          "stateAfter": "ReplacementDispatched"
+        },
+        {
+          "stepNumber": 6,
+          "functionName": "confirmReplacementReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113551,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S12",
+      "path": "Path B",
+      "txCount": 6,
+      "totalGasUsed": 769187,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255513,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 118727,
+          "event": "ReceiptConfirmed",
+          "stateAfter": "Received"
+        },
+        {
+          "stepNumber": 3,
+          "functionName": "proposeReplacement",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 103849,
+          "event": "ReplacementProposed",
+          "stateAfter": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "functionName": "acceptReplacement",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 62634,
+          "event": "ReplacementAccepted",
+          "stateAfter": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "functionName": "dispatchReplacementWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 114925,
+          "event": "ReplacementDispatched",
+          "stateAfter": "ReplacementDispatched"
+        },
+        {
+          "stepNumber": 6,
+          "functionName": "confirmReplacementReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113539,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S13",
+      "path": "Path B",
+      "txCount": 6,
+      "totalGasUsed": 769157,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255479,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 118729,
+          "event": "ReceiptConfirmed",
+          "stateAfter": "Received"
+        },
+        {
+          "stepNumber": 3,
+          "functionName": "proposeReplacement",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 103849,
+          "event": "ReplacementProposed",
+          "stateAfter": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "functionName": "acceptReplacement",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 62634,
+          "event": "ReplacementAccepted",
+          "stateAfter": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "functionName": "dispatchReplacementWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 114915,
+          "event": "ReplacementDispatched",
+          "stateAfter": "ReplacementDispatched"
+        },
+        {
+          "stepNumber": 6,
+          "functionName": "confirmReplacementReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113551,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S14",
+      "path": "Path B",
+      "txCount": 6,
+      "totalGasUsed": 769193,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255525,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 118705,
+          "event": "ReceiptConfirmed",
+          "stateAfter": "Received"
+        },
+        {
+          "stepNumber": 3,
+          "functionName": "proposeReplacement",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 103849,
+          "event": "ReplacementProposed",
+          "stateAfter": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "functionName": "acceptReplacement",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 62634,
+          "event": "ReplacementAccepted",
+          "stateAfter": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "functionName": "dispatchReplacementWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 114927,
+          "event": "ReplacementDispatched",
+          "stateAfter": "ReplacementDispatched"
+        },
+        {
+          "stepNumber": 6,
+          "functionName": "confirmReplacementReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113553,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S15",
+      "path": "Path B",
+      "txCount": 6,
+      "totalGasUsed": 769119,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255491,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 118729,
+          "event": "ReceiptConfirmed",
+          "stateAfter": "Received"
+        },
+        {
+          "stepNumber": 3,
+          "functionName": "proposeReplacement",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 103825,
+          "event": "ReplacementProposed",
+          "stateAfter": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "functionName": "acceptReplacement",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 62622,
+          "event": "ReplacementAccepted",
+          "stateAfter": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "functionName": "dispatchReplacementWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 114913,
+          "event": "ReplacementDispatched",
+          "stateAfter": "ReplacementDispatched"
+        },
+        {
+          "stepNumber": 6,
+          "functionName": "confirmReplacementReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113539,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S16",
+      "path": "Path B",
+      "txCount": 6,
+      "totalGasUsed": 769181,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255491,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 118739,
+          "event": "ReceiptConfirmed",
+          "stateAfter": "Received"
+        },
+        {
+          "stepNumber": 3,
+          "functionName": "proposeReplacement",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 103849,
+          "event": "ReplacementProposed",
+          "stateAfter": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "functionName": "acceptReplacement",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 62634,
+          "event": "ReplacementAccepted",
+          "stateAfter": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "functionName": "dispatchReplacementWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 114927,
+          "event": "ReplacementDispatched",
+          "stateAfter": "ReplacementDispatched"
+        },
+        {
+          "stepNumber": 6,
+          "functionName": "confirmReplacementReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113541,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S17",
+      "path": "Path B",
+      "txCount": 6,
+      "totalGasUsed": 746431,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255477,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 96005,
+          "event": "ReceiptConfirmed",
+          "stateAfter": "Received"
+        },
+        {
+          "stepNumber": 3,
+          "functionName": "proposeReplacement",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 103849,
+          "event": "ReplacementProposed",
+          "stateAfter": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "functionName": "acceptReplacement",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 62634,
+          "event": "ReplacementAccepted",
+          "stateAfter": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "functionName": "dispatchReplacementWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 114915,
+          "event": "ReplacementDispatched",
+          "stateAfter": "ReplacementDispatched"
+        },
+        {
+          "stepNumber": 6,
+          "functionName": "confirmReplacementReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113551,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S18",
+      "path": "Path B",
+      "txCount": 6,
+      "totalGasUsed": 746371,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255477,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 96005,
+          "event": "ReceiptConfirmed",
+          "stateAfter": "Received"
+        },
+        {
+          "stepNumber": 3,
+          "functionName": "proposeReplacement",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 103837,
+          "event": "ReplacementProposed",
+          "stateAfter": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "functionName": "acceptReplacement",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 62622,
+          "event": "ReplacementAccepted",
+          "stateAfter": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "functionName": "dispatchReplacementWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 114903,
+          "event": "ReplacementDispatched",
+          "stateAfter": "ReplacementDispatched"
+        },
+        {
+          "stepNumber": 6,
+          "functionName": "confirmReplacementReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113527,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S19",
+      "path": "Path B",
+      "txCount": 6,
+      "totalGasUsed": 769189,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255501,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 118729,
+          "event": "ReceiptConfirmed",
+          "stateAfter": "Received"
+        },
+        {
+          "stepNumber": 3,
+          "functionName": "proposeReplacement",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 103849,
+          "event": "ReplacementProposed",
+          "stateAfter": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "functionName": "acceptReplacement",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 62634,
+          "event": "ReplacementAccepted",
+          "stateAfter": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "functionName": "dispatchReplacementWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 114925,
+          "event": "ReplacementDispatched",
+          "stateAfter": "ReplacementDispatched"
+        },
+        {
+          "stepNumber": 6,
+          "functionName": "confirmReplacementReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113551,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    },
+    {
+      "scenarioId": "S20",
+      "path": "Path B",
+      "txCount": 6,
+      "totalGasUsed": 769201,
+      "finalStatus": "Closed",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 255527,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 118739,
+          "event": "ReceiptConfirmed",
+          "stateAfter": "Received"
+        },
+        {
+          "stepNumber": 3,
+          "functionName": "proposeReplacement",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 103837,
+          "event": "ReplacementProposed",
+          "stateAfter": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "functionName": "acceptReplacement",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 62634,
+          "event": "ReplacementAccepted",
+          "stateAfter": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "functionName": "dispatchReplacementWithSig",
+          "caller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "gasUsed": 114925,
+          "event": "ReplacementDispatched",
+          "stateAfter": "ReplacementDispatched"
+        },
+        {
+          "stepNumber": 6,
+          "functionName": "confirmReplacementReceiptWithSig",
+          "caller": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "gasUsed": 113539,
+          "event": "DeliveryClosed",
+          "stateAfter": "Closed"
+        }
+      ]
+    }
+  ],
+  "s21": [
+    {
+      "stepNumber": 1,
+      "functionName": "createDeliveryWithSig",
+      "gasUsed": 272565,
+      "event": "DeliveryCreated",
+      "stateAfter": "Created"
+    },
+    {
+      "stepNumber": 2,
+      "functionName": "confirmReceiptWithSig",
+      "gasUsed": 135791,
+      "event": "ReceiptConfirmed",
+      "stateAfter": "Received"
+    },
+    {
+      "stepNumber": 3,
+      "functionName": "proposeReplacement",
+      "gasUsed": 103849,
+      "event": "ReplacementProposed",
+      "stateAfter": "ReplacementProposed"
+    },
+    {
+      "stepNumber": 4,
+      "functionName": "acceptReplacement",
+      "gasUsed": 62634,
+      "event": "ReplacementAccepted",
+      "stateAfter": "ReplacementAccepted"
+    },
+    {
+      "stepNumber": 5,
+      "functionName": "dispatchReplacementWithSig",
+      "gasUsed": 114913,
+      "event": "ReplacementDispatched",
+      "stateAfter": "ReplacementDispatched"
+    },
+    {
+      "stepNumber": 6,
+      "functionName": "confirmReplacementReceiptWithSig",
+      "gasUsed": 118344,
+      "event": "PartialReplacementReceived",
+      "stateAfter": "PartialShortage"
+    }
+  ],
+  "negativeFixtures": [
+    {
+      "fixtureId": "NEG-01",
+      "functionName": "createDeliveryWithSig",
+      "expectedErrorCode": "ERR_DUPLICATE_ID",
+      "actualRevertReason": "ERR_DUPLICATE_ID: Delivery ID already exists",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-02",
+      "functionName": "createDeliveryWithSig",
+      "expectedErrorCode": "ERR_ZERO_SHIPMENT",
+      "actualRevertReason": "ERR_ZERO_SHIPMENT: shippedQty must be greater than zero",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-03A",
+      "functionName": "confirmReceiptWithSig",
+      "expectedErrorCode": "ERR_OVERDELIVERY",
+      "actualRevertReason": "ERR_OVERDELIVERY: receivedQty cannot exceed shippedQty",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-03B",
+      "functionName": "confirmReplacementReceiptWithSig",
+      "expectedErrorCode": "ERR_OVERDELIVERY",
+      "actualRevertReason": "ERR_OVERDELIVERY: actualReceivedQty exceeds dispatchedReplacementQty",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-04A",
+      "functionName": "confirmReceiptWithSig",
+      "expectedErrorCode": "ERR_UNAUTHORIZED_CALLER",
+      "actualRevertReason": "ERR_UNAUTHORIZED_CALLER: Caller is not designated receiver",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-04B",
+      "functionName": "confirmReceiptWithSig",
+      "expectedErrorCode": "ERR_UNAUTHORIZED_CALLER",
+      "actualRevertReason": "ERR_UNAUTHORIZED_CALLER: Caller is not designated receiver",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-04C",
+      "functionName": "dispatchReplacementWithSig",
+      "expectedErrorCode": "ERR_UNAUTHORIZED_CALLER",
+      "actualRevertReason": "ERR_UNAUTHORIZED_CALLER: Caller is not designated supplier",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-05A",
+      "functionName": "acceptReplacement",
+      "expectedErrorCode": "ERR_INVALID_STATE_ORDER",
+      "actualRevertReason": "ERR_INVALID_STATE_ORDER: Invalid state, expected ReplacementProposed",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-05B",
+      "functionName": "confirmReplacementReceiptWithSig",
+      "expectedErrorCode": "ERR_INVALID_STATE_ORDER",
+      "actualRevertReason": "ERR_INVALID_STATE_ORDER: Invalid state, expected ReplacementDispatched",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-06",
+      "functionName": "proposeReplacement",
+      "expectedErrorCode": "ERR_MUTATION_ON_CLOSED",
+      "actualRevertReason": "ERR_MUTATION_ON_CLOSED: Cannot modify a closed delivery record",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-07A",
+      "functionName": "createDeliveryWithSig",
+      "expectedErrorCode": "ERR_INVALID_SIGNATURE",
+      "actualRevertReason": "ERR_INVALID_SIGNATURE: ecrecover recovered wrong signer",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-07B",
+      "functionName": "dispatchReplacementWithSig",
+      "expectedErrorCode": "ERR_INVALID_SIGNATURE",
+      "actualRevertReason": "ERR_INVALID_SIGNATURE: ecrecover recovered wrong signer",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-08",
+      "functionName": "createDeliveryWithSig",
+      "expectedErrorCode": "ERR_INVALID_SIGNATURE",
+      "actualRevertReason": "ERR_INVALID_SIGNATURE: ecrecover recovered wrong signer",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-09",
+      "functionName": "createDeliveryWithSig",
+      "expectedErrorCode": "ERR_SIGNATURE_REPLAY",
+      "actualRevertReason": "ERR_SIGNATURE_REPLAY: Nonce mismatch",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-10",
+      "functionName": "createDeliveryWithSig",
+      "expectedErrorCode": "ERR_DEADLINE_EXPIRED",
+      "actualRevertReason": "ERR_DEADLINE_EXPIRED: EIP-712 signature deadline has expired",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-11",
+      "functionName": "proposeReplacement",
+      "expectedErrorCode": "ERR_SECOND_REPLACEMENT_NOT_ALLOWED",
+      "actualRevertReason": "ERR_SECOND_REPLACEMENT_NOT_ALLOWED: Second replacement round is not permitted under single-replacement policy",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-12",
+      "functionName": "dispatchReplacementWithSig",
+      "expectedErrorCode": "ERR_DISPATCH_QTY_MISMATCH",
+      "actualRevertReason": "ERR_DISPATCH_QTY_MISMATCH: dispatchedQty must match accepted proposedReplacementQty",
+      "passed": true
+    }
+  ]
+}

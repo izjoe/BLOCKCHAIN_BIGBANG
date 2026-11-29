@@ -1,0 +1,28 @@
+{
+  "contractName": "DeliveryReconciliation",
+  "abiPath": "shared/DeliveryReconciliation.abi.json",
+  "eip712Domain": {
+    "name": "DeliveryReconciliation",
+    "version": "1.0"
+  },
+  "networks": {
+    "local": {
+      "chainId": 1337,
+      "provider": "eth-tester",
+      "contractAddress": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+    },
+    "anvil": {
+      "chainId": 31337,
+      "rpcUrl": "http://127.0.0.1:8545",
+      "contractAddress": null
+    },
+    "sepolia": {
+      "chainId": 11155111,
+      "explorerBaseUrl": "https://sepolia.etherscan.io",
+      "contractAddress": null,
+      "verifiedSourceUrl": null,
+      "demoTxHashes": {},
+      "status": "PENDING_DEPLOYMENT_CREDENTIALS"
+    }
+  }
+}

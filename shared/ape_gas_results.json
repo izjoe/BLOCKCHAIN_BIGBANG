@@ -1,0 +1,84 @@
+{
+  "framework": "ApeWorX (eth-ape 0.8.55)",
+  "compiler": "Vyper 0.4.3",
+  "evmVersion": "paris",
+  "network": "local (eth-tester, chainId=1337)",
+  "datasetVersion": "v3.0.1-level2",
+  "deployGasUsed": 2903356,
+  "pathA_expectedTxCount": 2,
+  "pathB_expectedTxCount": 6,
+  "coreSummary": {
+    "totalScenarios": 20,
+    "totalTransactions": 80,
+    "pathAScenarios": 10,
+    "pathATransactions": 20,
+    "pathAAvgWorkflowGas": 372860,
+    "pathBScenarios": 10,
+    "pathBTransactions": 60,
+    "pathBAvgWorkflowGas": 764618
+  },
+  "averageGasPerFunction": {
+    "Path A": {
+      "createDeliveryWithSig": 257215,
+      "confirmReceiptWithSig": 115645
+    },
+    "Path B": {
+      "createDeliveryWithSig": 255495,
+      "confirmReceiptWithSig": 114184,
+      "proposeReplacement": 103844,
+      "acceptReplacement": 62632,
+      "dispatchReplacementWithSig": 114919,
+      "confirmReplacementReceiptWithSig": 113544
+    }
+  },
+  "boundaryS21": {
+    "txCount": 6,
+    "totalWorkflowGas": 808096,
+    "finalStatus": "PartialShortage",
+    "remainingShortage": 2,
+    "perStepGas": [
+      {
+        "stepNumber": 1,
+        "functionName": "createDeliveryWithSig",
+        "gasUsed": 272565,
+        "event": "DeliveryCreated",
+        "stateAfter": "Created"
+      },
+      {
+        "stepNumber": 2,
+        "functionName": "confirmReceiptWithSig",
+        "gasUsed": 135791,
+        "event": "ReceiptConfirmed",
+        "stateAfter": "Received"
+      },
+      {
+        "stepNumber": 3,
+        "functionName": "proposeReplacement",
+        "gasUsed": 103849,
+        "event": "ReplacementProposed",
+        "stateAfter": "ReplacementProposed"
+      },
+      {
+        "stepNumber": 4,
+        "functionName": "acceptReplacement",
+        "gasUsed": 62634,
+        "event": "ReplacementAccepted",
+        "stateAfter": "ReplacementAccepted"
+      },
+      {
+        "stepNumber": 5,
+        "functionName": "dispatchReplacementWithSig",
+        "gasUsed": 114913,
+        "event": "ReplacementDispatched",
+        "stateAfter": "ReplacementDispatched"
+      },
+      {
+        "stepNumber": 6,
+        "functionName": "confirmReplacementReceiptWithSig",
+        "gasUsed": 118344,
+        "event": "PartialReplacementReceived",
+        "stateAfter": "PartialShortage"
+      }
+    ]
+  }
+}

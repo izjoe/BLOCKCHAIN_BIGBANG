@@ -1,7 +1,98 @@
-# Smart Contract và Ape
+# Smart Contract, Ape và Sepolia (TV2)
 
-TV2 phụ trách contract Vyper, deployment và kiểm thử. Đọc [luồng chuẩn](../agent.md#luồng-chuẩn) và [giao diện dùng chung](../shared/README.md).
+Module triển khai hợp đồng thông minh đối chiếu giao nhận mức 2 (`DeliveryReconciliation.vy`), bộ kiểm thử Ape cho gói fixture `v3.0.1-level2`, đo lường `gasUsed` từ receipt và kịch bản triển khai Sepolia.
 
-Khi đưa code lên, đặt hợp đồng trong `contracts/`, kiểm thử trong `tests/`, deploy và chạy demo trong `scripts/` của module. Ghi môi trường cùng lệnh compile, test và deploy đã xác nhận.
+## 1. Môi trường & Cấu hình biên dịch
 
-Bàn giao ABI, chain ID, địa chỉ deploy, trạng thái/event, lý do từ chối và receipt theo ca. Lưu kết quả gas theo hàm và theo Path A/B. Ghi compiler, optimizer và môi trường mạng cùng số đo.
+- **Python:** 3.14.0 (`blockchain/.venv`)
+- **Framework:** `eth-ape 0.8.55`, `ape-vyper 0.8.13`, `pytest 8.4.2`, `eth-account 0.13.7`
+- **Compiler:** `vyper 0.4.3`
+- **EVM target:** `paris` (cấu hình trong [ape-config.yaml](ape-config.yaml))
+- **Mạng cục bộ:** `eth-tester` (`chainId = 1337`, mnemonic chuẩn Hardhat/Anvil trong [ape-config.yaml](ape-config.yaml))
+
+### Cài đặt từ checkout sạch
+
+```bash
+cd blockchain
+python3 -m venv .venv
+./.venv/bin/pip install eth-ape ape-vyper vyper eth-account pytest
+./.venv/bin/python -c "import vvm; vvm.install_vyper('0.4.3')"
+```
+
+## 2. Giao diện hợp đồng đã chốt (`DeliveryReconciliation.vy`)
+
+### Trạng thái (`uint8`)
+`0: Unset`, `1: Created`, `2: Received`, `3: ReplacementProposed`, `4: ReplacementAccepted`, `5: ReplacementDispatched`, `6: PartialShortage`, `7: Closed`.
+
+### Danh sách hàm nghiệp vụ, tham số và quyền gọi
+
+| Bước | Hàm | Tham số ABI | Quyền gọi & Ký EIP-712 |
+| :--- | :--- | :--- | :--- |
+| 1 | `createDeliveryWithSig` | `(deliveryId, receiver, itemCode, shippedQty, docHash, nonce, deadline, supplier, v, r, s)` | `supplier` (caller = signer, `DeliveryDispatch`) |
+| 2 | `confirmReceiptWithSig` | `(deliveryId, receivedQty, round, docHash, nonce, deadline, receiver, v, r, s)` | `receiver` (caller = signer, `ReceivingReport`, `round = 1`) |
+| 3 | `proposeReplacement` | `(deliveryId, proposedQty, docHash)` | `supplier` (caller) |
+| 4 | `acceptReplacement` | `(deliveryId)` | `receiver` (caller) |
+| 5 | `dispatchReplacementWithSig` | `(deliveryId, dispatchedQty, round, docHash, nonce, deadline, v, r, s)` | `supplier` (caller = signer, `ReplacementDispatch`, `round = 2`) |
+| 6 | `confirmReplacementReceiptWithSig` | `(deliveryId, actualReceivedQty, round, docHash, nonce, deadline, v, r, s)` | `receiver` (caller = signer, `ReplacementReceipt`, `round = 2`) |
+
+Hàm đọc hỗ trợ: `getDelivery(deliveryId)`, `getNonce(signer)`, `DOMAIN_SEPARATOR()`, `computeDomainSeparator(chain_id, verifying_contract)`, `recoverSignerForDomain(...)`.
+
+### Sự kiện (`Events`)
+`DeliveryCreated`, `ReceiptConfirmed`, `ReplacementProposed`, `ReplacementAccepted`, `ReplacementDispatched`, `PartialReplacementReceived`, `DeliveryClosed`.
+
+## 3. Lệnh kiểm thử, xuất ABI & đo Gas
+
+```bash
+cd blockchain
+
+# 1. Biên dịch hợp đồng
+./.venv/bin/ape compile
+
+# 2. Chạy toàn bộ kiểm thử (EIP-712 vectors, Core S01-S20, S21, 17 ca lỗi)
+./.venv/bin/ape test -v -W ignore::DeprecationWarning
+
+# 3. Xuất ABI, bảng đo gas (ape_gas_results.json) và báo cáo chi tiết
+./.venv/bin/ape run export_artifacts_and_gas
+```
+
+### Kết quả kiểm thử & đo Gas đã xác nhận (`v3.0.1-level2`)
+
+- **Kiểm thử tự động (`ape test -v`):** **6/6 passed**
+  - `test_canonical_document_hashes`: 4/4 chứng từ khớp Keccak-256.
+  - `test_domain_separator_matches_schema`: khớp `0x6c48f2a7...e6ce`.
+  - `test_signed_test_vectors_ecrecover_in_vyper`: 4/4 vector EIP-712 (`DeliveryDispatch`, `ReceivingReport`, `ReplacementDispatch`, `ReplacementReceipt`) khớp `ecrecover` trong Vyper.
+  - `test_core_scenarios_s01_to_s20`: **20/20 ca (80 giao dịch: 20 Path A + 60 Path B)** pass 100%.
+  - `test_boundary_scenario_s21`: **6 giao dịch** kết thúc ở `PartialShortage`, `remainingShortage = 2`.
+  - `test_negative_fixtures_all_17`: **17/17 ca lỗi (`NEG-01`..`NEG-12`)** revert đúng mã lỗi, giữ nguyên `expectedPostState` và `nonce`.
+- **Gas triển khai (`deployGasUsed`):** `2,903,356` gas
+- **Gas trung bình Path A (2 giao dịch):** `createDeliveryWithSig` = `257,215`, `confirmReceiptWithSig` = `115,645` (tổng luồng: `372,860`).
+- **Gas trung bình Path B (6 giao dịch):** `createDeliveryWithSig` = `255,495`, `confirmReceiptWithSig` = `114,184`, `proposeReplacement` = `103,844`, `acceptReplacement` = `62,632`, `dispatchReplacementWithSig` = `114,919`, `confirmReplacementReceiptWithSig` = `113,544` (tổng luồng: `764,618`).
+
+## 4. Triển khai và xác minh mã nguồn trên Sepolia
+
+1. Cài plugin mạng & explorer (nếu chưa có):
+   ```bash
+   ./.venv/bin/ape plugins install alchemy etherscan
+   ```
+2. Cấu hình biến môi trường và tài khoản Ape:
+   ```bash
+   export WEB3_ALCHEMY_API_KEY="<your-alchemy-key>"
+   export ETHERSCAN_API_KEY="<your-etherscan-key>"
+   export APE_ACCOUNT_ALIAS="<your-ape-account-alias>"
+   ./.venv/bin/ape accounts import "$APE_ACCOUNT_ALIAS"
+   ```
+3. Triển khai lên Sepolia (tự động cập nhật [network_config.json](../shared/network_config.json)):
+   ```bash
+   ./.venv/bin/ape run deploy --network ethereum:sepolia:alchemy
+   ```
+4. Xác minh mã nguồn trên Sepolia Etherscan:
+   ```bash
+   ./.venv/bin/ape etherscan verify DeliveryReconciliation --network ethereum:sepolia:alchemy
+   ```
+
+## 5. Giao phẩm bàn giao trong `shared/` và `blockchain/reports/`
+
+- [DeliveryReconciliation.abi.json](../shared/DeliveryReconciliation.abi.json) — ABI biên dịch cho TV3 và TV4.
+- [ape_gas_results.json](../shared/ape_gas_results.json) — Kết quả đo gas chuẩn hóa cho TV1 và TV3.
+- [network_config.json](../shared/network_config.json) — Cấu hình mạng local/Anvil/Sepolia cho TV4 và TV5.
+- [ape_test_report.json](reports/ape_test_report.json) — Log chi tiết từng giao dịch, sự kiện, gasUsed và lý do từ chối của 17 ca lỗi.
