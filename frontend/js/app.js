@@ -11,7 +11,7 @@ import { MockBackend } from "./backend-mock.js";
 import { ChainBackend } from "./backend-chain.js";
 
 const $ = (s, el = document) => el.querySelector(s);
-const S = { backend: null, account: null, chainOk: false, currentId: null, currentLabel: null, lastSigned: null };
+const S = { backend: null, account: null, chainOk: false, currentId: null, currentLabel: null, currentDelivery: null, lastSigned: null };
 
 const ROLE_LABEL = { supplier: "Nhà cung cấp", receiver: "Kho nhận" };
 const STEP_LABEL = ["① Khai xuất", "② Nhận ban đầu", "③ Đề xuất bù", "④ Chấp nhận bù", "⑤ Xuất bù", "⑥ Nhận bù"];
@@ -37,7 +37,31 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const json = (o) => JSON.stringify(o, (_, v) => (typeof v === "bigint" ? v.toString() : v), 2);
 const isZero = (h) => !h || /^0x0*$/i.test(h);
 
+// Tên hiển thị của ví. MetaMask không cho trang web đọc tên tài khoản (chỉ địa chỉ),
+// nên người dùng tự đặt tên một lần; lưu trong trình duyệt (localStorage), không gửi đi đâu.
+const NAME_KEY = "bigbang-dapp-wallet-names-v1";
+function loadNames() { try { return JSON.parse(localStorage.getItem(NAME_KEY)) ?? {}; } catch { return {}; } }
+function nameOf(addr) {
+  if (!addr) return null;
+  const custom = loadNames()[addr.toLowerCase()];
+  return custom ?? null;
+}
+function setName(addr, name) {
+  const all = loadNames();
+  if (name) all[addr.toLowerCase()] = name; else delete all[addr.toLowerCase()];
+  try { localStorage.setItem(NAME_KEY, JSON.stringify(all)); } catch { /* bỏ qua */ }
+}
+
+// Vai trò: contract không có danh sách vai trò, nên ưu tiên vai trò trên PHIẾU ĐANG MỞ.
+function roleOnDelivery(addr, d = S.currentDelivery) {
+  if (!d) return null;
+  if (same(d.supplier, addr)) return "supplier";
+  if (same(d.receiver, addr)) return "receiver";
+  return null;
+}
 function roleOf(addr) {
+  const onDelivery = roleOnDelivery(addr);
+  if (onDelivery) return onDelivery;
   const r = S.backend.roleAddresses;
   if (r.supplier.some((x) => same(x, addr))) return "supplier";
   if (r.receiver.some((x) => same(x, addr))) return "receiver";
@@ -99,6 +123,16 @@ async function boot() {
     S.backend.onWalletChange(() => refreshWallet());
   }
 
+  $("#accountBadge").onclick = () => {
+    if (!S.account) return;
+    const cur = loadNames()[S.account.toLowerCase()] ?? nameOf(S.account) ?? "";
+    const v = prompt(`Tên hiển thị cho ví ${S.account}\n(vd. "Kho Sepolia"; để trống để xóa tên)`, cur);
+    if (v === null) return;
+    setName(S.account, v.trim().slice(0, 32));
+    renderHeader();
+    if (S.currentId) renderDelivery();
+  };
+
   bindForms();
   await refreshWallet();
   await refreshList();
@@ -147,8 +181,13 @@ function renderHeader() {
     return;
   }
   const role = roleOf(S.account);
-  acc.textContent = `${short(S.account)} · ${role ? ROLE_LABEL[role] : "Không có vai trò"}`;
-  acc.className = `badge mono ${role ? "ok" : "warn"}`;
+  const name = nameOf(S.account);
+  const onDelivery = !!roleOnDelivery(S.account);
+  const roleText = role ? `${ROLE_LABEL[role]}${onDelivery ? " của phiếu" : ""}`
+    : S.currentDelivery ? "Không thuộc phiếu này" : null;
+  acc.textContent = [name ?? short(S.account), name ? short(S.account) : null, roleText].filter(Boolean).join(" · ");
+  acc.className = `badge account ${role ? "ok" : S.currentDelivery ? "warn" : ""}`;
+  acc.title = `${S.account}\nBấm để đặt tên hiển thị cho ví này (chỉ lưu trong trình duyệt)`;
   if (!mock) {
     $("#connectBtn").textContent = S.backend.usesMobileWallet ? "Mở MetaMask Mobile" : "Chọn tài khoản";
     $("#connectBtn").title = "Mở MetaMask để cấp quyền / đổi tài khoản cho trang này";
@@ -326,7 +365,7 @@ function bindForms() {
   ["#tSkipCheck", "#tTamper", "#tReplay", "#tExpired", "#tForce"].forEach((s) => ($(s).onchange = () => S.currentId && renderDelivery()));
   $("#resetMock").onclick = async () => {
     if (S.backend.mode !== "mock") return;
-    S.backend.reset(); S.currentId = null; S.lastSigned = null;
+    S.backend.reset(); S.currentId = null; S.currentDelivery = null; S.lastSigned = null; renderHeader();
     $("#deliveryCard").innerHTML = `<div class="empty">Đã xóa dữ liệu giả lập.</div>`;
     await refreshList();
   };
@@ -486,6 +525,8 @@ async function renderDelivery() {
     card.innerHTML = `<div class="empty">Không đọc được phiếu ${esc(label)}: ${explainError(e).reason}</div>`;
     return;
   }
+  S.currentDelivery = d ?? null;
+  renderHeader();
   if (!d) { card.innerHTML = `<div class="empty">Không tìm thấy phiếu <b>${esc(label)}</b>.</div>`; return; }
 
   const st = C.STATUS[d.status] ?? { label: `Không rõ (${d.status})`, color: "blue" };
@@ -495,7 +536,8 @@ async function renderDelivery() {
   const total = d.receivedQty + d.confirmedReplacementQty;
   const finished = ["PartialShortage", "Closed"].includes(d.status);
   const dash = (v, show = received) => (show ? v : "—");
-  const you = (a) => (same(a, S.account) ? `<span class="you">BẠN</span>` : "");
+  const you = (a) => (nameOf(a) ? `<span class="nick">${esc(nameOf(a))}</span>` : "") +
+    (same(a, S.account) ? `<span class="you">BẠN</span>` : "");
   const hashRow = (k, h) => `<div class="k">${k}</div><div class="mono">${isZero(h) ? "—" : h}</div>`;
 
   card.innerHTML = `
@@ -558,7 +600,7 @@ function renderEvent(e) {
   const fmt = (k, v) => (typeof v === "string" && v.length > 20 ? short(v) : v);
   const args = Object.entries(e.args ?? {}).map(([k, v]) => `${k}=${esc(fmt(k, v))}`).join(", ");
   const tx = e.txHash ? ` · ${txLink(e.txHash)}` : "";
-  return `<li><b>${EVENT_LABEL[e.name] ?? e.name}</b> <span class="muted">${esc(e.name)} · bởi ${short(e.actor)}${args ? " · " + args : ""}${tx}</span></li>`;
+  return `<li><b>${EVENT_LABEL[e.name] ?? e.name}</b> <span class="muted">${esc(e.name)} · bởi ${esc(nameOf(e.actor) ?? short(e.actor))}${args ? " · " + args : ""}${tx}</span></li>`;
 }
 
 function renderActionBox(d) {

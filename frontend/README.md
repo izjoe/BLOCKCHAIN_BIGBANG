@@ -53,6 +53,10 @@ ES module và MetaMask không chạy khi mở file trực tiếp (`file://`), n�
 3. Mở `http://localhost:5173/?network=anvil`, bấm **Kết nối MetaMask**. Nếu ví đang ở mạng khác, DApp báo sai mạng và có nút chuyển sang (hoặc thêm) mạng Anvil 31337.
 4. Mỗi lần bật lại Anvil (chuỗi mới, nonce về 0): deploy lại, và trong MetaMask chọn *Settings → Advanced → Clear activity tab data* để ví không giữ nonce cũ.
 
+**Tên ví:** MetaMask không cho trang web đọc tên tài khoản (chỉ có địa chỉ). Bấm vào nhãn ví ở thanh trên để đặt tên hiển thị
+(vd. "Kho Sepolia"); tên lưu trong trình duyệt, chỉ máy đó thấy. Vai trò trên nhãn tính theo **phiếu đang mở**
+("Nhà cung cấp của phiếu", "Kho nhận của phiếu", "Không thuộc phiếu này") vì contract không có danh sách vai trò.
+
 Khi gọi contract thật, DApp:
 - dựng domain EIP-712 từ `chainId` của ví và địa chỉ contract;
 - đọc `getNonce(signer)` ngay trước khi ký, đặt `deadline` = timestamp block mới nhất + 3600 giây;
