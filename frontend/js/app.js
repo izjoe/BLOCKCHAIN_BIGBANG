@@ -83,8 +83,18 @@ async function boot() {
       "<code>DeliveryReconciliation.vy</code>; chữ ký EIP-712 là thật (domain Anvil 31337), nhưng <b>số gas là giả</b>. " +
       "Chọn <b>Anvil</b> ở thanh trên để chạy với contract thật qua MetaMask.", "info");
   } else {
-    $("#connectBtn").onclick = async () => {
-      try { await S.backend.connect(); await refreshWallet(); } catch (e) { logError("Kết nối ví", e); }
+    const btn = $("#connectBtn");
+    btn.onclick = async () => {
+      btn.disabled = true;
+      try {
+        await S.backend.connect();
+        await refreshWallet();
+      } catch (e) {
+        logError("Kết nối ví", e);
+        showBanner(`Kết nối ví chưa thành công. ${esc(e.message)}`, "error");
+      } finally {
+        btn.disabled = false;
+      }
     };
     S.backend.onWalletChange(() => refreshWallet());
   }
@@ -112,7 +122,9 @@ async function refreshWallet() {
       showBanner(`⚠️ <b>Sai mạng.</b> MetaMask đang ở chainId ${chainId}, DApp cần <b>${C.NETWORK.name}</b> (chainId ${C.NETWORK.chainId}).`, "error",
         [{ text: `Chuyển sang ${C.NETWORK.name}`, onClick: () => b.switchNetwork().catch((e) => logError("Đổi mạng", e)) }]);
     } else if (!S.account) {
-      showBanner("Chưa kết nối ví. Bấm <b>Kết nối MetaMask</b> để bắt đầu.", "info");
+      showBanner(b.usesMobileWallet
+        ? "Kết nối MetaMask Mobile để ký và gửi giao dịch Sepolia."
+        : "Chưa kết nối ví. Bấm <b>Kết nối MetaMask</b> để bắt đầu.", "info");
     } else hideBanner();
   }
   renderHeader();
@@ -126,12 +138,19 @@ function renderHeader() {
   net.textContent = mock ? `🌐 Giả lập · chainId ${S.backend.chainId}` : S.chainOk ? `🌐 ${C.NETWORK.name}` : "🌐 Sai mạng";
   net.className = `badge ${S.chainOk ? "ok" : "warn"}`;
   const acc = $("#accountBadge");
-  if (!S.account) { acc.textContent = "Chưa kết nối"; acc.className = "badge"; return; }
+  if (!S.account) {
+    acc.textContent = "Chưa kết nối";
+    acc.className = "badge";
+    if (!mock) $("#connectBtn").textContent = S.backend.usesMobileWallet
+      ? "Kết nối MetaMask Mobile"
+      : "Kết nối MetaMask";
+    return;
+  }
   const role = roleOf(S.account);
   acc.textContent = `${short(S.account)} · ${role ? ROLE_LABEL[role] : "Không có vai trò"}`;
   acc.className = `badge mono ${role ? "ok" : "warn"}`;
   if (!mock) {
-    $("#connectBtn").textContent = "Chọn tài khoản";
+    $("#connectBtn").textContent = S.backend.usesMobileWallet ? "Mở MetaMask Mobile" : "Chọn tài khoản";
     $("#connectBtn").title = "Mở MetaMask để cấp quyền / đổi tài khoản cho trang này";
   }
 }

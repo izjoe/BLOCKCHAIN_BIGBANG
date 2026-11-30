@@ -5,7 +5,7 @@
 import { ethers } from "../vendor/ethers.min.js";
 import { ABI } from "./abi.js";
 import {
-  NETWORK, CONTRACT_ADDRESS, DEPLOY_BLOCK, ROLE_ADDRESSES,
+  ACTIVE_NETWORK, NETWORK, CONTRACT_ADDRESS, DEPLOY_BLOCK, ROLE_ADDRESSES,
   CALL_ARGS, mapDelivery, NONCE_FUNCTION,
 } from "./config.js";
 import { buildTypedData } from "./eip712.js";
@@ -19,26 +19,52 @@ export class ChainBackend {
   chainId = NETWORK.chainId;
 
   async init() {
-    if (!window.ethereum) {
-      const e = new Error("Không tìm thấy MetaMask. Hãy cài tiện ích MetaMask cho trình duyệt.");
-      e.noWallet = true;
-      throw e;
-    }
-    this.provider = new ethers.BrowserProvider(window.ethereum);
+    this.wallet = window.ethereum;
+    this.provider = this.wallet
+      ? new ethers.BrowserProvider(this.wallet)
+      : new ethers.JsonRpcProvider(NETWORK.rpcUrls[0], NETWORK.chainId);
     this.read = new ethers.Contract(CONTRACT_ADDRESS, ABI, this.provider);
     try { this.labels = JSON.parse(localStorage.getItem(LABEL_KEY)) ?? {}; } catch { this.labels = {}; }
   }
 
+  get usesMobileWallet() {
+    return !!this.mobileClient || (!this.wallet && ACTIVE_NETWORK === "sepolia");
+  }
+
   onWalletChange(cb) {
-    window.ethereum.on?.("accountsChanged", cb);
-    window.ethereum.on?.("chainChanged", cb);
+    this.walletChange = cb;
+    this.watchWallet();
+  }
+
+  watchWallet() {
+    this.wallet?.on?.("accountsChanged", this.walletChange);
+    this.wallet?.on?.("chainChanged", this.walletChange);
+  }
+
+  async connectMobileWallet() {
+    if (!this.mobileClient) {
+      const { createEVMClient } = await import("https://esm.sh/@metamask/connect-evm@2.1.1?bundle");
+      this.mobileClient = await createEVMClient({
+        dapp: { name: "BIGBANG · Đối soát giao hàng" },
+        api: { supportedNetworks: { [NETWORK.chainIdHex]: NETWORK.rpcUrls[0] } },
+      });
+    }
+    await this.mobileClient.connect({ chainIds: [NETWORK.chainIdHex] });
+    if (!this.wallet) {
+      this.wallet = this.mobileClient.getProvider();
+      this.watchWallet();
+    }
+    await this.getChainId();
+    return this.currentAccount();
   }
 
   // Mở bảng chọn tài khoản của MetaMask (cả khi trang đã kết nối) để cấp quyền thêm tài khoản,
   // vd. các tài khoản Anvil vừa nhập. Ví không hỗ trợ thì dùng eth_requestAccounts như cũ.
   async connect() {
+    if (this.usesMobileWallet) return this.connectMobileWallet();
+    if (!this.wallet) throw new Error("Hãy mở Anvil trong trình duyệt có ví Ethereum.");
     try {
-      await window.ethereum.request({ method: "wallet_requestPermissions", params: [{ eth_accounts: {} }] });
+      await this.wallet.request({ method: "wallet_requestPermissions", params: [{ eth_accounts: {} }] });
     } catch (e) {
       if (e?.code === 4001) throw e;   // người dùng bấm Hủy
     }
@@ -48,15 +74,20 @@ export class ChainBackend {
   }
 
   async currentAccount() {
+    if (!this.wallet) return null;
     const accs = await this.provider.send("eth_accounts", []);
-    if (!accs.length) return null;
+    if (!accs.length) {
+      this.signer = null;
+      return null;
+    }
     this.signer = await this.provider.getSigner();
     return ethers.getAddress(accs[0]);
   }
 
   async getChainId() {
+    if (!this.wallet) return NETWORK.chainId;
     // tạo provider mới để không bị cache mạng cũ sau khi người dùng đổi mạng
-    this.provider = new ethers.BrowserProvider(window.ethereum);
+    this.provider = new ethers.BrowserProvider(this.wallet);
     this.read = new ethers.Contract(CONTRACT_ADDRESS, ABI, this.provider);
     const n = await this.provider.getNetwork();
     return Number(n.chainId);
@@ -64,10 +95,10 @@ export class ChainBackend {
 
   async switchNetwork() {
     try {
-      await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: NETWORK.chainIdHex }] });
+      await this.wallet.request({ method: "wallet_switchEthereumChain", params: [{ chainId: NETWORK.chainIdHex }] });
     } catch (e) {
       if (e?.code !== 4902) throw e;   // ví chưa có mạng này -> thêm vào
-      await window.ethereum.request({
+      await this.wallet.request({
         method: "wallet_addEthereumChain",
         params: [{
           chainId: NETWORK.chainIdHex, chainName: NETWORK.name, rpcUrls: NETWORK.rpcUrls,
