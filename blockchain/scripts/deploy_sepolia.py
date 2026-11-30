@@ -9,7 +9,9 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 BLOCKCHAIN_DIR = REPO_ROOT / "blockchain"
 SHARED_DIR = REPO_ROOT / "shared"
 CONTRACT_PATH = BLOCKCHAIN_DIR / "contracts" / "DeliveryReconciliation.vy"
-VYPER_BIN = BLOCKCHAIN_DIR / ".venv" / "bin" / "vyper"
+# Windows: .venv\Scripts\vyper.exe · macOS/Linux: .venv/bin/vyper
+_VENV = BLOCKCHAIN_DIR / ".venv"
+VYPER_BIN = next((p for p in [_VENV / "Scripts" / "vyper.exe", _VENV / "bin" / "vyper"] if p.exists()), _VENV / "bin" / "vyper")
 
 # Fallback public Sepolia RPCs
 RPC_LIST = [
@@ -77,30 +79,54 @@ def main():
     nonce = w3.eth.get_transaction_count(account.address)
     gas_price = w3.eth.gas_price
 
+    # Ước lượng gas từ chính mạng Sepolia (+25%), KHÔNG để cố định
+    est = contract_factory.constructor().estimate_gas({"from": account.address})
+    gas_limit = int(est * 1.10)
+    # Phí theo base fee thực tế của mạng; tip thấp vì Sepolia ít cạnh tranh
+    base_fee = w3.eth.get_block("latest")["baseFeePerGas"]
+    priority = w3.to_wei(0.2, "gwei")
+    max_fee = base_fee * 2 + priority
+    print(f"[+] Base fee: {w3.from_wei(base_fee, 'gwei')} gwei, tip: 0.2 gwei")
+    print(f"[+] Gas uoc luong: {est:,} -> gas limit: {gas_limit:,}")
+    print(f"[+] Phi toi da: {w3.from_wei(gas_limit * max_fee, 'ether')} SepoliaETH")
+    if balance < gas_limit * max_fee:
+        print("[-] So du khong du de tra phi toi da. Xin them SepoliaETH roi chay lai.")
+        sys.exit(1)
+
     tx = contract_factory.constructor().build_transaction({
         "from": account.address,
         "nonce": nonce,
-        "gas": 3200000,
-        "maxFeePerGas": int(gas_price * 1.5) + w3.to_wei(2, "gwei"),
-        "maxPriorityFeePerGas": w3.to_wei(2, "gwei"),
+        "gas": gas_limit,
+        "maxFeePerGas": max_fee,
+        "maxPriorityFeePerGas": priority,
         "chainId": 11155111,
     })
 
     signed_tx = account.sign_transaction(tx)
     print(f"[+] Dang gui giao dich len mang Sepolia...")
     tx_hash = w3.eth.send_raw_transaction(signed_tx.raw_transaction)
-    print(f"[+] Giao dich da gui! Tx Hash: {tx_hash.hex()}")
+    tx_hash_hex = w3.to_hex(tx_hash)  # luôn có tiền tố 0x
+    print(f"[+] Giao dich da gui! Tx Hash: {tx_hash_hex}")
     print("[+] Dang cho xac nhan block tren Sepolia (khoang 12-20 giay)...")
 
-    receipt = w3.eth.wait_for_transaction_receipt(tx_hash)
+    receipt = w3.eth.wait_for_transaction_receipt(tx_hash, timeout=600)
     contract_addr = receipt.contractAddress
+
+    # KIỂM TRA KẾT QUẢ THẬT — deploy fail thì dừng, không ghi config
+    if receipt.status != 1 or not contract_addr or len(w3.eth.get_code(contract_addr)) == 0:
+        print(f"[-] DEPLOY THAT BAI: status={receipt.status}, gasUsed={receipt.gasUsed:,}/{gas_limit:,}")
+        print(f"[-] Xem: https://sepolia.etherscan.io/tx/{tx_hash_hex}")
+        print("[-] KHONG cap nhat shared/network_config.json.")
+        sys.exit(1)
 
     # Update shared/network_config.json
     cfg_file = SHARED_DIR / "network_config.json"
     if cfg_file.exists():
         cfg = json.loads(cfg_file.read_text(encoding="utf-8"))
         cfg["networks"]["sepolia"]["contractAddress"] = contract_addr
-        cfg["networks"]["sepolia"]["deployTxHash"] = tx_hash.hex()
+        cfg["networks"]["sepolia"]["deployTxHash"] = tx_hash_hex
+        cfg["networks"]["sepolia"]["deployBlock"] = receipt.blockNumber
+        cfg["networks"]["sepolia"]["deployer"] = account.address
         cfg["networks"]["sepolia"]["status"] = "DEPLOYED"
         cfg["networks"]["sepolia"]["verifiedSourceUrl"] = f"https://sepolia.etherscan.io/address/{contract_addr}#code"
         cfg_file.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")

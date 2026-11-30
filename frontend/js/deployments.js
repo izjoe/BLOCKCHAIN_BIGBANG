@@ -15,10 +15,10 @@ export const DEPLOYMENTS = {
   },
   "sepolia": {
     "chainId": 11155111,
-    "contractAddress": "0x036A76Ac3459b423e0069b2985304c350AcfD8d9",
+    "contractAddress": "0xF9336EA26c7B4CDc4083De34C70bb46F37c06375",
     "rpcUrl": null,
     "explorer": "https://sepolia.etherscan.io",
-    "deployTxHash": "2bb70b7d4565c0f626da9b1e7e27c6afdf661e3f65ae49c7feb54961e9d1107e",
+    "deployTxHash": "0x2d207c27312f79de167f9e904803abda66a200fab9c96094ae0976d6709576d6",
     "status": "DEPLOYED"
   }
 };
