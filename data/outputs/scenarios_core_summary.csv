@@ -1,0 +1,21 @@
+Scenario_ID,Scope_Tier,Category,Workflow_Path,Item_Code,Unit,Shipped_Qty,Received_R1_Qty,Initial_Shortage_Qty,Initial_Shortage_Pct,Proposed_Repl_Qty,Dispatched_Repl_Qty,Confirmed_Repl_Qty,Cumulative_Qty,Remaining_Shortage,Rounds,Call_Count,Final_Status,Delivery_ID_Keccak256,Demo_Tag
+S01,Core_M2,Complete Delivery,Path A,STEEL-BOLT-M8,PCS,100,100,0,0.0,0,0,0,100,0,1,2,Closed,0x1c2c4bccb7d7b5de7ec36ae742640b63881cf197850a2843a8e9eeff5c378e0f,DEMO_PATH_A
+S02,Core_M2,Complete Delivery,Path A,VALVE-PNEU-24V,UNIT,500,500,0,0.0,0,0,0,500,0,1,2,Closed,0xcdf96461d26171ca94b8b62a04f10ca567e17a4e33779e66673759223ffc68a2,
+S03,Core_M2,Complete Delivery,Path A,ALUM-SHEET-2MM,SHEET,150,150,0,0.0,0,0,0,150,0,1,2,Closed,0x28b34fec64d1f655d5c0819b46d6ea1c203c6e443a2b6ad983abaeff6394516c,
+S04,Core_M2,Complete Delivery,Path A,SENSOR-TEMP-PT100,UNIT,400,400,0,0.0,0,0,0,400,0,1,2,Closed,0xc7d4e427f828df4288b8d71a430a5b810e50c1f5721787182ef11bdb4499acf0,
+S05,Core_M2,Complete Delivery,Path A,RESISTOR-10K-0805,REEL,1000,1000,0,0.0,0,0,0,1000,0,1,2,Closed,0x6b2badb2f9f7b8e5c4479f5077582dbd50e984a740a9dd77f8e60bc17a6facc9,
+S06,Core_M2,Complete Delivery,Path A,PCB-MCU-STM32,BOARD,200,200,0,0.0,0,0,0,200,0,1,2,Closed,0xc49768f3dbb0d27b75a43d7caae5d0f7784a5198b883f9aa1364ad2cf9b3a327,
+S07,Core_M2,Complete Delivery,Path A,CAPACITOR-100UF,PCS,300,300,0,0.0,0,0,0,300,0,1,2,Closed,0x3470d61636dcf8240423f39eae6bd0fcf68daec14295a4471a5b20e368f6fb99,
+S08,Core_M2,Complete Delivery,Path A,COPPER-WIRE-AWG14,SPOOL,120,120,0,0.0,0,0,0,120,0,1,2,Closed,0x4a865b6b8d92adcd34cb9b49ff59fa5c2e4a3fcf2fbd11434ef11b1a9c0eb647,
+S09,Core_M2,Complete Delivery,Path A,BEARING-608ZZ,PCS,250,250,0,0.0,0,0,0,250,0,1,2,Closed,0xf3cf49fdd5bb26f9e6fd9a2980f98e9ce345d9dd16baddc74f57acda317f851a,
+S10,Core_M2,Complete Delivery,Path A,RUBBER-O-RING-50,PCS,800,800,0,0.0,0,0,0,800,0,1,2,Closed,0x67f5394b1be01d68c72ca5cb366cad5dc26dca400f12361280e47b7f11fc542f,
+S11,Core_M2,Standard Shortage,Path B,STEEL-BOLT-M8,PCS,100,95,5,5.0,5,5,5,100,0,2,6,Closed,0x5105cefe17f40b3f22dd62c120b0744d14226a271ca9c5522ed3ef5816eae4f3,DEMO_PATH_B
+S12,Core_M2,Standard Shortage,Path B,RESISTOR-10K-0805,REEL,150,135,15,10.0,15,15,15,150,0,2,6,Closed,0x1764b5d1e686e23ec5ad7611a93de64a94e1cd6ded90fa870f21d7c8efc0019e,
+S13,Core_M2,Standard Shortage,Path B,PCB-MCU-STM32,BOARD,200,168,32,16.0,32,32,32,200,0,2,6,Closed,0x249592d1f5d5340f34990efa51317221c6a63324781bb1c53b0eab8f9be902ad,
+S14,Core_M2,Standard Shortage,Path B,COPPER-WIRE-AWG14,SPOOL,250,238,12,4.8,12,12,12,250,0,2,6,Closed,0x92ebdbbc11a2bd4bd30b4c93a9f8b3682523fe935f382396584e6341792adceb,
+S15,Core_M2,Standard Shortage,Path B,ALUM-SHEET-2MM,SHEET,300,264,36,12.0,36,36,36,300,0,2,6,Closed,0x842da89e372dfc86dcfd6b75100bf9001c9a5d92e5d0f95afc71879de5be24fd,
+S16,Core_M2,Standard Shortage,Path B,VALVE-PNEU-24V,UNIT,500,460,40,8.0,40,40,40,500,0,2,6,Closed,0xbd284b2327807ed8358f013e7ba3ff21713dcec89c1a7a60bce3ce8be7258186,
+S17,Core_M2,Severe Shortage (Zero Receipt),Path B,PCB-MCU-STM32,BOARD,50,0,50,100.0,50,50,50,50,0,2,6,Closed,0x52f515c238ce44f6468d13bc4e8c942aecaec6b63a09c320370755f8555e1645,
+S18,Core_M2,Severe Shortage (Zero Receipt),Path B,VALVE-PNEU-24V,UNIT,120,0,120,100.0,120,120,120,120,0,2,6,Closed,0x28cf2d8772a2912a87e1fc775183fde813f704945ec894fbcf15cc66008437fa,
+S19,Core_M2,Marginal Shortage (Short 1),Path B,CAPACITOR-100UF,PCS,100,99,1,1.0,1,1,1,100,0,2,6,Closed,0x54b613d1c1f5242f8c687419b0bf1da38affddeb423e1f6d1707514a982dbf45,
+S20,Core_M2,Marginal Shortage (Short 1),Path B,RESISTOR-10K-0805,REEL,500,499,1,0.2,1,1,1,500,0,2,6,Closed,0xfc804c0120a34a48511174bfb67cc45fa03f967facb0dcffcd1ce81b0a421199,

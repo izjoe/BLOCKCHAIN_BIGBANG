@@ -1,0 +1,205 @@
+{
+  "datasetVersion": "3.0.1-level2",
+  "seed": 20260355,
+  "coreOnly": false,
+  "scenariosPassed": 21,
+  "totalScenarios": 21,
+  "callsExecuted": 86,
+  "callsByPath": {
+    "Path A": 20,
+    "Path B": 60,
+    "Path B-Partial": 6
+  },
+  "legacyNote": "Legacy v2.2 5-step suite had 70 Core calls; v3.0.1-level2 has 80 Core calls + 6 S21 calls = 86 calls.",
+  "scenarios": [
+    {
+      "scenarioId": "S01",
+      "path": "Path A",
+      "itemCode": "STEEL-BOLT-M8",
+      "callCount": 2,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S02",
+      "path": "Path A",
+      "itemCode": "VALVE-PNEU-24V",
+      "callCount": 2,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S03",
+      "path": "Path A",
+      "itemCode": "ALUM-SHEET-2MM",
+      "callCount": 2,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S04",
+      "path": "Path A",
+      "itemCode": "SENSOR-TEMP-PT100",
+      "callCount": 2,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S05",
+      "path": "Path A",
+      "itemCode": "RESISTOR-10K-0805",
+      "callCount": 2,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S06",
+      "path": "Path A",
+      "itemCode": "PCB-MCU-STM32",
+      "callCount": 2,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S07",
+      "path": "Path A",
+      "itemCode": "CAPACITOR-100UF",
+      "callCount": 2,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S08",
+      "path": "Path A",
+      "itemCode": "COPPER-WIRE-AWG14",
+      "callCount": 2,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S09",
+      "path": "Path A",
+      "itemCode": "BEARING-608ZZ",
+      "callCount": 2,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S10",
+      "path": "Path A",
+      "itemCode": "RUBBER-O-RING-50",
+      "callCount": 2,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S11",
+      "path": "Path B",
+      "itemCode": "STEEL-BOLT-M8",
+      "callCount": 6,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S12",
+      "path": "Path B",
+      "itemCode": "RESISTOR-10K-0805",
+      "callCount": 6,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S13",
+      "path": "Path B",
+      "itemCode": "PCB-MCU-STM32",
+      "callCount": 6,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S14",
+      "path": "Path B",
+      "itemCode": "COPPER-WIRE-AWG14",
+      "callCount": 6,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S15",
+      "path": "Path B",
+      "itemCode": "ALUM-SHEET-2MM",
+      "callCount": 6,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S16",
+      "path": "Path B",
+      "itemCode": "VALVE-PNEU-24V",
+      "callCount": 6,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S17",
+      "path": "Path B",
+      "itemCode": "PCB-MCU-STM32",
+      "callCount": 6,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S18",
+      "path": "Path B",
+      "itemCode": "VALVE-PNEU-24V",
+      "callCount": 6,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S19",
+      "path": "Path B",
+      "itemCode": "CAPACITOR-100UF",
+      "callCount": 6,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S20",
+      "path": "Path B",
+      "itemCode": "RESISTOR-10K-0805",
+      "callCount": 6,
+      "finalStatus": "Closed",
+      "remainingShortage": 0,
+      "passed": true
+    },
+    {
+      "scenarioId": "S21",
+      "path": "Path B-Partial",
+      "itemCode": "STEEL-BOLT-M8",
+      "callCount": 6,
+      "finalStatus": "PartialShortage",
+      "remainingShortage": 2,
+      "passed": true
+    }
+  ]
+}

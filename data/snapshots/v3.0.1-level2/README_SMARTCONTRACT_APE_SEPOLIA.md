@@ -30,6 +30,9 @@
 3. **Chạy lại kiểm thử Ape cho Core (`80` txs), `S21` (`6` txs) và `17` ca lỗi:**
    * Khẳng định pass/fail từng ca, trạng thái và event phát ra thực tế, đếm đúng số giao dịch, kiểm tra bất biến state sau `ape.reverts` và ghi `receipt.gas_used` vào `ape_gas_results.json`.
 
-## 3. Đầu ra cần trả lại cho các Task khác
-* **Gửi *Task Dataset, Fixture & Đặc tả dữ liệu* & *Task Scope & Báo cáo*:** File **`ape_gas_results.json`** đã điền đủ số liệu thật + log pass/fail Ape để cập nhật bảng đối sánh Python vs Ape và vẽ biểu đồ gas.
-* **Gửi *Task DApp & Workflow* & *Task Demo, README & Slide*:** ABI Vyper mới nhất, commit/repo code contract + script Ape, địa chỉ contract Sepolia, link verified Etherscan và tx hash minh chứng.
+## 3. Đầu ra đã nghiệm thu và đồng bộ
+
+* **Báo cáo chạy Ape (`eth-tester`, Vyper 0.4.3):** [blockchain/reports/ape_test_report.json](../../../blockchain/reports/ape_test_report.json) — **80 giao dịch Core** (20 Path A + 60 Path B), **6 giao dịch S21** (`PartialShortage`, thiếu `2`), **17/17 ca lỗi revert**.
+* **Bảng đo Gas Ape đã đồng bộ:** [shared/ape_gas_results.json](../../../shared/ape_gas_results.json) (`deployGasUsed = 2,903,356`, Path A avg `372,860`, Path B avg `764,618`, `S21` `808,096`).
+* **ABI & Cấu hình triển khai Anvil / Sepolia:** [shared/DeliveryReconciliation.abi.json](../../../shared/DeliveryReconciliation.abi.json), [shared/network_config.json](../../../shared/network_config.json).
+* **Bàn giao TV1 & CSV/Biểu đồ Core v3.0.1:** [data/TV1_REPORT_HANDOVER.md](../../TV1_REPORT_HANDOVER.md).

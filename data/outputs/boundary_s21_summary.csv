@@ -1,0 +1,2 @@
+Scenario_ID,Scope_Tier,Category,Workflow_Path,Item_Code,Unit,Shipped_Qty,Received_R1_Qty,Initial_Shortage_Qty,Initial_Shortage_Pct,Proposed_Repl_Qty,Dispatched_Repl_Qty,Confirmed_Repl_Qty,Cumulative_Qty,Remaining_Shortage,Rounds,Call_Count,Final_Status,Delivery_ID_Keccak256,Demo_Tag
+S21,Boundary_Partial_M2,Partial Replacement Shortage (Unresolved),Path B-Partial,STEEL-BOLT-M8,PCS,100,95,5,5.0,5,5,3,98,2,2,6,PartialShortage,0xefefe232a1a4859031699258fd60896df8d4b7cbfa880b7c3a44ce3a27e1733b,DEMO_PARTIAL_SHORTAGE

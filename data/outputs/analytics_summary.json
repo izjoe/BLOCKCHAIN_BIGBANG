@@ -1,0 +1,352 @@
+{
+  "datasetVersion": "3.0.1-level2-core",
+  "seed": 20260355,
+  "syntheticDesignNote": "In Core v3.0.1 (S01-S20), the 50% shortage rate (10/20 scenarios) is a deliberately balanced synthetic test design to evaluate Path A and Path B symmetrically, not an observed industrial defect rate.",
+  "coreScope": "S01-S20 (20 scenarios, 80 transactions; S21 presented separately)",
+  "coreSummary": {
+    "totalScenarios": 20,
+    "completeScenarios": 10,
+    "shortageScenarios": 10,
+    "shortageScenarioRatePct": 50.0,
+    "totalTransactions": 80,
+    "pathATransactions": 20,
+    "pathBTransactions": 60,
+    "shortageBucketCounts": {
+      "0% (Complete)": 10,
+      "(0% - 1%] (Marginal)": 2,
+      "(1% - 10%] (Low)": 4,
+      "(10% - 20%] (Moderate)": 2,
+      "100% (Zero Receipt)": 2
+    },
+    "skuStatistics": [
+      {
+        "sku": "ALUM-SHEET-2MM",
+        "unit": "SHEET",
+        "totalOrders": 2,
+        "completeOrders": 1,
+        "shortageOrders": 1,
+        "shortageOrderRatePct": 50.0,
+        "totalShipped": 450,
+        "totalReceivedR1": 414,
+        "totalInitialShortage": 36,
+        "initialShortagePct": 8.0,
+        "totalConfirmedReplacement": 36,
+        "unresolvedDeficit": 0
+      },
+      {
+        "sku": "BEARING-608ZZ",
+        "unit": "PCS",
+        "totalOrders": 1,
+        "completeOrders": 1,
+        "shortageOrders": 0,
+        "shortageOrderRatePct": 0.0,
+        "totalShipped": 250,
+        "totalReceivedR1": 250,
+        "totalInitialShortage": 0,
+        "initialShortagePct": 0.0,
+        "totalConfirmedReplacement": 0,
+        "unresolvedDeficit": 0
+      },
+      {
+        "sku": "CAPACITOR-100UF",
+        "unit": "PCS",
+        "totalOrders": 2,
+        "completeOrders": 1,
+        "shortageOrders": 1,
+        "shortageOrderRatePct": 50.0,
+        "totalShipped": 400,
+        "totalReceivedR1": 399,
+        "totalInitialShortage": 1,
+        "initialShortagePct": 0.25,
+        "totalConfirmedReplacement": 1,
+        "unresolvedDeficit": 0
+      },
+      {
+        "sku": "COPPER-WIRE-AWG14",
+        "unit": "SPOOL",
+        "totalOrders": 2,
+        "completeOrders": 1,
+        "shortageOrders": 1,
+        "shortageOrderRatePct": 50.0,
+        "totalShipped": 370,
+        "totalReceivedR1": 358,
+        "totalInitialShortage": 12,
+        "initialShortagePct": 3.24,
+        "totalConfirmedReplacement": 12,
+        "unresolvedDeficit": 0
+      },
+      {
+        "sku": "PCB-MCU-STM32",
+        "unit": "BOARD",
+        "totalOrders": 3,
+        "completeOrders": 1,
+        "shortageOrders": 2,
+        "shortageOrderRatePct": 66.67,
+        "totalShipped": 450,
+        "totalReceivedR1": 368,
+        "totalInitialShortage": 82,
+        "initialShortagePct": 18.22,
+        "totalConfirmedReplacement": 82,
+        "unresolvedDeficit": 0
+      },
+      {
+        "sku": "RESISTOR-10K-0805",
+        "unit": "REEL",
+        "totalOrders": 3,
+        "completeOrders": 1,
+        "shortageOrders": 2,
+        "shortageOrderRatePct": 66.67,
+        "totalShipped": 1650,
+        "totalReceivedR1": 1634,
+        "totalInitialShortage": 16,
+        "initialShortagePct": 0.97,
+        "totalConfirmedReplacement": 16,
+        "unresolvedDeficit": 0
+      },
+      {
+        "sku": "RUBBER-O-RING-50",
+        "unit": "PCS",
+        "totalOrders": 1,
+        "completeOrders": 1,
+        "shortageOrders": 0,
+        "shortageOrderRatePct": 0.0,
+        "totalShipped": 800,
+        "totalReceivedR1": 800,
+        "totalInitialShortage": 0,
+        "initialShortagePct": 0.0,
+        "totalConfirmedReplacement": 0,
+        "unresolvedDeficit": 0
+      },
+      {
+        "sku": "SENSOR-TEMP-PT100",
+        "unit": "UNIT",
+        "totalOrders": 1,
+        "completeOrders": 1,
+        "shortageOrders": 0,
+        "shortageOrderRatePct": 0.0,
+        "totalShipped": 400,
+        "totalReceivedR1": 400,
+        "totalInitialShortage": 0,
+        "initialShortagePct": 0.0,
+        "totalConfirmedReplacement": 0,
+        "unresolvedDeficit": 0
+      },
+      {
+        "sku": "STEEL-BOLT-M8",
+        "unit": "PCS",
+        "totalOrders": 2,
+        "completeOrders": 1,
+        "shortageOrders": 1,
+        "shortageOrderRatePct": 50.0,
+        "totalShipped": 200,
+        "totalReceivedR1": 195,
+        "totalInitialShortage": 5,
+        "initialShortagePct": 2.5,
+        "totalConfirmedReplacement": 5,
+        "unresolvedDeficit": 0
+      },
+      {
+        "sku": "VALVE-PNEU-24V",
+        "unit": "UNIT",
+        "totalOrders": 3,
+        "completeOrders": 1,
+        "shortageOrders": 2,
+        "shortageOrderRatePct": 66.67,
+        "totalShipped": 1120,
+        "totalReceivedR1": 960,
+        "totalInitialShortage": 160,
+        "initialShortagePct": 14.29,
+        "totalConfirmedReplacement": 160,
+        "unresolvedDeficit": 0
+      }
+    ],
+    "unitSubtotals": [
+      {
+        "unit": "BOARD",
+        "skuCount": 1,
+        "skus": [
+          "PCB-MCU-STM32"
+        ],
+        "orders": 3,
+        "shortageOrders": 2,
+        "totalShipped": 450,
+        "totalReceivedR1": 368,
+        "totalInitialShortage": 82,
+        "initialShortagePct": 18.22
+      },
+      {
+        "unit": "PCS",
+        "skuCount": 4,
+        "skus": [
+          "BEARING-608ZZ",
+          "CAPACITOR-100UF",
+          "RUBBER-O-RING-50",
+          "STEEL-BOLT-M8"
+        ],
+        "orders": 6,
+        "shortageOrders": 2,
+        "totalShipped": 1650,
+        "totalReceivedR1": 1644,
+        "totalInitialShortage": 6,
+        "initialShortagePct": 0.36
+      },
+      {
+        "unit": "REEL",
+        "skuCount": 1,
+        "skus": [
+          "RESISTOR-10K-0805"
+        ],
+        "orders": 3,
+        "shortageOrders": 2,
+        "totalShipped": 1650,
+        "totalReceivedR1": 1634,
+        "totalInitialShortage": 16,
+        "initialShortagePct": 0.97
+      },
+      {
+        "unit": "SHEET",
+        "skuCount": 1,
+        "skus": [
+          "ALUM-SHEET-2MM"
+        ],
+        "orders": 2,
+        "shortageOrders": 1,
+        "totalShipped": 450,
+        "totalReceivedR1": 414,
+        "totalInitialShortage": 36,
+        "initialShortagePct": 8.0
+      },
+      {
+        "unit": "SPOOL",
+        "skuCount": 1,
+        "skus": [
+          "COPPER-WIRE-AWG14"
+        ],
+        "orders": 2,
+        "shortageOrders": 1,
+        "totalShipped": 370,
+        "totalReceivedR1": 358,
+        "totalInitialShortage": 12,
+        "initialShortagePct": 3.24
+      },
+      {
+        "unit": "UNIT",
+        "skuCount": 2,
+        "skus": [
+          "SENSOR-TEMP-PT100",
+          "VALVE-PNEU-24V"
+        ],
+        "orders": 4,
+        "shortageOrders": 2,
+        "totalShipped": 1520,
+        "totalReceivedR1": 1360,
+        "totalInitialShortage": 160,
+        "initialShortagePct": 10.53
+      }
+    ]
+  },
+  "boundaryS21Separate": {
+    "scenarioId": "S21",
+    "itemCode": "STEEL-BOLT-M8",
+    "unit": "PCS",
+    "shippedQty": 100,
+    "receivedR1Qty": 95,
+    "initialShortageQty": 5,
+    "proposedReplacementQty": 5,
+    "dispatchedReplacementQty": 5,
+    "confirmedReplacementQty": 3,
+    "remainingShortage": 2,
+    "txCount": 6,
+    "finalStatus": "PartialShortage",
+    "totalWorkflowGas": 808096
+  },
+  "apeGasResults": {
+    "framework": "ApeWorX (eth-ape 0.8.55)",
+    "compiler": "Vyper 0.4.3",
+    "evmVersion": "paris",
+    "network": "local (eth-tester, chainId=1337)",
+    "datasetVersion": "v3.0.1-level2",
+    "deployGasUsed": 2903356,
+    "pathA_expectedTxCount": 2,
+    "pathB_expectedTxCount": 6,
+    "coreSummary": {
+      "totalScenarios": 20,
+      "totalTransactions": 80,
+      "pathAScenarios": 10,
+      "pathATransactions": 20,
+      "pathAAvgWorkflowGas": 372860,
+      "pathBScenarios": 10,
+      "pathBTransactions": 60,
+      "pathBAvgWorkflowGas": 764618
+    },
+    "averageGasPerFunction": {
+      "Path A": {
+        "createDeliveryWithSig": 257215,
+        "confirmReceiptWithSig": 115645
+      },
+      "Path B": {
+        "createDeliveryWithSig": 255495,
+        "confirmReceiptWithSig": 114184,
+        "proposeReplacement": 103844,
+        "acceptReplacement": 62632,
+        "dispatchReplacementWithSig": 114919,
+        "confirmReplacementReceiptWithSig": 113544
+      }
+    },
+    "boundaryS21": {
+      "txCount": 6,
+      "totalWorkflowGas": 808096,
+      "finalStatus": "PartialShortage",
+      "remainingShortage": 2,
+      "perStepGas": [
+        {
+          "stepNumber": 1,
+          "functionName": "createDeliveryWithSig",
+          "gasUsed": 272565,
+          "event": "DeliveryCreated",
+          "stateAfter": "Created"
+        },
+        {
+          "stepNumber": 2,
+          "functionName": "confirmReceiptWithSig",
+          "gasUsed": 135791,
+          "event": "ReceiptConfirmed",
+          "stateAfter": "Received"
+        },
+        {
+          "stepNumber": 3,
+          "functionName": "proposeReplacement",
+          "gasUsed": 103849,
+          "event": "ReplacementProposed",
+          "stateAfter": "ReplacementProposed"
+        },
+        {
+          "stepNumber": 4,
+          "functionName": "acceptReplacement",
+          "gasUsed": 62634,
+          "event": "ReplacementAccepted",
+          "stateAfter": "ReplacementAccepted"
+        },
+        {
+          "stepNumber": 5,
+          "functionName": "dispatchReplacementWithSig",
+          "gasUsed": 114913,
+          "event": "ReplacementDispatched",
+          "stateAfter": "ReplacementDispatched"
+        },
+        {
+          "stepNumber": 6,
+          "functionName": "confirmReplacementReceiptWithSig",
+          "gasUsed": 118344,
+          "event": "PartialReplacementReceived",
+          "stateAfter": "PartialShortage"
+        }
+      ]
+    }
+  },
+  "exactReportGasStats": {
+    "pathAWorkflowGasMean": 372860,
+    "pathBWorkflowGasMean": 764617,
+    "note": "shared/ape_gas_results.json records sum of rounded per-fn Path B averages (764618); ape_test_report.json scenario mean is 764617."
+  }
+}

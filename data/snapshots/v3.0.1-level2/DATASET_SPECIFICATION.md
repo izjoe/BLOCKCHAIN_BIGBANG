@@ -31,31 +31,33 @@ Bộ dữ liệu `v3.0.0-level2` chuẩn hóa toàn bộ cấu trúc theo góp �
 
 | Hạng mục | Giá trị hiện tại |
 | :--- | :--- |
-| **Repo Git / Commit Hash** | `[CHỜ KHỞI TẠO / PUSH LÊN GITHUB]` *(Workspace local chưa khởi tạo `.git`; cập nhật link commit ngay sau khi đẩy mã nguồn chung)* |
-| **Thư mục gốc cục bộ** | `/Users/nguyenquangthanh/Downloads/Blockchain/dataset/` |
-| **Trình sinh trung tâm** | `dataset/01_core_generators/generate_dataset.py` |
-| **Mật mã & EIP-712 thuần Python** | `dataset/01_core_generators/crypto_eip712.py` |
-| **Máy trạng thái giả lập Vyper** | `dataset/01_core_generators/contract_sim.py` |
-| **Script kiểm tra luồng hợp lệ** | `dataset/04_verification_scripts/simulate_dataset.py` |
-| **Script kiểm tra ca lỗi + hậu trạng thái** | `dataset/04_verification_scripts/test_negative_fixtures.py` |
-| **Script thống kê & vẽ biểu đồ** | `dataset/05_analytics_and_handover/analytics.py` |
+| **Thư mục mã tái lập trong repo** | `data/scripts/` (đã đưa vào repo Git của nhóm; xem [data/README.md](../../README.md)) |
+| **Trình sinh trung tâm** | [data/scripts/generate_dataset.py](../../scripts/generate_dataset.py) |
+| **Mật mã & EIP-712 thuần Python** | [data/scripts/crypto_eip712.py](../../scripts/crypto_eip712.py) |
+| **Máy trạng thái giả lập Vyper** | [data/scripts/contract_sim.py](../../scripts/contract_sim.py) |
+| **Script kiểm tra luồng hợp lệ** | [data/scripts/simulate_dataset.py](../../scripts/simulate_dataset.py) |
+| **Script kiểm tra ca lỗi + hậu trạng thái** | [data/scripts/test_negative_fixtures.py](../../scripts/test_negative_fixtures.py) |
+| **Script thống kê & vẽ biểu đồ** | [data/scripts/analytics.py](../../scripts/analytics.py) |
+| **Báo cáo Ape & Gas đã đồng bộ** | [ape_test_report.json](../../../blockchain/reports/ape_test_report.json) (**80** giao dịch Core + **6** giao dịch S21 + **17/17** ca lỗi revert) · [ape_gas_results.json](../../../shared/ape_gas_results.json) |
+| **Log chạy lại mô phỏng Python v3.0.1** | [python_simulation_report.json](../../outputs/python_simulation_report.json) (**20/20** Core = **80** lượt gọi, **1/1** S21 = **6** lượt gọi; số *70 lượt gọi* thuộc bộ `v2.2` cũ) |
 
 ```bash
+# Chạy từ thư mục gốc repo sau khi checkout sạch (chỉ dùng stdlib Python >= 3.9):
 # 1. Tự kiểm tra bộ mật mã EIP-712, ECDSA (secp256k1 low-S) & ecrecover
-python3 dataset/01_core_generators/crypto_eip712.py
+python3 data/scripts/crypto_eip712.py
 
-# 2. Sinh lại đồng bộ JSON, CSV, 17 ca lỗi và schema EIP-712 từ Seed 20260355
-python3 dataset/01_core_generators/generate_dataset.py
+# 2. Sinh lại đồng bộ fixture từ Seed 20260355 và đối khớp snapshot v3.0.1-level2
+python3 data/scripts/generate_dataset.py --verify-snapshot
 
 # 3. Chạy kiểm tra bộ Core S01–S20 (20/20 ca, 80 lượt gọi) và bản gộp S01–S21 (21/21 ca, 86 lượt gọi)
-python3 dataset/04_verification_scripts/simulate_dataset.py --core-only
-python3 dataset/04_verification_scripts/simulate_dataset.py
+python3 data/scripts/simulate_dataset.py --core-only
+python3 data/scripts/simulate_dataset.py --report-out data/outputs/python_simulation_report.json
 
 # 4. Chạy kiểm tra 17/17 ca lỗi + xác minh trạng thái sau khi từ chối (Post-Revert State)
-python3 dataset/04_verification_scripts/test_negative_fixtures.py
+python3 data/scripts/test_negative_fixtures.py --report-out data/outputs/python_negative_report.json
 
-# 5. Xuất lại bảng CSV theo SKU & 4 biểu đồ PNG 300 DPI (dùng Python trong .venv có matplotlib)
-./.venv/bin/python3 dataset/05_analytics_and_handover/analytics.py
+# 5. Xuất lại bảng CSV theo SKU Core (S01–S20), S21 riêng & analytics_summary.json
+python3 data/scripts/analytics.py --skip-charts
 ```
 
 ---

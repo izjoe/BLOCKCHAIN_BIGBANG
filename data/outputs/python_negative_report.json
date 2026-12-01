@@ -1,0 +1,126 @@
+{
+  "suite": "Level-2 Negative Test Fixtures v3.0.1",
+  "totalFixtures": 17,
+  "fixturesPassed": 17,
+  "results": [
+    {
+      "fixtureId": "NEG-01",
+      "functionName": "createDeliveryWithSig",
+      "expectedErrorCode": "ERR_DUPLICATE_ID",
+      "actualRevertReason": "ERR_DUPLICATE_ID: Delivery ID already exists",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-02",
+      "functionName": "createDeliveryWithSig",
+      "expectedErrorCode": "ERR_ZERO_SHIPMENT",
+      "actualRevertReason": "ERR_ZERO_SHIPMENT: shippedQty must be greater than zero",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-03A",
+      "functionName": "confirmReceiptWithSig",
+      "expectedErrorCode": "ERR_OVERDELIVERY",
+      "actualRevertReason": "ERR_OVERDELIVERY: receivedQty cannot exceed shippedQty",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-03B",
+      "functionName": "confirmReplacementReceiptWithSig",
+      "expectedErrorCode": "ERR_OVERDELIVERY",
+      "actualRevertReason": "ERR_OVERDELIVERY: actualReceivedQty exceeds dispatchedReplacementQty",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-04A",
+      "functionName": "confirmReceiptWithSig",
+      "expectedErrorCode": "ERR_UNAUTHORIZED_CALLER",
+      "actualRevertReason": "ERR_UNAUTHORIZED_CALLER: Caller is not designated receiver",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-04B",
+      "functionName": "confirmReceiptWithSig",
+      "expectedErrorCode": "ERR_UNAUTHORIZED_CALLER",
+      "actualRevertReason": "ERR_UNAUTHORIZED_CALLER: Caller is not designated receiver",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-04C",
+      "functionName": "dispatchReplacementWithSig",
+      "expectedErrorCode": "ERR_UNAUTHORIZED_CALLER",
+      "actualRevertReason": "ERR_UNAUTHORIZED_CALLER: Caller is not designated supplier",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-05A",
+      "functionName": "acceptReplacement",
+      "expectedErrorCode": "ERR_INVALID_STATE_ORDER",
+      "actualRevertReason": "ERR_INVALID_STATE_ORDER: Invalid state, expected ReplacementProposed",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-05B",
+      "functionName": "confirmReplacementReceiptWithSig",
+      "expectedErrorCode": "ERR_INVALID_STATE_ORDER",
+      "actualRevertReason": "ERR_INVALID_STATE_ORDER: Invalid state, expected ReplacementDispatched",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-06",
+      "functionName": "proposeReplacement",
+      "expectedErrorCode": "ERR_MUTATION_ON_CLOSED",
+      "actualRevertReason": "ERR_MUTATION_ON_CLOSED: Cannot modify a closed delivery record",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-07A",
+      "functionName": "createDeliveryWithSig",
+      "expectedErrorCode": "ERR_INVALID_SIGNATURE",
+      "actualRevertReason": "ERR_INVALID_SIGNATURE: ecrecover recovered wrong signer",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-07B",
+      "functionName": "dispatchReplacementWithSig",
+      "expectedErrorCode": "ERR_INVALID_SIGNATURE",
+      "actualRevertReason": "ERR_INVALID_SIGNATURE: ecrecover recovered wrong signer",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-08",
+      "functionName": "createDeliveryWithSig",
+      "expectedErrorCode": "ERR_INVALID_SIGNATURE",
+      "actualRevertReason": "ERR_INVALID_SIGNATURE: ecrecover recovered wrong signer",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-09",
+      "functionName": "createDeliveryWithSig",
+      "expectedErrorCode": "ERR_SIGNATURE_REPLAY",
+      "actualRevertReason": "ERR_SIGNATURE_REPLAY: Nonce mismatch",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-10",
+      "functionName": "createDeliveryWithSig",
+      "expectedErrorCode": "ERR_DEADLINE_EXPIRED",
+      "actualRevertReason": "ERR_DEADLINE_EXPIRED: EIP-712 signature deadline has expired",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-11",
+      "functionName": "proposeReplacement",
+      "expectedErrorCode": "ERR_SECOND_REPLACEMENT_NOT_ALLOWED",
+      "actualRevertReason": "ERR_SECOND_REPLACEMENT_NOT_ALLOWED: Second replacement round is not permitted under single-replacement policy",
+      "passed": true
+    },
+    {
+      "fixtureId": "NEG-12",
+      "functionName": "dispatchReplacementWithSig",
+      "expectedErrorCode": "ERR_DISPATCH_QTY_MISMATCH",
+      "actualRevertReason": "ERR_DISPATCH_QTY_MISMATCH: dispatchedQty must match accepted proposedReplacementQty",
+      "passed": true
+    }
+  ]
+}

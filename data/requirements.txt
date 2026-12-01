@@ -1,0 +1,3 @@
+# Optional: needed only to re-render PNG charts in data/scripts/analytics.py.
+# All data generation, EIP-712 crypto, simulation, negative tests, and CSV export use Python stdlib only.
+matplotlib>=3.8

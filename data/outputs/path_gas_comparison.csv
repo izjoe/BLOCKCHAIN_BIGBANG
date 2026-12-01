@@ -1,0 +1,4 @@
+Workflow_Group,Scope,Scenario_Count,Tx_Per_Scenario,Total_Txs,Final_Status,Avg_Workflow_Gas_JSON,Exact_Scenario_Mean_Gas,createDeliveryWithSig_Gas,confirmReceiptWithSig_Gas,proposeReplacement_Gas,acceptReplacement_Gas,dispatchReplacementWithSig_Gas,confirmReplacementReceiptWithSig_Gas
+Core Path A (Complete Delivery),Core S01-S10,10,2,20,Closed,372860,372860,257215,115645,,,,
+Core Path B (Full Replacement),Core S11-S20,10,6,60,Closed,764618,764617,255495,114184,103844,62632,114919,113544
+Boundary S21 (Partial Shortage - Separate),Boundary S21,1,6,6,PartialShortage,808096,808096,272565,135791,103849,62634,114913,118344
