@@ -27,18 +27,22 @@ def main():
     if net_cfg_path.exists():
         cfg = json.loads(net_cfg_path.read_text(encoding="utf-8"))
         if chain.chain_id == 31337:
-            cfg["networks"]["anvil"]["contractAddress"] = contract.address
-            cfg["networks"]["anvil"]["deployTxHash"] = deploy_receipt.txn_hash
-            cfg["networks"]["anvil"]["rpcUrl"] = "http://127.0.0.1:8545"
-            cfg["networks"]["anvil"]["status"] = "DEPLOYED"
+            anvil_cfg = cfg["networks"]["anvil"]
+            anvil_cfg["contractAddress"] = contract.address
+            anvil_cfg["deployTxHash"] = deploy_receipt.txn_hash
+            anvil_cfg["rpcUrl"] = "http://127.0.0.1:8545"
+            anvil_cfg["status"] = "DEPLOYED"
+            anvil_cfg.setdefault("roleAddresses", {})["deployer"] = deployer.address
             net_cfg_path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
             print(f"Updated {net_cfg_path} with Anvil (31337) deployment info.")
         elif chain.chain_id == 11155111:
-            cfg["networks"]["sepolia"]["contractAddress"] = contract.address
-            cfg["networks"]["sepolia"]["verifiedSourceUrl"] = (
+            sep_cfg = cfg["networks"]["sepolia"]
+            sep_cfg["contractAddress"] = contract.address
+            sep_cfg["verifiedSourceUrl"] = (
                 f"https://sepolia.etherscan.io/address/{contract.address}#code"
             )
-            cfg["networks"]["sepolia"]["deployTxHash"] = deploy_receipt.txn_hash
-            cfg["networks"]["sepolia"]["status"] = "DEPLOYED"
+            sep_cfg["deployTxHash"] = deploy_receipt.txn_hash
+            sep_cfg["status"] = "DEPLOYED"
+            sep_cfg.setdefault("roleAddresses", {})["deployer"] = deployer.address
             net_cfg_path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
             print(f"Updated {net_cfg_path} with Sepolia deployment info.")

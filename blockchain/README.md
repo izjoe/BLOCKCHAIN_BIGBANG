@@ -79,7 +79,7 @@ cd blockchain
    cd blockchain
    ./.venv/bin/ape run deploy --network http://127.0.0.1:8545
    ```
-3. (Tuỳ chọn) Chạy các giao dịch mẫu `S01`, `S11`, `S21` trên Anvil:
+3. (Tuỳ chọn) Chạy các giao dịch mẫu `S01`, `S11`, `S21` và 1 ca lỗi (`NEG-DEMO-WRONG-CALLER`) trên Anvil:
    ```bash
    ./.venv/bin/ape run demo_sepolia --network http://127.0.0.1:8545
    ```
@@ -88,6 +88,17 @@ Thông tin Anvil đã xác nhận trong [network_config.json](../shared/network_
 - **RPC URL:** `http://127.0.0.1:8545` (`chainId = 31337`)
 - **Contract Address:** `0x5FbDB2315678afecb367f032d93F642f64180aa3`
 - **Deploy Tx Hash:** `0x03b3c44655b2a038fdc6dcb87fd92fd3f9103d5b9509ccbf7fd31de419bb7788`
+- **Địa chỉ ví công khai theo vai trò:**
+  - `deployer`: `0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266`
+  - `supplier`: `0x70997970C51812dc3A010C7d01b50e0d17dc79C8`
+  - `receiver`: `0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC`
+  - `unrelated`: `0x90F79bf6EB2c4f870365E785982E1f101E93b906`
+- **Minh chứng ca bị từ chối (`NEG-DEMO-WRONG-CALLER`):**
+  - Mạng: `anvil (chainId=31337)`
+  - Hành động: Ví `unrelated` (`0x90F7...b906`) gọi `confirmReceiptWithSig` trên phiếu đang ở trạng thái `Created`
+  - Mã lỗi kỳ vọng: `ERR_UNAUTHORIZED_CALLER`
+  - Lỗi thực tế: `ERR_UNAUTHORIZED_CALLER: Caller is not designated receiver`
+  - Tx Hash (revert on-chain, `status=0`, `gasUsed=61002`): `0xdb998f0e559e510c0fa13fa95aaaa9f52f4bf526abaa194655f9a48044e79d8d` (chi tiết trong [demo_rejected_tx_anvil.json](reports/demo_rejected_tx_anvil.json))
 
 ## 5. Triển khai và xác minh mã nguồn trên Sepolia
 
@@ -110,10 +121,11 @@ Thông tin Anvil đã xác nhận trong [network_config.json](../shared/network_
    ```bash
    ./.venv/bin/ape etherscan verify DeliveryReconciliation --network ethereum:sepolia:alchemy
    ```
-5. Chạy giao dịch minh chứng `S01`, `S11`, `S21` trên Sepolia:
+5. Chạy giao dịch minh chứng `S01`, `S11`, `S21` và ca lỗi `NEG-DEMO-WRONG-CALLER` trên Sepolia:
    ```bash
    export APE_SUPPLIER_ALIAS="<your-supplier-alias>"
    export APE_RECEIVER_ALIAS="<your-receiver-alias>"
+   export APE_UNRELATED_ALIAS="<your-unrelated-alias>"
    ./.venv/bin/ape run demo_sepolia --network ethereum:sepolia:alchemy
    ```
 
@@ -121,5 +133,6 @@ Thông tin Anvil đã xác nhận trong [network_config.json](../shared/network_
 
 - [DeliveryReconciliation.abi.json](../shared/DeliveryReconciliation.abi.json) — ABI biên dịch cho TV3 và TV4.
 - [ape_gas_results.json](../shared/ape_gas_results.json) — Kết quả đo gas chuẩn hóa cho TV1 và TV3.
-- [network_config.json](../shared/network_config.json) — Cấu hình mạng local/Anvil/Sepolia cho TV4 và TV5.
+- [network_config.json](../shared/network_config.json) — Cấu hình mạng local/Anvil/Sepolia, `roleAddresses`, `demoTxHashes`, `rejectedDemoTx` cho TV4 và TV5.
 - [ape_test_report.json](reports/ape_test_report.json) — Log chi tiết từng giao dịch, sự kiện, gasUsed và lý do từ chối của 17 ca lỗi.
+- [demo_rejected_tx_anvil.json](reports/demo_rejected_tx_anvil.json) — Minh chứng ca bị từ chối trong demo Anvil (`NEG-DEMO-WRONG-CALLER`).

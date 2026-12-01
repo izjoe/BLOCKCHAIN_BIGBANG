@@ -1,0 +1,16 @@
+{
+  "caseId": "NEG-DEMO-WRONG-CALLER",
+  "description": "Wrong caller role (Unrelated wallet) calls confirmReceiptWithSig on a Created delivery",
+  "network": "anvil (chainId=31337)",
+  "functionName": "confirmReceiptWithSig",
+  "deliveryId": "0xdd6fe9d8ac134496d7c4b0e17cfdda137d0545a34f94aa9a041fe8204ef6a6d0",
+  "callerRoleAttempted": "Unrelated",
+  "callerAddress": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+  "expectedError": "ERR_UNAUTHORIZED_CALLER",
+  "actualError": "ERR_UNAUTHORIZED_CALLER: Caller is not designated receiver",
+  "setupTxHash": "0xd53c878b782368c5065550ee9a3f3f2b2a5a1039579e6fedf77f987224dc1919",
+  "txHash": "0xdb998f0e559e510c0fa13fa95aaaa9f52f4bf526abaa194655f9a48044e79d8d",
+  "receiptStatus": 0,
+  "gasUsed": 61002,
+  "status": "REVERTED_ON_CHAIN"
+}

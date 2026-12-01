@@ -19,25 +19,47 @@
       "status": "DEPLOYED",
       "demoTxHashes": {
         "S01": [
-          "0x18de148353245e2ec28f566a9c4cb64b6b9959e5f4c7eae3c4497d16e2ed294f",
-          "0xe8c2b1e0f5eb24356399890a89a5ef51b0d1302d08ee01a7de801241a1339fe3"
+          "0xa63670861e1e327af4291cd18dc820ba119000d3ec99d6d011725fbc4611f1f1",
+          "0x30f8bfc6778b3a7a8e3d7b5fcfbe06ccc2d7003eaccae867f96cb04d03a07f9b"
         ],
         "S11": [
-          "0xaa952fc8e4d614dbdb5213a31285ac72f855ae5522fba812387ae197708b0ddf",
-          "0xa05c185c3ed0aa897c0ace02e57ce387e5313a22c72216898b95ffeeb6d678bf",
-          "0x10097c30e6a58d775f8bd68153ca90d6b1545185013c2ee9efed650c26cb7ff1",
-          "0xbc3d2bb5ec3c440db2cdbc162a8c4695ccf31e7f0fc2d1096d4410b1211270d7",
-          "0xa102b1c30d57406a6d8db12e28fc8de4f4150e369af699668455af1c95e0631a",
-          "0xb0f40f078c5a3f80b42a3667c63b4ba2ede19f8beb84b573beb6a269f67cb796"
+          "0x44d003370943331233665c831e465f3f9064cd3caf0224ea4215b9e121724fdc",
+          "0x3f63f7817982cd986bb52266911cb8ec184d10fea3c9aad37e0bcfaab441963c",
+          "0x98c52da13ca8a6d8facae5027ed66e7dbd2e3cb2455e02a358b2ad106e7e1bfc",
+          "0x7bc3d8dc74acba4a96e1463495540eeb06a6fddeda15041c5eeeb0faf2aba7a7",
+          "0x7c9ca5ded67b64a3754b65ed442fa5ff4c3283668825d6b19e8c83f8a1c283b5",
+          "0x2f1807855104d5b2647703b2564f9bb58f8a0d466981913745373db24991f59f"
         ],
         "S21": [
-          "0x05e283a2356198e30d367456909d03f6f2f5dc1472332fd627403e55ed200dfa",
-          "0x97e2662fffc8b3035f3bbccb02358357b7f8b38eb2e8f0bbe631895d6c8551e4",
-          "0x9389a303f10bd13edfbd8e35182e9c368b73a07f862df9270487af148235e5e1",
-          "0x233ef831a0ec95546ff5d46e369995f272c4d5f68096835ff13390d97a9108a3",
-          "0x8275f048878f238a4774c4cf885085044e1650d573a8fd4b279bbea9de57476a",
-          "0x9156649cc35ad7c95d3d7592b8c3ccef437593f99840ee0fc5affa1ec32c8c67"
+          "0x0898d8a4ed9df64a1eda478724d3f8b7d9960dd4df7032f606a27d3c4feb7ca4",
+          "0xc26f409c209b2d811c6945adbc90e94174ce7be3c4ffdaa243b9ff7eeda46195",
+          "0xe5a19b0212708940ee8c40332ed3e0ea0b0146a38f670a6092634aff6e577696",
+          "0xd2d878584dbda1cb0747f1c9da655b696f1e58f6545b3b449592aa60de08009d",
+          "0x8791563688a4f69d4b70f373fdc7e29c88c301c02980bcfb0cd9db86237553ef",
+          "0x499576351f7d8e5ab10a02cf2f6659146a8a08a15a35d7fbfec6b3373d728c3a"
         ]
+      },
+      "roleAddresses": {
+        "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "receiver": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "unrelated": "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+      },
+      "rejectedDemoTx": {
+        "caseId": "NEG-DEMO-WRONG-CALLER",
+        "description": "Wrong caller role (Unrelated wallet) calls confirmReceiptWithSig on a Created delivery",
+        "network": "anvil (chainId=31337)",
+        "functionName": "confirmReceiptWithSig",
+        "deliveryId": "0xdd6fe9d8ac134496d7c4b0e17cfdda137d0545a34f94aa9a041fe8204ef6a6d0",
+        "callerRoleAttempted": "Unrelated",
+        "callerAddress": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "expectedError": "ERR_UNAUTHORIZED_CALLER",
+        "actualError": "ERR_UNAUTHORIZED_CALLER: Caller is not designated receiver",
+        "setupTxHash": "0xd53c878b782368c5065550ee9a3f3f2b2a5a1039579e6fedf77f987224dc1919",
+        "txHash": "0xdb998f0e559e510c0fa13fa95aaaa9f52f4bf526abaa194655f9a48044e79d8d",
+        "receiptStatus": 0,
+        "gasUsed": 61002,
+        "status": "REVERTED_ON_CHAIN"
       }
     },
     "sepolia": {
